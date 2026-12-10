@@ -73,12 +73,19 @@ h2{font-size:22px;margin:0 0 6px}
 .svg-t{fill:var(--muted);font:11px system-ui,sans-serif}
 @media (max-width:600px){.wrap{padding:18px 14px 64px}h1{font-size:28px}.q{font-size:17px}}
 
-.chrono{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:60;font:600 12px/1 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 9px;pointer-events:none;opacity:.92}
-@media print{.chrono{display:none}}
+
+.site-switch{position:sticky;top:0;z-index:70;display:flex;align-items:center;gap:4px;height:42px;padding:0 10px;padding-top:env(safe-area-inset-top,0px);box-sizing:content-box;background:#14243b;border-bottom:1px solid #0b1626;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.site-switch a{color:#c9d6ea;text-decoration:none;padding:7px 12px;border-radius:7px;white-space:nowrap}
+.site-switch a:hover{background:#1f3556;color:#fff}
+.site-switch a[aria-current]{background:#3a64a3;color:#fff}
+.site-switch a:focus-visible{outline:2px solid #8fb0e6;outline-offset:1px}
+.site-switch .chrono{margin-left:auto;font:600 12px/1 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;color:#c9d6ea;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 9px;white-space:nowrap}
+@media (max-width:420px){.site-switch{gap:2px;padding:0 6px}.site-switch a{padding:7px 8px;font-size:13px}.site-switch .chrono{padding:4px 7px;font-size:11px}}
+@media print{.site-switch{display:none}}
 </style>
 </head>
 <body>
-<div class="chrono" id="chrono" role="timer" aria-label="Temps passé sur le site">⏱ 0:00</div>
+<div class="site-switch" role="navigation" aria-label="Choisir le cours"><a href="index.html" data-eco aria-current="page">Économétrie</a><a href="gestion-des-risques.html">Gestion des risques</a><span class="chrono" id="chrono" role="timer" aria-label="Temps passé sur le site">⏱ 0:00</span></div>
 <div class="wrap">
   <header class="top">
     <a class="back" id="back" href="index.html">← Retour au cours</a>
@@ -594,6 +601,9 @@ home();
     el.textContent="⏱ "+(h?h+":"+p(m):m)+":"+p(r);}
   tick(); setInterval(tick,1000);
 })();
+</script>
+<script>
+(function(){if(location.protocol==="file:"){var a=document.querySelector(".site-switch a[data-eco]");if(a)a.setAttribute("href","cours-econometrie.html");}})();
 </script>
 </body>
 </html>
