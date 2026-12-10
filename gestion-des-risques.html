@@ -56,12 +56,31 @@ nav li a{font-size:14px;line-height:1.35;font-weight:400;padding:7px 8px;overflo
 .site-switch .chrono{margin-left:auto;font:600 12px/1 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;color:#c9d6ea;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 9px;white-space:nowrap}
 @media (max-width:420px){.site-switch{gap:2px;padding:0 6px}.site-switch a{padding:7px 8px;font-size:13px}.site-switch .chrono{padding:4px 7px;font-size:11px}}
 @media print{.site-switch{display:none}}
+
+.menu-toggle{display:none}
+.pdfjs-view{position:relative;overflow:auto;background:#525659;padding:8px;-webkit-overflow-scrolling:touch}
+.pdfjs-view .pdf-page{background:#fff;margin:0 auto 8px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.pdfjs-view canvas{display:block}
+.pdfjs-view .pdf-msg{color:#fff;padding:16px;font-size:15px}
+@media (max-width:700px){
+  body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+  aside{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;overflow:visible;z-index:40}
+  aside h1{font-size:17px;margin:0}
+  .menu-toggle{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #415977;border-radius:8px;background:#1c3557;color:#fff;font:600 14px system-ui,-apple-system,sans-serif;cursor:pointer}
+  aside nav{display:none;position:absolute;left:0;right:0;top:100%;max-height:72vh;max-height:72dvh;overflow:auto;background:#132743;padding:8px 10px 14px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  aside.open nav{display:grid}
+  nav a{font-size:15px;padding:11px 12px}
+  nav li a{font-size:14px;padding:9px 8px}
+  nav ul{margin-left:10px;padding-left:8px}
+  header{padding:8px 12px}
+}
 </style>
 </head>
 <body>
 <div class="site-switch" role="navigation" aria-label="Choisir le cours"><a href="index.html" data-eco>Économétrie</a><a href="gestion-des-risques.html" aria-current="page">Gestion des risques</a><span class="chrono" id="chrono" role="timer" aria-label="Temps passé sur le site">⏱ 0:00</span></div>
 <aside><h1>Gestion des risques financiers</h1>
-<nav aria-label="Chapitres">
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="gr-nav">Chapitres</button>
+<nav aria-label="Chapitres" id="gr-nav">
 <div class="chapter"><a class="chapter-link" href="#chapitre-1" aria-controls="sections-1" aria-expanded="false">Chapitre 1</a>
 <ul id="sections-1" hidden>
 <li><a href="#chapitre-1-page-5" data-page="5">I – Les marchés</a></li>
@@ -266,12 +285,16 @@ function navigate() {
 
   const title = chapterLink.textContent;
   const destination = urls.get(index) + '#page=' + page + '&view=Fit&navpanes=0';
+  if (useReader()) {
+    showPdfReader(index, Number(page), active === chapterLink ? title : title + ' · ' + active.textContent);
+  } else {
   // A fresh viewer also applies the requested page within the same PDF.
   const viewer = document.createElement('iframe');
   viewer.id = 'viewer';
   viewer.title = active === chapterLink ? title : title + ' · ' + active.textContent;
   viewer.src = destination;
   document.getElementById('viewer').replaceWith(viewer);
+  }
   document.getElementById('heading').textContent = title;
   document.getElementById('open').href = destination;
 }
@@ -287,6 +310,92 @@ nav.addEventListener('click', event => {
   }
 });
 window.addEventListener('hashchange', navigate);
+
+/* Lecteur page par page pour téléphone et tablette (les PDF intégrés s'y affichent mal). */
+function useReader() {
+  return window.matchMedia('(max-width:700px)').matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+let pdfjsReady = null;
+const pdfDocs = new Map();
+let readerToken = 0;
+function loadPdfjs() {
+  if (!pdfjsReady) {
+    pdfjsReady = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'vendor/pdf.min.js';
+      s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js'; resolve(window.pdfjsLib); };
+      s.onerror = reject;
+      document.head.append(s);
+    });
+  }
+  return pdfjsReady;
+}
+async function renderPage(pdf, holder, width) {
+  const pg = await pdf.getPage(Number(holder.dataset.n));
+  const base = pg.getViewport({scale: 1});
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const vp = pg.getViewport({scale: width / base.width * dpr});
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.floor(vp.width);
+  canvas.height = Math.floor(vp.height);
+  canvas.style.width = width + 'px';
+  canvas.style.height = Math.round(base.height * width / base.width) + 'px';
+  holder.style.height = canvas.style.height;
+  holder.append(canvas);
+  await pg.render({canvasContext: canvas.getContext('2d'), viewport: vp}).promise;
+}
+async function showPdfReader(index, page, label) {
+  const token = ++readerToken;
+  const panel = element('div');
+  panel.id = 'viewer';
+  panel.className = 'pdfjs-view';
+  panel.setAttribute('role', 'region');
+  panel.setAttribute('aria-label', label);
+  panel.append(Object.assign(element('p', 'Chargement du chapitre…'), {className: 'pdf-msg'}));
+  document.getElementById('viewer').replaceWith(panel);
+  try {
+    const lib = await loadPdfjs();
+    if (!pdfDocs.has(index)) {
+      const bytes = Uint8Array.from(atob(documents[index]), c => c.charCodeAt(0));
+      pdfDocs.set(index, lib.getDocument({data: bytes}).promise);
+    }
+    const pdf = await pdfDocs.get(index);
+    if (token !== readerToken) return;
+    panel.textContent = '';
+    const width = Math.max(200, panel.clientWidth - 16);
+    const first = (await pdf.getPage(1)).getViewport({scale: 1});
+    const holders = [];
+    for (let n = 1; n <= pdf.numPages; n++) {
+      const d = element('div');
+      d.className = 'pdf-page';
+      d.dataset.n = n;
+      d.style.width = width + 'px';
+      d.style.height = Math.round(first.height * width / first.width) + 'px';
+      panel.append(d);
+      holders.push(d);
+    }
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting && !e.target.dataset.done) { e.target.dataset.done = '1'; renderPage(pdf, e.target, width); }
+      }
+    }, {root: panel, rootMargin: '800px 0px'});
+    holders.forEach(h => io.observe(h));
+    const target = holders[Math.min(Math.max(page, 1), pdf.numPages) - 1];
+    panel.scrollTop = target.offsetTop - 8;
+  } catch (err) {
+    if (token !== readerToken) return;
+    panel.textContent = '';
+    panel.append(Object.assign(element('p', 'Impossible d’afficher le chapitre ici : utilise « Ouvrir le PDF ↗ » en haut.'), {className: 'pdf-msg'}));
+  }
+}
+/* Menu repliable sur téléphone */
+(function () {
+  const aside = document.querySelector('aside');
+  const btn = aside.querySelector('.menu-toggle');
+  function setOpen(o) { aside.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); btn.textContent = o ? 'Fermer' : 'Chapitres'; }
+  btn.addEventListener('click', () => setOpen(!aside.classList.contains('open')));
+  nav.addEventListener('click', e => { const a = e.target.closest('a'); if (a && !a.classList.contains('chapter-link')) setOpen(false); });
+})();
 navigate();
 </script>
 <script>
