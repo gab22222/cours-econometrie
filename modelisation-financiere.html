@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modélisation financière · Options et modèle binomial</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%232b4a7a'/%3E%3Cpath d='M13 46L25 32L35 39L52 17M13 52H52' stroke='white' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<style>:root{
+  --bg:#fcfcfb;--panel:#f3f3f1;--ink:#1c1f23;--muted:#5f656d;--line:#e2e2de;--accent:#2b4a7a;--accent-soft:#e8eef7;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s1-soft:rgba(42,120,214,.15);--s2-soft:rgba(235,104,52,.17);--s3-soft:rgba(27,175,122,.17);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#15171a;--panel:#1b1e22;--ink:#e8e9eb;--muted:#9aa0a8;--line:#2a2e33;--accent:#8fb0e6;--accent-soft:#1f2a3b;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s1-soft:rgba(57,135,229,.24);--s2-soft:rgba(217,89,38,.26);--s3-soft:rgba(25,158,112,.26);color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#15171a;--panel:#1b1e22;--ink:#e8e9eb;--muted:#9aa0a8;--line:#2a2e33;--accent:#8fb0e6;--accent-soft:#1f2a3b;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s1-soft:rgba(57,135,229,.24);--s2-soft:rgba(217,89,38,.26);--s3-soft:rgba(25,158,112,.26);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:67px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.menu-btn{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.layout{display:flex;min-height:100vh}
+nav{position:sticky;top:43px;align-self:flex-start;width:260px;flex-shrink:0;height:calc(100vh - 43px);padding:40px 28px;background:var(--panel);border-right:1px solid var(--line);overflow-y:auto}
+nav .brand{font:600 20px/1.2 Georgia,"Times New Roman",serif;margin:0 0 32px}
+nav a{display:block;padding:9px 12px;margin:2px -12px;border-radius:6px;color:var(--muted);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink)}
+nav a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+nav .sub{margin:0 0 6px}
+nav .sub[hidden]{display:none}
+nav .sub a{padding:6px 12px 6px 26px;font-size:13.5px;line-height:1.4}
+nav .sub a.ex{padding:4px 12px 4px 40px;font-size:12.5px;line-height:1.35}
+nav .nav-extra{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+main{flex:1;min-width:0;padding:72px 56px 120px}
+section{max-width:720px;margin:0 auto 96px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+h2{font-size:34px;margin:0 0 20px}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0 0 16px}
+.lead{font-size:19px;line-height:1.6}
+.muted{color:var(--muted)}
+.def{border-left:3px solid var(--accent);padding:4px 0 4px 18px;margin:24px 0}
+.domain{padding:22px 0;border-top:1px solid var(--line)}
+.domain:first-of-type{border-top:0}
+.domain p{margin:0}
+.domain .role{margin-top:8px;color:var(--muted);font-size:15px}
+.tool{display:grid;grid-template-columns:40px 1fr;gap:4px 16px;padding:22px 0;border-top:1px solid var(--line)}
+.tool .rank{font:600 22px Georgia,serif;color:var(--accent)}
+.tool p{margin:0 0 8px}
+.tool .origin{font-size:14.5px;color:var(--muted)}
+.tool .origin b{color:var(--ink);font-weight:600}
+.tl{border-left:2px solid var(--line);margin:24px 0 0 6px;padding-left:24px}
+.tl .ev{position:relative;padding-bottom:26px}
+.tl .ev::before{content:"";position:absolute;left:-31px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl .date{font-weight:600;color:var(--accent)}
+.tl p{margin:2px 0 0}
+.part{max-width:720px;margin:0 auto 110px}
+.part>h2{font-size:40px;margin:0 0 40px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.part section{margin:0 0 64px}
+.part>p+section{margin-top:44px}
+.part section h2{font-size:26px}
+.part h3{margin:36px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:15px}
+.card b{display:block;font:600 17px Georgia,serif;margin-bottom:4px}
+.eq{background:var(--accent-soft);border-radius:8px;padding:12px 16px;margin:16px 0;font:17px/1.8 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;overflow-x:auto;white-space:pre-wrap}
+.tw td.f{white-space:nowrap}
+.simple{background:var(--panel);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;font-size:15.5px}
+.tw{overflow-x:auto;margin:16px 0}
+.tw.bb table{font-size:12.5px}
+.tw.bb th,.tw.bb td{padding:4px 7px;white-space:nowrap;text-align:right}
+.tw.bb th:first-child{text-align:left}
+.exercise code{font:13.5px/1.5 Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.part ul{padding-left:20px;margin:0 0 16px}
+details{border:1px solid var(--line);border-radius:10px;margin:18px 0;background:var(--panel)}
+summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--accent)}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details>div{padding:0 16px 8px;font-size:15.5px}
+.part li{margin-bottom:6px}
+/* ---- figures ---- */
+.fig{margin:22px 0;padding:14px 12px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:520px}
+.fig figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:8px}
+.fig text{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.fig .t-s{font-size:12px}.fig .t-m{fill:var(--muted)}.fig .t-b{font-weight:600}
+.fig .t-serif{font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;font-size:16px}
+.fig line,.fig polyline,.fig path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig .k{stroke:var(--ink);stroke-width:1.3}.fig .km{stroke:var(--muted);stroke-width:1.3}
+.fig .ax{stroke:var(--muted);stroke-width:1}.fig .grid{stroke:var(--line);stroke-width:1}
+.fig .s1{stroke:var(--s1);stroke-width:1.6}.fig .s2{stroke:var(--s2);stroke-width:1.6}
+.fig .s3{stroke:var(--s3);stroke-width:1.6}.fig .sm{stroke:var(--muted);stroke-width:1.6}
+.fig .s1thin{stroke:var(--s1);stroke-width:1}.fig .s2thin{stroke:var(--s2);stroke-width:1}.fig .s3thin{stroke:var(--s3);stroke-width:1}
+.fig .w2,.fig .thick{stroke-width:2}.fig .w3{stroke-width:3}
+.fig .dash{stroke-dasharray:5 4}
+.fig .f1{fill:var(--s1)}.fig .f2{fill:var(--s2)}.fig .f3{fill:var(--s3)}
+.fig .fk{fill:var(--ink)}.fig .fm{fill:var(--muted)}.fig .fbg{fill:var(--bg)}.fig .fpanel,.fig .fsoftk{fill:var(--panel)}
+.fig .fsoft1{fill:var(--s1-soft)}.fig .fsoft2{fill:var(--s2-soft)}.fig .fsoft3{fill:var(--s3-soft)}
+.fig .box{fill:var(--panel);stroke:var(--line);stroke-width:1}.fig .box.dash{stroke:var(--muted)}
+.fig .ring{fill:none;stroke:var(--line);stroke-width:1.2}.fig .vline{stroke:var(--muted);stroke-width:1}
+.fig .dot{stroke:var(--bg);stroke-width:1.5}
+.fig .g{font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif}.fig .faint{opacity:.45}
+.fig .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.cm{font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif}
+@media (max-width:820px){.part>h2{font-size:30px}.part section h2{font-size:23px}}
+@media (max-width:820px){
+  html{scroll-padding-top:119px}
+  .layout{display:block}
+  nav{position:sticky;top:43px;z-index:50;width:auto;height:auto;max-height:calc(100vh - 43px);max-height:calc(100dvh - 43px);overflow-y:auto;padding:8px 16px;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+  nav .brand{flex:1;margin:0;font-size:18px}
+  .menu-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--accent-soft);color:var(--accent);font:600 15px system-ui,-apple-system,sans-serif;cursor:pointer}
+  .menu-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  nav > a,nav .sub,nav .sub[hidden],nav .nav-extra{display:none}
+  nav.open{padding-bottom:12px}
+  nav.open > a{display:flex;align-items:center;width:100%;min-height:44px;margin:4px 0 0;padding:8px 12px;font-size:16px}
+  nav.open .sub,nav.open .sub[hidden]{display:block;width:100%;margin:0 0 4px}
+  nav.open .sub a{display:flex;align-items:center;min-height:44px;margin:0;padding:6px 12px 6px 28px;font-size:14.5px;line-height:1.35}
+  nav.open .sub a.ex{padding-left:44px;font-size:13.5px}
+  nav.open .nav-extra{display:block;width:100%;margin-top:8px;padding-top:8px}
+  nav.open .nav-extra a{display:flex;align-items:center;min-height:44px;margin:0;padding:8px 12px;font-size:16px}
+  main{padding:28px 16px 72px}
+  h2{font-size:28px}
+  .eq{font-size:15.5px;padding:10px 12px}
+  .fig{margin:20px -16px;padding:10px 4px 8px;border-left:0;border-right:0;border-radius:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .fig svg{min-width:560px}
+  .fig figcaption{padding:0 12px;position:sticky;left:0}
+  .tw{margin-left:-16px;margin-right:-16px;padding:0 16px}
+}
+
+
+.site-switch{position:sticky;top:0;z-index:70;display:flex;align-items:center;gap:4px;height:42px;padding:0 10px;padding-top:env(safe-area-inset-top,0px);box-sizing:content-box;background:#14243b;border-bottom:1px solid #0b1626;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.site-switch a{color:#c9d6ea;text-decoration:none;padding:7px 12px;border-radius:7px;white-space:nowrap}
+.site-switch a:hover{background:#1f3556;color:#fff}
+.site-switch a[aria-current]{background:#3a64a3;color:#fff}
+.site-switch a:focus-visible{outline:2px solid #8fb0e6;outline-offset:1px}
+.site-switch .chrono{margin-left:auto;font:600 12px/1 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;color:#c9d6ea;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 9px;white-space:nowrap}
+@media (max-width:420px){.site-switch{gap:2px;padding:0 6px}.site-switch a{padding:7px 8px;font-size:13px}.site-switch .chrono{padding:4px 7px;font-size:11px}}
+@media print{.site-switch{display:none}}
+
+main a{color:var(--accent);text-underline-offset:3px}
+main a:hover{text-decoration-thickness:2px}
+.site-switch button{cursor:pointer;color:#dce7f7;border:0;background:transparent;display:flex;align-items:center;justify-content:center;height:36px;width:34px;padding:5px}
+.site-switch button:hover{background:#294365;border-radius:6px}
+nav .brand{color:var(--ink);font-weight:600;letter-spacing:-.4px}
+nav .brand a{margin:0;padding:0;display:inline;color:inherit;font:inherit}
+nav .sub a.current{color:var(--accent);font-weight:650}
+nav .sub{border-left:1px solid var(--line)}
+nav .sub a{margin-left:0;padding-left:14px}
+nav .nav-extra{font-size:13px;color:var(--muted)}
+main{padding-top:62px}
+.part>h2{margin-bottom:26px}
+.part>p.lead{margin-bottom:32px}
+.part h3{margin-top:30px}
+.part>.cards+section{margin-top:46px}
+.cards a{display:block;color:var(--ink);text-decoration:none;padding:17px 18px;font-size:15px;line-height:1.55}
+.cards a:hover{border-color:var(--accent)}
+.cards a b{color:var(--accent);font-size:19px;margin-bottom:8px}
+.cards a b span{float:right;font:16px system-ui}
+.eq{line-height:1.57;font-size:18px;white-space:normal;overflow-wrap:anywhere}
+.def{font-size:16.5px}
+.tw table{font-variant-numeric:tabular-nums}
+th{background:var(--panel)}
+td:first-child{font-weight:550}
+.tw tr:last-child td{border-bottom:1px solid var(--line)}
+.details-body>:first-child{margin-top:6px}
+.details-body table th{background:var(--accent-soft);color:var(--ink)}
+.details-body .eq{font-size:17px}
+.details-body p:last-child{margin-bottom:6px}
+#questions details{margin:10px 0}
+details[open] summary{padding-bottom:8px}
+summary{line-height:1.45}
+.refs a{display:block;margin:6px 0;font-size:15px}
+.lab{margin-top:24px;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:15px}
+.lab h3{margin:0 0 8px}
+.lab label{display:flex;align-items:baseline;justify-content:space-between;font-weight:600;font-size:15px;gap:12px;flex-wrap:wrap}
+.lab output{font:600 19px Georgia,serif;color:var(--accent)}
+.lab input{width:100%;margin:12px 0 0;accent-color:var(--accent);cursor:pointer}
+.lab .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.lab .readout{padding:14px 0 0;border-top:1px solid var(--line);margin-top:14px;font-variant-numeric:tabular-nums}
+.readout p{margin-bottom:6px}
+.lab button{cursor:pointer;color:var(--accent);background:var(--accent-soft);border:none;font:600 14px system-ui;padding:7px 12px;border-radius:6px;margin:6px 5px 0 0}
+.lab button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+.lab .meter{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);margin:10px 0}
+.lab .meter span{background:var(--accent);transition:width .15s}
+.lab .meter span+span{background:var(--s2)}
+.lab small{display:block;color:var(--muted);font-size:13.5px}
+.lab .key{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--accent);margin-right:5px}
+.lab .key.alt{background:var(--s2);margin-left:12px}
+.part>.chapter{font-size:13px;font-weight:650;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.toplink{display:block;margin-top:44px;text-align:right;font-size:14px}
+@media(min-width:821px){nav{scrollbar-width:thin;padding-top:38px}.part>h2{font-size:39px}}
+@media(max-width:820px){
+ main{padding-top:28px}.part>h2{font-size:30px}.part>p.lead{font-size:18px}.part{margin-bottom:76px}.part section{margin-bottom:50px}
+ .cards{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+ .part section h2{font-size:23px}
+ .eq{font-size:16.5px}.lab{padding:14px}.lab label{gap:4px}
+ .tw{margin:16px 0;padding:0}.tw table{font-size:14px}td,th{padding:8px 7px}
+ .tw:not(.wide) td,.tw:not(.wide) th{overflow-wrap:break-word;hyphens:auto}
+ .wide table{min-width:510px}
+ nav.open .sub[hidden]{display:none}
+ nav.open .sub{display:block}
+ nav.open .sub a{padding:9px 16px}
+ .site-switch a{font-size:13px;padding:7px 8px}
+}
+@media(max-width:400px){.site-switch{gap:1px;padding:0 4px}.site-switch a{padding:7px 6px;font-size:12px}.site-switch .chrono{font-size:11px;padding:4px 5px}.site-switch button{width:29px}nav .brand{font-size:17px}.lab .key.alt{margin-left:4px}}
+@media(max-width:345px){.site-switch .chrono{display:none}.site-switch button{margin-left:auto}}
+@media print{
+ :root,:root[data-theme]{--bg:#fff;--panel:#f6f7f8;--accent:#29446b;--accent-soft:#eef2f8;--line:#c9cdd0;--ink:#13171c;--muted:#444;color-scheme:light}
+ nav,.site-switch,.lab,.toplink{display:none!important}.layout{display:block}main{padding:0}body{font-size:11pt}
+ .part{margin:0 auto;break-before:page}.part:first-child{break-before:auto}.part section{margin-bottom:24px}
+ h2,h3,summary{break-after:avoid}tr,.eq,.def,.simple,.card,.ev{break-inside:avoid}
+ details{background:none}details::details-content{display:block;content-visibility:visible}
+ .tw{overflow:visible}.tw table{font-size:10pt}a{text-decoration:none}
+}
+@media(max-width:560px){
+ .tw.wide table{min-width:0}
+ .tw:is(.wide,.medium) :is(table,tbody,tr,td){display:block;width:100%}
+ .tw:is(.wide,.medium) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .tw:is(.wide,.medium) tr{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+ .tw:is(.wide,.medium) tr td{padding:9px 12px;border:0}
+ .tw:is(.wide,.medium) tr td:first-child{background:var(--accent-soft);color:var(--accent);font-weight:650}
+ .tw:is(.wide,.medium) td[data-label]::before{content:attr(data-label);font-size:12px;font-weight:600;display:block;color:var(--muted);margin-bottom:3px}
+ .tw:is(.wide,.medium) tr td+td+td{border-top:1px solid var(--line)}
+}
+@media(min-width:561px) and (max-width:620px){
+ .wide table{min-width:0}
+}
+@media (max-width:560px){.site-switch a{white-space:normal;line-height:1.15;text-align:center;padding:4px 7px;flex-shrink:1}.site-switch .chrono,.site-switch button{flex-shrink:0}}
+@media (max-width:400px){.site-switch{gap:0;padding-left:4px;padding-right:4px}.site-switch a{padding:4px 5px;font-size:12px}.site-switch .chrono{padding:4px 6px;font-size:11px}}
+
+/* ---- ajouts : page de révision TAD ---- */
+.part ol{padding-left:22px;margin:0 0 16px}.part ol li{margin-bottom:6px}
+.simple p{margin:0}.simple p+p{margin-top:8px}
+.simple.heard{border-left-color:var(--s3);background:var(--s3-soft)}
+.simple.heard strong:first-child{color:var(--ink)}
+.ask{font-weight:600;font-size:16.5px;margin:18px 0 12px;padding-left:14px;border-left:3px solid var(--s2)}
+.model{margin:14px 0 6px;padding:12px 14px;border:1px dashed var(--accent);border-radius:8px;font-size:15px}
+.model span{display:block;font:600 12px system-ui,-apple-system,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.card.bad b{color:var(--s2)}.card.good b{color:var(--s3)}
+.card.good{border-color:var(--s3)}.card.bad{align-self:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.two .tw{margin:0}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+.tw.num td:not(:first-child),.tw.num th:not(:first-child){text-align:right}
+.tw.num td,.tw.num th{hyphens:none!important}.tw.num td:not(:first-child){white-space:nowrap}
+.tw.scroll table{min-width:560px}
+@media(max-width:820px){.tw.scroll{margin-left:-16px;margin-right:-16px;padding:0 16px}}
+.fig.sq svg{min-width:0;max-width:400px;margin:0 auto}
+.shot{margin:22px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.shot .frame{background:#fff;border-radius:6px;padding:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.shot img{display:block;width:100%;height:auto;margin:0 auto}
+.shot.square img{max-width:560px}
+.shot figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:8px}
+.figlink-p{margin:0 0 10px}
+.figlink{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--accent-soft)}
+.figlink::before{content:"";width:14px;height:11px;border:1.6px solid currentColor;border-radius:2px;flex-shrink:0}
+main a.t{color:inherit;text-decoration:underline dotted;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help}
+main a.t:hover,main a.t[aria-expanded=true]{color:var(--accent);text-decoration-style:solid}
+.pop{position:absolute;z-index:90;width:340px;max-width:calc(100vw - 24px);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.2);padding:12px 14px 12px;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pop[hidden]{display:none}
+.pop-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.pop-h b{font:600 18px Georgia,"Times New Roman",serif;color:var(--accent)}
+.pop-x{border:0;background:var(--panel);color:var(--muted);width:32px;height:32px;border-radius:8px;cursor:pointer;font:400 20px/1 system-ui;flex-shrink:0}
+.pop-x:hover{color:var(--ink)}.pop-x:focus-visible{outline:2px solid var(--accent)}
+.pop p{margin:0}
+.pop .pop-more{display:inline-block;margin-top:8px;font-size:13.5px;color:var(--accent)}
+.pop.figpop{width:700px}
+.pop.figpop .pop-img{background:#fff;border-radius:6px;padding:4px;max-height:70vh;overflow:auto}
+.pop.figpop img{display:block;width:100%;height:auto}
+.gloss-tools{position:sticky;top:43px;z-index:5;background:var(--bg);padding:10px 0;margin-bottom:8px}
+.gloss-tools input{width:100%;font:16px system-ui,-apple-system,sans-serif;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.gloss-tools input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gloss{margin:0}
+.gloss .entry{padding:12px 14px;border-radius:8px;border-bottom:1px solid var(--line)}
+.gloss dt{font:600 17px Georgia,"Times New Roman",serif;color:var(--accent)}
+.gloss dd{margin:3px 0 0;font-size:15.5px}
+.gloss .entry:target{background:var(--accent-soft)}
+.gloss .letter{font:600 13px system-ui;letter-spacing:.1em;color:var(--muted);margin:22px 0 4px;padding-left:14px}
+.gloss-empty{color:var(--muted)}
+#dico .entry{scroll-margin-top:120px}
+@media(max-width:820px){.gloss-tools{top:43px}.shot{margin:20px -16px;border-left:0;border-right:0;border-radius:0;padding:10px 6px}.shot.wide img{min-width:640px}.shot.square img{min-width:500px}.shot .frame::after{content:"Faites glisser pour voir tout le graphique →";display:block;font:12.5px system-ui;color:#666;padding:6px 4px 0;position:sticky;left:0}.pop.figpop .pop-img img{min-width:560px}}
+@media print{.pop,.figlink-p,.gloss-tools{display:none!important}.shot .frame{padding:0}main a.t{text-decoration:none}}
+
+/* ---- ajouts : modélisation financière ---- */
+.fig .t-o{fill:var(--s2);font-weight:600}.fig .t-g{fill:var(--s3);font-weight:600}
+.fig .hlring{fill:none;stroke:var(--s2);stroke-width:2.5}
+.code{margin:18px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.code figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);font:600 13px system-ui,-apple-system,sans-serif;color:var(--muted)}
+.code .copy{cursor:pointer;border:0;background:var(--accent-soft);color:var(--accent);font:600 13px system-ui,-apple-system,sans-serif;padding:6px 12px;border-radius:6px;min-height:32px}
+.code .copy:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.code pre{margin:0;padding:14px 16px;overflow:auto;font:13px/1.6 Menlo,Consolas,"Courier New",monospace;color:var(--ink);tab-size:4}
+.code .c{color:var(--s3)}.code .k{color:var(--accent);font-weight:600}.code .s{color:var(--s2)}.code .f{font-weight:600}.code .n{color:var(--s1)}
+.calc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 8px}
+.lab .calc-grid label{display:flex;flex-direction:column;align-items:stretch;gap:5px;font-size:13.5px;color:var(--muted)}
+.lab .calc-grid input{margin:0;font:16px system-ui,-apple-system,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:text;font-variant-numeric:tabular-nums}
+.lab .calc-grid input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.seg{display:flex;gap:6px;margin:4px 0 4px}.seg button{margin:0!important}
+.calc .readout p{margin:0 0 6px}
+.calc-tree{margin:14px 0 0;border:0;padding:0;background:transparent}
+.calc-tree svg{min-width:560px}
+@media(max-width:520px){.calc-grid{grid-template-columns:repeat(2,1fr)}}
+@media print{.code .copy{display:none}.code pre{white-space:pre-wrap}}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* bandeau des matières : défilement horizontal si nécessaire */
+.site-switch .subj{display:flex;align-items:center;gap:4px;min-width:0;flex:0 1 auto;height:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.site-switch .subj::-webkit-scrollbar{display:none}
+.site-switch .subj a{flex-shrink:0}
+.site-switch .subj.r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+.site-switch .subj.l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+.site-switch .subj.l.r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
+@media (max-width:560px){.site-switch .subj a{max-width:98px}}
+</style>
+<noscript><style>.menu-btn,.site-switch button,.chrono,.gloss-tools{display:none!important}@media(max-width:820px){nav{position:static;display:block}nav>a,nav .sub{display:block}nav .brand{margin-bottom:16px}}</style></noscript>
+</head><body>
+<div class="site-switch" role="navigation" aria-label="Choisir le cours"><span class="subj"><a href="index.html" data-eco>Économétrie</a><a href="gestion-des-risques.html">Gestion des risques</a><a href="actions-et-obligations.html">Actions et obligations</a><a href="analyse-des-donnees.html">Analyse des données</a><a href="modelisation-financiere.html" aria-current="page">Modélisation financière</a></span><span class="chrono" id="chrono" role="timer" aria-label="Temps passé sur le site">⏱ 0:00</span><button id="theme" type="button" aria-label="Changer le thème"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path/></svg></button></div>
+<div class="layout"><nav aria-label="Sommaire"><h1 class="brand"><a href="#options">Modélisation financière</a></h1><button class="menu-btn" type="button" aria-expanded="false">Sommaire</button><a href="#options" data-main aria-controls="sub-options">I · Les options</a><div class="sub" id="sub-options"><a href="#opt-def">Définition et vocabulaire</a><a href="#opt-carac">Strike, prime, échéance</a><a href="#opt-eu-us">Européenne ou américaine</a><a href="#opt-payoff">Payoff et gain net</a></div><a href="#binomial" data-main aria-controls="sub-binomial">II · Le modèle binomial</a><div class="sub" id="sub-binomial"><a href="#bin-but">À quoi sert-il ?</a><a href="#bin-idee">Deux scénarios par période</a><a href="#bin-param">Les paramètres</a><a href="#bin-rn">La probabilité risque-neutre</a><a href="#bin-arbre">Étape 1 · L’arbre des prix</a><a href="#bin-payoff">Étape 2 · Les payoffs</a><a href="#bin-retro">Étape 3 · La rétropropagation</a></div><a href="#europeenne" data-main aria-controls="sub-europeenne">III · L’option européenne</a><div class="sub" id="sub-europeenne"><a href="#eu-methode">La méthode</a><a href="#eu-call">Exemple : le call</a><a href="#eu-put">Exemple : le put</a></div><a href="#americaine" data-main aria-controls="sub-americaine">IV · L’option américaine</a><div class="sub" id="sub-americaine"><a href="#us-principe">Un arbre de décision</a><a href="#us-call">Le call : jamais exercé en avance</a><a href="#us-put">Le put : l’exercice anticipé</a><a href="#us-recap">Récapitulatif</a></div><a href="#vba" data-main aria-controls="sub-vba">V · Programmation VBA</a><div class="sub" id="sub-vba"><a href="#vba-utiliser">Utiliser les macros</a><a href="#vba-eu">Code : option européenne</a><a href="#vba-us">Code : option américaine</a><a href="#vba-test">Vérifier ses calculs</a></div><a href="#plus-loin" data-main aria-controls="sub-plus-loin">VI · Pour aller plus loin</a><div class="sub" id="sub-plus-loin"><a href="#pl-delta">Le delta et la couverture</a><a href="#pl-parite">La parité call-put</a><a href="#pl-bs">Vers Black-Scholes</a></div><a href="#revision" data-main aria-controls="sub-revision">Révisions</a><div class="sub" id="sub-revision"><a href="#rev-formules">Formules essentielles</a><a href="#rev-erreurs">Les erreurs à éviter</a><a href="#rev-questions">Questions de révision</a></div><a href="#dico" data-main>Dictionnaire</a><div class="nav-extra">Options européennes et américaines · modèle binomial CRR · VBA</div></nav><main>
+<article class="part" id="options"><div class="chapter">Partie I</div><h2>Les options : rappels</h2>
+<p class="lead">Une <a class="t" href="#g-option" data-g="option" aria-haspopup="dialog">option</a> est un droit : celui d’acheter ou de vendre un actif à un prix fixé d’avance. Avant de calculer son prix, il faut savoir qui paie quoi et ce que l’option rapporte à l’échéance.</p>
+<div class="cards"><a class="card" href="#opt-payoff"><b>Le call<span aria-hidden="true">→</span></b>Le droit d’<strong>acheter</strong>. Il rapporte quand le prix du sous-jacent monte au-dessus du strike.</a><a class="card" href="#opt-payoff"><b>Le put<span aria-hidden="true">→</span></b>Le droit de <strong>vendre</strong>. Il rapporte quand le prix du sous-jacent descend sous le strike.</a></div>
+<section id="opt-def"><h2>1. Définition et vocabulaire</h2>
+<p class="def">Une <strong>option</strong> est un contrat qui donne à son détenteur le <strong>droit, mais non l’obligation</strong>, d’acheter (<a class="t" href="#g-call" data-g="call" aria-haspopup="dialog">call</a>) ou de vendre (<a class="t" href="#g-put" data-g="put" aria-haspopup="dialog">put</a>) un <a class="t" href="#g-sous-jacent" data-g="sous-jacent" aria-haspopup="dialog">actif sous-jacent</a> à un prix fixé à l’avance (le <a class="t" href="#g-strike" data-g="strike" aria-haspopup="dialog">strike</a>), à une date déterminée pour une <a class="t" href="#g-europeenne" data-g="europeenne" aria-haspopup="dialog">option européenne</a>, ou jusqu’à cette date pour une <a class="t" href="#g-americaine" data-g="americaine" aria-haspopup="dialog">option américaine</a>.</p>
+<h3>Deux acteurs</h3>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Position</th><th scope="col">Ce qu’il fait</th><th scope="col">Ce qu’il risque</th></tr></thead><tbody>
+<tr><td data-label="Position">Acheteur (<a class="t" href="#g-long" data-g="long" aria-haspopup="dialog">long</a>)</td><td data-label="Ce qu’il fait">Il paie une <a class="t" href="#g-prime" data-g="prime" aria-haspopup="dialog">prime</a> pour obtenir le droit d’exercer l’option.</td><td data-label="Ce qu’il risque">Au pire, il perd la prime. Il n’est jamais obligé d’exercer.</td></tr>
+<tr><td data-label="Position">Vendeur (<a class="t" href="#g-short" data-g="short" aria-haspopup="dialog">short</a>)</td><td data-label="Ce qu’il fait">Il encaisse la prime et s’engage à respecter le contrat si l’acheteur <a class="t" href="#g-exercer" data-g="exercer" aria-haspopup="dialog">exerce</a>.</td><td data-label="Ce qu’il risque">Il subit le payoff de l’acheteur : sa perte peut être bien plus grande que la prime.</td></tr>
+</tbody></table></div>
+<div class="simple"><p><strong>Le vocabulaire des marchés.</strong> Acheteur d’une option d’achat sur l’or = <em>long call gold</em>. Vendeur d’une option de vente sur une action = <em>short put</em>.</p></div>
+</section>
+
+<section id="opt-carac"><h2>2. Strike, prime, échéance</h2>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Caractéristique</th><th scope="col">Ce que c’est</th><th scope="col">Notation</th><th scope="col">Exemple de la page</th></tr></thead><tbody>
+<tr><td data-label="Caractéristique"><a class="t" href="#g-strike" data-g="strike" aria-haspopup="dialog">Strike</a> ou prix d’exercice</td><td data-label="Ce que c’est">Le prix fixé à l’avance auquel on peut acheter (call) ou vendre (put) le sous-jacent.</td><td data-label="Notation">K</td><td data-label="Exemple de la page">100 €</td></tr>
+<tr><td data-label="Caractéristique"><a class="t" href="#g-prime" data-g="prime" aria-haspopup="dialog">Prime</a></td><td data-label="Ce que c’est">Le prix de l’option, payé par l’acheteur : le coût du droit.</td><td data-label="Notation">C (call), P (put)</td><td data-label="Exemple de la page">14,07&nbsp;€ pour le call, calculé plus loin</td></tr>
+<tr><td data-label="Caractéristique"><a class="t" href="#g-echeance" data-g="echeance" aria-haspopup="dialog">Échéance</a> ou maturité</td><td data-label="Ce que c’est">La date jusqu’à laquelle (ou à laquelle) on peut exercer. On note T la durée restante, en années.</td><td data-label="Notation">T</td><td data-label="Exemple de la page">2 ans</td></tr>
+<tr><td data-label="Caractéristique">Prix du sous-jacent</td><td data-label="Ce que c’est">Le prix de l’actif aujourd’hui, puis à chaque date.</td><td data-label="Notation">S₀, Sₜ</td><td data-label="Exemple de la page">S₀ = 100 €</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="opt-eu-us"><h2>3. Européenne ou américaine</h2>
+<div class="cards"><div class="card"><b>Option européenne</b>Exerçable <strong>uniquement à l’échéance</strong>. Une seule décision, à la fin.</div><div class="card"><b>Option américaine</b>Exerçable <strong>à tout moment jusqu’à l’échéance</strong>. À chaque date, on peut choisir d’exercer ou d’attendre.</div></div>
+<div class="simple"><p><strong>À savoir.</strong> Les noms ne disent rien du pays : on trouve des options américaines en Europe, et inversement. Comme elle offre plus de possibilités, une option américaine vaut <strong>toujours au moins autant</strong> que l’option européenne équivalente.</p></div>
+</section>
+
+<section id="opt-payoff"><h2>4. Payoff et gain net</h2>
+<p>Le <a class="t" href="#g-payoff" data-g="payoff" aria-haspopup="dialog">payoff</a> est ce que rapporte l’option au moment de l’exercice, <strong>sans compter la prime</strong>.</p>
+<p class="eq">Payoff du call = max(Sₜ − K ; 0)<br>Payoff du put = max(K − Sₜ ; 0)</p>
+<p class="muted">Sₜ : prix du sous-jacent au moment de l’exercice ; K : prix d’exercice.</p>
+<h3>Pourquoi la fonction max ?</h3>
+<p>La <a class="t" href="#g-max" data-g="max" aria-haspopup="dialog">fonction max</a> donne la plus grande des deux valeurs. Elle traduit le choix de l’acheteur, qui n’exerce que si cela lui rapporte quelque chose :</p>
+<ul><li>Si S = 144 € et K = 100 €, exercer le call rapporte 144 − 100 = 44 € : max(44 ; 0) = <strong>44 €</strong>.</li><li>Si S = 80 €, exercer ferait acheter 100 € un actif qui en vaut 80 : l’acheteur n’exerce pas. max(−20 ; 0) = <strong>0 €</strong>.</li></ul>
+<p class="def"><strong>Le payoff ne peut pas être négatif, mais l’acheteur peut perdre de l’argent : la prime.</strong> Le 0 de la fonction max vient du fait qu’il n’est pas obligé d’exercer. Pour connaître son vrai résultat, on calcule le <a class="t" href="#g-gain-net" data-g="gain-net" aria-haspopup="dialog">gain net</a> = payoff − prime.</p>
+<figure class="fig"><svg viewBox="0 0 720 300" role="img" aria-labelledby="t-payoff"><title id="t-payoff">Payoff et gain net d’un call et d’un put de strike 100</title><text class="t-b" x="50" y="18">Call acheté</text><text class="t-s t-m" x="142" y="18">K = 100, prime = 14,07 €</text><line class="grid" x1="50" y1="250.0" x2="350" y2="250.0"/><text class="t-s t-m" x="42" y="254.0" text-anchor="end">-20</text><line class="grid" x1="50" y1="178.0" x2="350" y2="178.0"/><text class="t-s t-m" x="42" y="182.0" text-anchor="end">0</text><line class="grid" x1="50" y1="106.0" x2="350" y2="106.0"/><text class="t-s t-m" x="42" y="110.0" text-anchor="end">20</text><line class="grid" x1="50" y1="34.0" x2="350" y2="34.0"/><text class="t-s t-m" x="42" y="38.0" text-anchor="end">40</text><text class="t-s t-m" x="50.0" y="266" text-anchor="middle">60</text><text class="t-s t-m" x="125.0" y="266" text-anchor="middle">80</text><text class="t-s t-m" x="200.0" y="266" text-anchor="middle">100</text><text class="t-s t-m" x="275.0" y="266" text-anchor="middle">120</text><text class="t-s t-m" x="350.0" y="266" text-anchor="middle">140</text><line class="ax" x1="50" y1="178.0" x2="350" y2="178.0"/><text class="t-s t-m" x="350" y="282" text-anchor="end">Prix du sous-jacent à l’échéance</text><polyline class="s1 w3" points="50.0,178.0 200.0,178.0 350.0,34.0"/><polyline class="s2 w2 dash" points="50.0,228.7 200.0,228.7 350.0,84.7"/><circle class="f2 dot" cx="252.8" cy="178.0" r="5"/><text class="t-s halo" x="258.8" y="168.0" text-anchor="start">seuil 114,07</text><text class="t-s halo" x="54.0" y="244.7" text-anchor="start">perte max = prime</text><text class="t-b" x="410" y="18">Put acheté</text><text class="t-s t-m" x="502" y="18">K = 100, prime = 4,55 €</text><line class="grid" x1="410" y1="250.0" x2="710" y2="250.0"/><text class="t-s t-m" x="402" y="254.0" text-anchor="end">-20</text><line class="grid" x1="410" y1="178.0" x2="710" y2="178.0"/><text class="t-s t-m" x="402" y="182.0" text-anchor="end">0</text><line class="grid" x1="410" y1="106.0" x2="710" y2="106.0"/><text class="t-s t-m" x="402" y="110.0" text-anchor="end">20</text><line class="grid" x1="410" y1="34.0" x2="710" y2="34.0"/><text class="t-s t-m" x="402" y="38.0" text-anchor="end">40</text><text class="t-s t-m" x="410.0" y="266" text-anchor="middle">60</text><text class="t-s t-m" x="485.0" y="266" text-anchor="middle">80</text><text class="t-s t-m" x="560.0" y="266" text-anchor="middle">100</text><text class="t-s t-m" x="635.0" y="266" text-anchor="middle">120</text><text class="t-s t-m" x="710.0" y="266" text-anchor="middle">140</text><line class="ax" x1="410" y1="178.0" x2="710" y2="178.0"/><text class="t-s t-m" x="710" y="282" text-anchor="end">Prix du sous-jacent à l’échéance</text><polyline class="s1 w3" points="410.0,34.0 560.0,178.0 710.0,178.0"/><polyline class="s2 w2 dash" points="410.0,50.4 560.0,194.4 710.0,194.4"/><circle class="f2 dot" cx="542.9" cy="178.0" r="5"/><text class="t-s halo" x="536.9" y="168.0" text-anchor="end">seuil 95,45</text><text class="t-s halo" x="706.0" y="210.4" text-anchor="end">perte max = prime</text><rect x="60" y="286" width="18" height="4" class="f1"/><text class="t-s" x="84" y="292">Payoff</text><rect x="160" y="286" width="18" height="4" class="f2"/><text class="t-s" x="184" y="292">Gain net = payoff − prime</text></svg><figcaption>En bleu, le payoff ; en orange, le gain net, décalé vers le bas du montant de la prime. Les primes sont celles calculées dans les parties III et IV.</figcaption></figure>
+<div class="tw num"><table>
+<thead><tr><th scope="col">Prix à l’échéance</th><th scope="col">Payoff du call</th><th scope="col">Gain net de l’acheteur</th><th scope="col">Gain net du vendeur</th></tr></thead><tbody>
+<tr><td data-label="Prix à l’échéance">80,00&nbsp;€</td><td data-label="Payoff du call">0,00&nbsp;€</td><td data-label="Gain net de l’acheteur">-14,07&nbsp;€</td><td data-label="Gain net du vendeur">14,07&nbsp;€</td></tr>
+<tr><td data-label="Prix à l’échéance">100,00&nbsp;€</td><td data-label="Payoff du call">0,00&nbsp;€</td><td data-label="Gain net de l’acheteur">-14,07&nbsp;€</td><td data-label="Gain net du vendeur">14,07&nbsp;€</td></tr>
+<tr><td data-label="Prix à l’échéance">114,07&nbsp;€</td><td data-label="Payoff du call">14,07&nbsp;€</td><td data-label="Gain net de l’acheteur">0,00&nbsp;€</td><td data-label="Gain net du vendeur">0,00&nbsp;€</td></tr>
+<tr><td data-label="Prix à l’échéance">144,00&nbsp;€</td><td data-label="Payoff du call">44,00&nbsp;€</td><td data-label="Gain net de l’acheteur">29,93&nbsp;€</td><td data-label="Gain net du vendeur">-29,93&nbsp;€</td></tr>
+</tbody></table></div>
+<p class="muted">Call de strike 100 € et de prime 14,07&nbsp;€. Ce que gagne l’acheteur, le vendeur le perd, et inversement.</p>
+</section>
+
+<a class="toplink" href="#options">Retour au début ↑</a></article>
+<article class="part" id="binomial"><div class="chapter">Partie II</div><h2>Le modèle binomial</h2>
+<p class="lead">Le <a class="t" href="#g-binomial" data-g="binomial" aria-haspopup="dialog">modèle binomial</a> calcule le prix théorique d’une option aujourd’hui (t = 0). On connaît le prix du sous-jacent aujourd’hui, mais pas son prix futur : le modèle simplifie l’avenir en un arbre de scénarios.</p>
+<section id="bin-but"><h2>1. À quoi sert le modèle binomial ?</h2>
+<ol><li><strong>Donner un prix aux options</strong>, calls comme puts : c’est son usage principal.</li><li><strong>Valoriser les options américaines.</strong> La formule de <a class="t" href="#g-black-scholes" data-g="black-scholes" aria-haspopup="dialog">Black-Scholes</a> ne traite que les options européennes ; l’arbre permet de vérifier à chaque date s’il vaut mieux exercer ou attendre.</li><li><strong>Couvrir une option</strong> : à chaque nœud, l’arbre donne le nombre d’actions à détenir pour reproduire l’option, le <a class="t" href="#g-delta" data-g="delta" aria-haspopup="dialog">delta</a>.</li></ol>
+<div class="simple"><p><strong>Pourquoi le prix obtenu est le « bon » ?</strong> Avec des actions et de l’argent placé au <a class="t" href="#g-taux-sans-risque" data-g="taux-sans-risque" aria-haspopup="dialog">taux sans risque</a>, on peut construire un portefeuille qui rapporte exactement la même chose que l’option dans tous les scénarios. L’option doit coûter le prix de ce portefeuille, sinon on pourrait gagner de l’argent sans risque : c’est l’<strong>absence d’<a class="t" href="#g-arbitrage" data-g="arbitrage" aria-haspopup="dialog">arbitrage</a></strong>.</p></div>
+</section>
+
+<section id="bin-idee"><h2>2. L’idée : deux scénarios par période</h2>
+<p>On découpe la durée T en N périodes de même longueur Δt. À chaque période, le prix du sous-jacent ne peut faire que deux choses : <strong>monter</strong> (il est multiplié par u) ou <strong>baisser</strong> (il est multiplié par d). D’où le nom « binomial ».</p>
+<div class="tl"><div class="ev"><div class="date">Étape 1 · L’arbre des prix</div><p>On construit tous les prix possibles du sous-jacent, période par période : chaque <a class="t" href="#g-noeud" data-g="noeud" aria-haspopup="dialog">nœud</a> a deux successeurs.</p></div><div class="ev"><div class="date">Étape 2 · Les payoffs</div><p>On calcule ce que rapporterait l’option à chaque nœud concerné.</p></div><div class="ev"><div class="date">Étape 3 · La <a class="t" href="#g-retropropagation" data-g="retropropagation" aria-haspopup="dialog">rétropropagation</a></div><p>On remonte l’arbre de droite à gauche jusqu’au prix d’aujourd’hui.</p></div></div>
+<p>La version la plus utilisée est celle de <a class="t" href="#g-crr" data-g="crr" aria-haspopup="dialog">Cox, Ross et Rubinstein (CRR)</a>, qui fixe u et d à partir de la <a class="t" href="#g-volatilite" data-g="volatilite" aria-haspopup="dialog">volatilité</a>.</p>
+</section>
+
+<section id="bin-param"><h2>3. Les paramètres</h2>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Paramètre</th><th scope="col">Définition</th><th scope="col">Formule</th><th scope="col">Exemple</th></tr></thead><tbody>
+<tr><td data-label="Paramètre">S₀</td><td data-label="Définition">Prix du sous-jacent aujourd’hui</td><td data-label="Formule">Donné</td><td data-label="Exemple">100 €</td></tr>
+<tr><td data-label="Paramètre">K</td><td data-label="Définition"><a class="t" href="#g-strike" data-g="strike" aria-haspopup="dialog">Strike</a> : prix d’exercice</td><td data-label="Formule">Donné</td><td data-label="Exemple">100 €</td></tr>
+<tr><td data-label="Paramètre">T</td><td data-label="Définition">Maturité : durée jusqu’à l’échéance, en années</td><td data-label="Formule">Donné</td><td data-label="Exemple">2 ans</td></tr>
+<tr><td data-label="Paramètre">N</td><td data-label="Définition">Nombre de périodes de l’arbre</td><td data-label="Formule">Donné</td><td data-label="Exemple">2</td></tr>
+<tr><td data-label="Paramètre">Δt</td><td data-label="Définition">Durée d’une <a class="t" href="#g-periode" data-g="periode" aria-haspopup="dialog">période (Δt)</a></td><td data-label="Formule">Δt = T / N</td><td data-label="Exemple">1 an</td></tr>
+<tr><td data-label="Paramètre">σ</td><td data-label="Définition"><a class="t" href="#g-volatilite" data-g="volatilite" aria-haspopup="dialog">Volatilité</a> annuelle du sous-jacent</td><td data-label="Formule">Donnée</td><td data-label="Exemple">18,23 %</td></tr>
+<tr><td data-label="Paramètre">r</td><td data-label="Définition"><a class="t" href="#g-taux-sans-risque" data-g="taux-sans-risque" aria-haspopup="dialog">Taux sans risque</a> annuel, en décimal</td><td data-label="Formule">Donné</td><td data-label="Exemple">5 % = 0,05</td></tr>
+<tr><td data-label="Paramètre">u</td><td data-label="Définition"><a class="t" href="#g-u-d" data-g="u-d" aria-haspopup="dialog">Facteur de hausse</a></td><td data-label="Formule">u = e<sup>σ√Δt</sup></td><td data-label="Exemple">1,20</td></tr>
+<tr><td data-label="Paramètre">d</td><td data-label="Définition">Facteur de baisse</td><td data-label="Formule">d = 1 / u</td><td data-label="Exemple">0,8333</td></tr>
+<tr><td data-label="Paramètre">p</td><td data-label="Définition"><a class="t" href="#g-proba-rn" data-g="proba-rn" aria-haspopup="dialog">Probabilité risque-neutre</a> de hausse</td><td data-label="Formule">p = (e<sup>rΔt</sup> − d) / (u − d)</td><td data-label="Exemple">0,5944</td></tr>
+<tr><td data-label="Paramètre">1 − p</td><td data-label="Définition">Probabilité risque-neutre de baisse</td><td data-label="Formule">1 − p</td><td data-label="Exemple">0,4056</td></tr>
+</tbody></table></div>
+<div class="simple"><p><strong>D’où viennent ces valeurs ?</strong> Les schémas du cours utilisent u = 1,20 et d = 0,8333, sans donner r ni σ. Pour aller jusqu’au prix final, on prend ici r = 5 % et σ = 18,23 %, la volatilité qui donne exactement u = e<sup>σ×1</sup> = 1,20.</p></div>
+<div class="simple"><p><strong>Que représentent u et d ?</strong> Seulement l’ampleur de la variation sur une période : +20 % en cas de hausse (× 1,20), −16,67 % en cas de baisse (× 0,8333). Comme d = 1/u, une hausse suivie d’une baisse ramène au prix de départ.</p></div>
+</section>
+
+<section id="bin-rn"><h2>4. La probabilité risque-neutre</h2>
+<p class="eq">p = (e<sup>rΔt</sup> − d) / (u − d)  ·  ici p = (e<sup>0,05</sup> − 0,8333) / (1,20 − 0,8333) = 0,5944</p>
+<p class="def"><strong>Ce ne sont pas les vraies chances de hausse ou de baisse.</strong> Ce sont des probabilités théoriques qui donnent le prix de l’option <strong>sans arbitrage</strong> : on calcule l’<a class="t" href="#g-esperance" data-g="esperance" aria-haspopup="dialog">espérance</a> des valeurs futures avec p et 1 − p, puis on l’<a class="t" href="#g-actualiser" data-g="actualiser" aria-haspopup="dialog">actualise</a> au taux sans risque.</p>
+<h3>Pourquoi ça marche : la réplication</h3>
+<p>Plaçons-nous au nœud où le sous-jacent vaut 120 €. Une période plus tard, il vaudra 144 € ou 100 €, et le call rapportera 44 € ou 0 €. On peut obtenir exactement le même résultat avec un <a class="t" href="#g-replication" data-g="replication" aria-haspopup="dialog">portefeuille de réplication</a> :</p>
+<div class="tw num"><table>
+<thead><tr><th scope="col">Portefeuille</th><th scope="col">Si le prix monte à 144 €</th><th scope="col">Si le prix baisse à 100 €</th></tr></thead><tbody>
+<tr><td data-label="Portefeuille">Acheter 1 action</td><td data-label="Si le prix monte à 144 €">+144 €</td><td data-label="Si le prix baisse à 100 €">+100 €</td></tr>
+<tr><td data-label="Portefeuille">Emprunter 95,12&nbsp;€ (à rembourser 100,00&nbsp;€)</td><td data-label="Si le prix monte à 144 €">−100 €</td><td data-label="Si le prix baisse à 100 €">−100 €</td></tr>
+<tr><td data-label="Portefeuille"><strong>Total</strong></td><td data-label="Si le prix monte à 144 €"><strong>44 €</strong></td><td data-label="Si le prix baisse à 100 €"><strong>0 €</strong></td></tr>
+</tbody></table></div>
+<p>Ce portefeuille coûte 120 − 95,12 = <strong>24,88&nbsp;€</strong>. Le call doit donc valoir 24,88&nbsp;€, sinon on achèterait le moins cher des deux pour revendre l’autre, sans risque. Avec la formule et les probabilités risque-neutres, on trouve exactement la même valeur (voir la <a href="#eu-call">partie III</a>) : p sert de raccourci de calcul.</p>
+<div class="simple"><p><strong>Une condition à vérifier.</strong> Il faut 0 &lt; p &lt; 1, c’est-à-dire d &lt; e<sup>rΔt</sup> &lt; u : le placement sans risque doit rapporter plus qu’une baisse et moins qu’une hausse. Sinon, il y a un arbitrage et le modèle n’a plus de sens. Le code VBA de la page le vérifie.</p></div>
+</section>
+
+<section id="bin-arbre"><h2>5. Étape 1 : l’arbre des prix</h2>
+<figure class="fig"><svg viewBox="0 0 640 416" role="img" aria-labelledby="t-arbre"><title id="t-arbre">Arbre des prix du sous-jacent sur deux périodes</title><line class="km" x1="80.0" y1="194" x2="300.0" y2="120"/><text class="t-s t-m" x="164" y="147">× 1,20</text><line class="km" x1="80.0" y1="194" x2="300.0" y2="268"/><text class="t-s t-m" x="164" y="251">× 0,8333</text><line class="km" x1="300.0" y1="120" x2="520.0" y2="46"/><line class="km" x1="300.0" y1="120" x2="520.0" y2="194"/><line class="km" x1="300.0" y1="268" x2="520.0" y2="194"/><line class="km" x1="300.0" y1="268" x2="520.0" y2="342"/><circle class="f1 dot" cx="80.0" cy="194" r="7"/><text class="t-b halo" x="80.0" y="180" text-anchor="middle">100,00&nbsp;€</text><circle class="f1 dot" cx="300.0" cy="120" r="7"/><text class="t-b halo" x="300.0" y="106" text-anchor="middle">120,00&nbsp;€</text><circle class="f1 dot" cx="300.0" cy="268" r="7"/><text class="t-b halo" x="300.0" y="254" text-anchor="middle">83,33&nbsp;€</text><circle class="f1 dot" cx="520.0" cy="46" r="7"/><text class="t-b halo" x="520.0" y="32" text-anchor="middle">144,00&nbsp;€</text><circle class="f1 dot" cx="520.0" cy="194" r="7"/><text class="t-b halo" x="520.0" y="180" text-anchor="middle">100,00&nbsp;€</text><circle class="f1 dot" cx="520.0" cy="342" r="7"/><text class="t-b halo" x="520.0" y="328" text-anchor="middle">69,44&nbsp;€</text><text class="t-s t-m" x="80.0" y="408" text-anchor="middle">t = 0</text><text class="t-s t-m" x="300.0" y="408" text-anchor="middle">t = 1</text><text class="t-s t-m" x="520.0" y="408" text-anchor="middle">t = 2</text></svg><figcaption>Arbre binomial CRR, N = 2, S₀ = 100 €, u = 1,20, d = 0,8333.</figcaption></figure>
+<p>Pour calculer directement les prix à l’échéance, sans construire tout l’arbre :</p>
+<p class="eq">S(N, i) = S₀ × u<sup>N−i</sup> × d<sup>i</sup>   avec i = nombre de baisses, N − i = nombre de hausses, i allant de 0 à N</p>
+<div class="tw num"><table>
+<thead><tr><th scope="col">i (baisses)</th><th scope="col">Hausses</th><th scope="col">Calcul</th><th scope="col">Prix à t = 2</th></tr></thead><tbody>
+<tr><td data-label="i (baisses)">0</td><td data-label="Hausses">2</td><td data-label="Calcul">100 × 1,20² × 0,8333⁰</td><td data-label="Prix à t = 2">144,00&nbsp;€</td></tr>
+<tr><td data-label="i (baisses)">1</td><td data-label="Hausses">1</td><td data-label="Calcul">100 × 1,20 × 0,8333</td><td data-label="Prix à t = 2">100,00&nbsp;€</td></tr>
+<tr><td data-label="i (baisses)">2</td><td data-label="Hausses">0</td><td data-label="Calcul">100 × 1,20⁰ × 0,8333²</td><td data-label="Prix à t = 2">69,44&nbsp;€</td></tr>
+</tbody></table></div>
+<p class="def"><strong>Avec N périodes, il y a N + 1 prix à l’échéance.</strong> Pour N = 2, il y a 4 chemins (hausse-hausse, hausse-baisse, baisse-hausse, baisse-baisse), mais seulement <strong>3 prix</strong> : hausse-baisse et baisse-hausse donnent tous deux 100 €, car u × d = 1. On dit que l’arbre est <a class="t" href="#g-recombinant" data-g="recombinant" aria-haspopup="dialog">arbre recombinant</a>.</p>
+</section>
+
+<section id="bin-payoff"><h2>6. Étape 2 : les payoffs</h2>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Option</th><th scope="col">Où calcule-t-on les payoffs ?</th><th scope="col">Pourquoi</th></tr></thead><tbody>
+<tr><td data-label="Option">Européenne</td><td data-label="Où calcule-t-on les payoffs ?">Uniquement à l’échéance (t = N).</td><td data-label="Pourquoi">Elle ne peut être exercée qu’à la fin.</td></tr>
+<tr><td data-label="Option">Américaine</td><td data-label="Où calcule-t-on les payoffs ?">À <strong>tous</strong> les nœuds, y compris t = 0.</td><td data-label="Pourquoi">Elle peut être exercée à tout moment : à chaque nœud, il faut connaître le gain d’un exercice immédiat.</td></tr>
+</tbody></table></div>
+<div class="tw num"><table>
+<thead><tr><th scope="col">Prix à t = 2</th><th scope="col">Payoff du call</th><th scope="col">Payoff du put</th></tr></thead><tbody>
+<tr><td data-label="Prix à t = 2">144,00&nbsp;€</td><td data-label="Payoff du call">max(144 − 100 ; 0) = 44 €</td><td data-label="Payoff du put">max(100 − 144 ; 0) = 0 €</td></tr>
+<tr><td data-label="Prix à t = 2">100,00&nbsp;€</td><td data-label="Payoff du call">max(100 − 100 ; 0) = 0 €</td><td data-label="Payoff du put">max(100 − 100 ; 0) = 0 €</td></tr>
+<tr><td data-label="Prix à t = 2">69,44&nbsp;€</td><td data-label="Payoff du call">max(69,44 − 100 ; 0) = 0 €</td><td data-label="Payoff du put">max(100 − 69,44 ; 0) = 30,56&nbsp;€</td></tr>
+</tbody></table></div>
+<div class="simple"><p><strong>Call ou put ?</strong> Toute la méthode est identique. Seule la formule du payoff change : max(S − K ; 0) pour un call, max(K − S ; 0) pour un put.</p></div>
+</section>
+
+<section id="bin-retro"><h2>7. Étape 3 : la rétropropagation</h2>
+<p>On remonte l’arbre de droite à gauche. À chaque nœud, la valeur de l’option est l’espérance risque-neutre des deux valeurs suivantes, actualisée sur une période. C’est la <a class="t" href="#g-continuation" data-g="continuation" aria-haspopup="dialog">valeur de continuation</a>.</p>
+<p class="eq">V(j, i) = e<sup>−rΔt</sup> × [ p × V(j+1, i) + (1 − p) × V(j+1, i+1) ]</p>
+<p class="muted">V(j, i) : valeur de l’option au nœud de la date j après i baisses. V(j+1, i) est le nœud suivant en cas de hausse, V(j+1, i+1) en cas de baisse.</p>
+<h3>Capitalisation continue ou discrète</h3>
+<div class="tw medium"><table>
+<thead><tr><th scope="col"></th><th scope="col"><a class="t" href="#g-capi-continue" data-g="capi-continue" aria-haspopup="dialog">Continue</a> (celle du cours)</th><th scope="col"><a class="t" href="#g-capi-discrete" data-g="capi-discrete" aria-haspopup="dialog">Discrète</a></th></tr></thead><tbody>
+<tr><td data-label="">Idée</td><td data-label="<a class="t" href="#g-capi-continue" data-g="capi-continue" aria-haspopup="dialog">Continue</a> (celle du cours)">Les intérêts sont réinvestis en permanence.</td><td data-label="<a class="t" href="#g-capi-discrete" data-g="capi-discrete" aria-haspopup="dialog">Discrète</a>">Les intérêts sont ajoutés à dates fixes.</td></tr>
+<tr><td data-label="">100 € à 5 % pendant 1 an</td><td data-label="<a class="t" href="#g-capi-continue" data-g="capi-continue" aria-haspopup="dialog">Continue</a> (celle du cours)">100 × e<sup>0,05</sup> ≈ 105,13 €</td><td data-label="<a class="t" href="#g-capi-discrete" data-g="capi-discrete" aria-haspopup="dialog">Discrète</a>">100 × 1,05 = 105 €</td></tr>
+<tr><td data-label="">Probabilité p</td><td data-label="<a class="t" href="#g-capi-continue" data-g="capi-continue" aria-haspopup="dialog">Continue</a> (celle du cours)">(e<sup>rΔt</sup> − d) / (u − d)</td><td data-label="<a class="t" href="#g-capi-discrete" data-g="capi-discrete" aria-haspopup="dialog">Discrète</a>">(1 + r<sub>Δt</sub> − d) / (u − d)</td></tr>
+<tr><td data-label="">Actualisation</td><td data-label="<a class="t" href="#g-capi-continue" data-g="capi-continue" aria-haspopup="dialog">Continue</a> (celle du cours)">× e<sup>−rΔt</sup></td><td data-label="<a class="t" href="#g-capi-discrete" data-g="capi-discrete" aria-haspopup="dialog">Discrète</a>">÷ (1 + r<sub>Δt</sub>)</td></tr>
+</tbody></table></div>
+<p class="def"><strong>Il ne faut pas mélanger les deux conventions.</strong> Si l’on actualise par 1 / (1 + r), il faut aussi calculer p avec 1 + r, et r doit être le taux d’<strong>une période</strong>, pas le taux annuel.</p>
+</section>
+
+<a class="toplink" href="#options">Retour au début ↑</a></article>
+<article class="part" id="europeenne"><div class="chapter">Partie III</div><h2>L’option européenne</h2>
+<p class="lead">Une seule décision, à l’échéance : on calcule les payoffs à la fin de l’arbre, puis on remonte avec la formule de rétropropagation, sans jamais se demander s’il faut exercer avant.</p>
+<section id="eu-methode"><h2>1. La méthode</h2>
+<div class="tl"><div class="ev"><div class="date">1. Payoffs à l’échéance</div><p>Appliquer la formule du payoff aux N + 1 prix de la dernière date.</p></div><div class="ev"><div class="date">2. Première rétropropagation</div><p>Calculer la valeur de continuation de chaque nœud de la date N − 1.</p></div><div class="ev"><div class="date">3. Répéter jusqu’à t = 0</div><p>Recommencer avec les valeurs obtenues, jusqu’au nœud de départ : c’est le prix de l’option.</p></div></div>
+<p class="muted">Dans les exemples : e<sup>−rΔt</sup> = e<sup>−0,05</sup> = 0,9512, p = 0,5944, 1 − p = 0,4056.</p>
+</section>
+
+<section id="eu-call"><h2>2. Exemple : le call européen</h2>
+<figure class="fig"><svg viewBox="0 0 640 442" role="img" aria-labelledby="t-eucall"><title id="t-eucall">Arbre du call européen : prix du sous-jacent et valeur du call à chaque nœud</title><line class="km" x1="80.0" y1="194" x2="300.0" y2="120"/><text class="t-s t-m" x="164" y="147">× 1,20</text><line class="km" x1="80.0" y1="194" x2="300.0" y2="268"/><text class="t-s t-m" x="164" y="251">× 0,8333</text><line class="km" x1="300.0" y1="120" x2="520.0" y2="46"/><line class="km" x1="300.0" y1="120" x2="520.0" y2="194"/><line class="km" x1="300.0" y1="268" x2="520.0" y2="194"/><line class="km" x1="300.0" y1="268" x2="520.0" y2="342"/><circle class="f1 dot" cx="80.0" cy="194" r="7"/><text class="t-b halo" x="80.0" y="180" text-anchor="middle">100,00&nbsp;€</text><text class="t-s halo t-o" x="80.0" y="218" text-anchor="middle">14,07&nbsp;€</text><circle class="f1 dot" cx="300.0" cy="120" r="7"/><text class="t-b halo" x="300.0" y="106" text-anchor="middle">120,00&nbsp;€</text><text class="t-s halo t-o" x="300.0" y="144" text-anchor="middle">24,88&nbsp;€</text><circle class="f1 dot" cx="300.0" cy="268" r="7"/><text class="t-b halo" x="300.0" y="254" text-anchor="middle">83,33&nbsp;€</text><text class="t-s halo t-o" x="300.0" y="292" text-anchor="middle">0,00&nbsp;€</text><circle class="f1 dot" cx="520.0" cy="46" r="7"/><text class="t-b halo" x="520.0" y="32" text-anchor="middle">144,00&nbsp;€</text><text class="t-s halo t-o" x="520.0" y="70" text-anchor="middle">44,00&nbsp;€</text><circle class="f1 dot" cx="520.0" cy="194" r="7"/><text class="t-b halo" x="520.0" y="180" text-anchor="middle">100,00&nbsp;€</text><text class="t-s halo t-o" x="520.0" y="218" text-anchor="middle">0,00&nbsp;€</text><circle class="f1 dot" cx="520.0" cy="342" r="7"/><text class="t-b halo" x="520.0" y="328" text-anchor="middle">69,44&nbsp;€</text><text class="t-s halo t-o" x="520.0" y="366" text-anchor="middle">0,00&nbsp;€</text><text class="t-s t-m" x="80.0" y="408" text-anchor="middle">t = 0</text><text class="t-s t-m" x="300.0" y="408" text-anchor="middle">t = 1</text><text class="t-s t-m" x="520.0" y="408" text-anchor="middle">t = 2</text><rect x="20" y="424" width="10" height="10" rx="2" class="f1"/><text class="t-s" x="35" y="433">Prix du sous-jacent</text><rect x="191.8" y="424" width="10" height="10" rx="2" class="f2"/><text class="t-s" x="206.8" y="433">Valeur du call</text></svg><figcaption>Call européen, K = 100 €. Sous chaque nœud : la valeur du call.</figcaption></figure>
+<h3>De t = 2 vers t = 1</h3>
+<p class="eq">C<sub>hausse</sub> (nœud 120 €) = 0,9512 × [0,5944 × 44 + 0,4056 × 0] = <strong>24,88&nbsp;€</strong></p>
+<p class="eq">C<sub>baisse</sub> (nœud 83,33 €) = 0,9512 × [0,5944 × 0 + 0,4056 × 0] = <strong>0 €</strong></p>
+<h3>De t = 1 vers t = 0</h3>
+<p class="eq">C₀ = 0,9512 × [0,5944 × 24,88 + 0,4056 × 0] = <strong>14,07&nbsp;€</strong></p>
+<p class="def"><strong>Le call européen vaut 14,07&nbsp;€ aujourd’hui.</strong> Au nœud 120 €, on retrouve bien les 24,88&nbsp;€ du portefeuille de réplication.</p>
+</section>
+
+<section id="eu-put"><h2>3. Exemple : le put européen</h2>
+<figure class="fig"><svg viewBox="0 0 640 442" role="img" aria-labelledby="t-euput"><title id="t-euput">Arbre du put européen</title><line class="km" x1="80.0" y1="194" x2="300.0" y2="120"/><text class="t-s t-m" x="164" y="147">× 1,20</text><line class="km" x1="80.0" y1="194" x2="300.0" y2="268"/><text class="t-s t-m" x="164" y="251">× 0,8333</text><line class="km" x1="300.0" y1="120" x2="520.0" y2="46"/><line class="km" x1="300.0" y1="120" x2="520.0" y2="194"/><line class="km" x1="300.0" y1="268" x2="520.0" y2="194"/><line class="km" x1="300.0" y1="268" x2="520.0" y2="342"/><circle class="f1 dot" cx="80.0" cy="194" r="7"/><text class="t-b halo" x="80.0" y="180" text-anchor="middle">100,00&nbsp;€</text><text class="t-s halo t-o" x="80.0" y="218" text-anchor="middle">4,55&nbsp;€</text><circle class="f1 dot" cx="300.0" cy="120" r="7"/><text class="t-b halo" x="300.0" y="106" text-anchor="middle">120,00&nbsp;€</text><text class="t-s halo t-o" x="300.0" y="144" text-anchor="middle">0,00&nbsp;€</text><circle class="f1 dot" cx="300.0" cy="268" r="7"/><text class="t-b halo" x="300.0" y="254" text-anchor="middle">83,33&nbsp;€</text><text class="t-s halo t-o" x="300.0" y="292" text-anchor="middle">11,79&nbsp;€</text><circle class="f1 dot" cx="520.0" cy="46" r="7"/><text class="t-b halo" x="520.0" y="32" text-anchor="middle">144,00&nbsp;€</text><text class="t-s halo t-o" x="520.0" y="70" text-anchor="middle">0,00&nbsp;€</text><circle class="f1 dot" cx="520.0" cy="194" r="7"/><text class="t-b halo" x="520.0" y="180" text-anchor="middle">100,00&nbsp;€</text><text class="t-s halo t-o" x="520.0" y="218" text-anchor="middle">0,00&nbsp;€</text><circle class="f1 dot" cx="520.0" cy="342" r="7"/><text class="t-b halo" x="520.0" y="328" text-anchor="middle">69,44&nbsp;€</text><text class="t-s halo t-o" x="520.0" y="366" text-anchor="middle">30,56&nbsp;€</text><text class="t-s t-m" x="80.0" y="408" text-anchor="middle">t = 0</text><text class="t-s t-m" x="300.0" y="408" text-anchor="middle">t = 1</text><text class="t-s t-m" x="520.0" y="408" text-anchor="middle">t = 2</text><rect x="20" y="424" width="10" height="10" rx="2" class="f1"/><text class="t-s" x="35" y="433">Prix du sous-jacent</text><rect x="191.8" y="424" width="10" height="10" rx="2" class="f2"/><text class="t-s" x="206.8" y="433">Valeur du put</text></svg><figcaption>Put européen, K = 100 €. Même arbre de prix, seul le payoff change.</figcaption></figure>
+<p class="eq">P<sub>hausse</sub> = 0,9512 × [0,5944 × 0 + 0,4056 × 0] = 0 €</p>
+<p class="eq">P<sub>baisse</sub> = 0,9512 × [0,5944 × 0 + 0,4056 × 30,56] = <strong>11,79&nbsp;€</strong></p>
+<p class="eq">P₀ = 0,9512 × [0,5944 × 0 + 0,4056 × 11,79] = <strong>4,55&nbsp;€</strong></p>
+</section>
+
+<a class="toplink" href="#options">Retour au début ↑</a></article>
+<article class="part" id="americaine"><div class="chapter">Partie IV</div><h2>L’option américaine</h2>
+<p class="lead">L’option peut être exercée à tout moment. L’arbre devient un <strong>arbre de décision</strong> : à chaque nœud, on se demande s’il vaut mieux exercer tout de suite ou garder l’option.</p>
+<section id="us-principe"><h2>1. Un arbre de décision</h2>
+<p class="eq">V(nœud) = max( payoff d’un exercice immédiat ; valeur de continuation )</p>
+<div class="tl"><div class="ev"><div class="date">1. Payoffs à tous les nœuds</div><p>Appliquer max(Sₜ − K ; 0) (ou max(K − Sₜ ; 0) pour un put) au prix de chaque nœud, pas seulement à l’échéance.</p></div><div class="ev"><div class="date">2. Première rétropropagation</div><p>Remonter d’une période et calculer la valeur de continuation de chaque nœud.</p></div><div class="ev"><div class="date">3. Comparer</div><p>À chaque nœud, comparer le payoff d’un <a class="t" href="#g-exercice-anticipe" data-g="exercice-anticipe" aria-haspopup="dialog">exercice immédiat</a> et la valeur de continuation. Garder la plus grande.</p></div><div class="ev"><div class="date">4. Répéter jusqu’à t = 0</div><p>Continuer à remonter en utilisant à chaque fois la valeur maximale retenue.</p></div></div>
+<div class="simple"><p><strong>La différence avec l’européenne,</strong> c’est uniquement l’étape 3. Si l’exercice immédiat n’est jamais meilleur, l’option américaine vaut exactement l’européenne.</p></div>
+</section>
+
+<section id="us-call"><h2>2. Le call américain : jamais exercé en avance</h2>
+<div class="tw num scroll"><table>
+<thead><tr><th scope="col">Nœud</th><th scope="col">Exercice immédiat</th><th scope="col">Continuation</th><th scope="col">Décision</th><th scope="col">Valeur</th></tr></thead><tbody>
+<tr><td data-label="Nœud">t = 1, S = 120 €</td><td data-label="Exercice immédiat">20,00&nbsp;€</td><td data-label="Continuation">24,88&nbsp;€</td><td data-label="Décision">Continuer</td><td data-label="Valeur">24,88&nbsp;€</td></tr>
+<tr><td data-label="Nœud">t = 1, S = 83,33 €</td><td data-label="Exercice immédiat">0,00&nbsp;€</td><td data-label="Continuation">0,00&nbsp;€</td><td data-label="Décision">Continuer</td><td data-label="Valeur">0,00&nbsp;€</td></tr>
+<tr><td data-label="Nœud">t = 0, S = 100 €</td><td data-label="Exercice immédiat">0,00&nbsp;€</td><td data-label="Continuation">14,07&nbsp;€</td><td data-label="Décision">Continuer</td><td data-label="Valeur">14,07&nbsp;€</td></tr>
+</tbody></table></div>
+<p class="def"><strong>Le call américain vaut 14,07&nbsp;€, exactement comme le call européen.</strong> Au nœud 120 €, exercer rapporte 20 €, mais l’option vaut encore 24,88&nbsp;€ si on la garde.</p>
+<h3>Pourquoi n’exerce-t-on jamais un call en avance ?</h3>
+<ul><li>Exercer un call, c’est payer K tout de suite. En attendant, on garde cet argent placé au taux sans risque.</li><li>En attendant, on garde aussi la protection de l’option : si le prix s’effondre, on n’exerce pas.</li><li>Si l’on veut récupérer de l’argent avant l’échéance, mieux vaut <strong>revendre</strong> le call que l’exercer : il vaut plus que son payoff immédiat.</li></ul>
+<div class="simple"><p><strong>Une exception :</strong> si l’action verse un <a class="t" href="#g-dividende" data-g="dividende" aria-haspopup="dialog">dividende</a> avant l’échéance, exercer juste avant le versement peut devenir intéressant. Le cours suppose une action sans dividende.</p></div>
+</section>
+
+<section id="us-put"><h2>3. Le put américain : l’exercice anticipé</h2>
+<figure class="fig"><svg viewBox="0 0 640 442" role="img" aria-labelledby="t-usput"><title id="t-usput">Arbre de décision du put américain</title><line class="km" x1="80.0" y1="194" x2="300.0" y2="120"/><text class="t-s t-m" x="164" y="147">× 1,20</text><line class="km" x1="80.0" y1="194" x2="300.0" y2="268"/><text class="t-s t-m" x="164" y="251">× 0,8333</text><line class="km" x1="300.0" y1="120" x2="520.0" y2="46"/><line class="km" x1="300.0" y1="120" x2="520.0" y2="194"/><line class="km" x1="300.0" y1="268" x2="520.0" y2="194"/><line class="km" x1="300.0" y1="268" x2="520.0" y2="342"/><circle class="f1 dot" cx="80.0" cy="194" r="7"/><text class="t-b halo" x="80.0" y="180" text-anchor="middle">100,00&nbsp;€</text><text class="t-s halo t-o" x="80.0" y="218" text-anchor="middle">exercice 0,00</text><text class="t-s halo t-g" x="80.0" y="234" text-anchor="middle">continuation 6,43</text><text class="t-s halo t-b" x="80.0" y="250" text-anchor="middle">→ continuer : 6,43</text><circle class="f1 dot" cx="300.0" cy="120" r="7"/><text class="t-b halo" x="300.0" y="106" text-anchor="middle">120,00&nbsp;€</text><text class="t-s halo t-o" x="300.0" y="144" text-anchor="middle">exercice 0,00</text><text class="t-s halo t-g" x="300.0" y="160" text-anchor="middle">continuation 0,00</text><text class="t-s halo t-b" x="300.0" y="176" text-anchor="middle">→ continuer : 0,00</text><circle cx="300.0" cy="268" r="13" class="hlring"/><circle class="f1 dot" cx="300.0" cy="268" r="7"/><text class="t-b halo" x="300.0" y="254" text-anchor="middle">83,33&nbsp;€</text><text class="t-s halo t-o" x="300.0" y="292" text-anchor="middle">exercice 16,67</text><text class="t-s halo t-g" x="300.0" y="308" text-anchor="middle">continuation 11,79</text><text class="t-s halo t-b" x="300.0" y="324" text-anchor="middle">→ exercer : 16,67</text><circle class="f1 dot" cx="520.0" cy="46" r="7"/><text class="t-b halo" x="520.0" y="32" text-anchor="middle">144,00&nbsp;€</text><text class="t-s halo t-o" x="520.0" y="70" text-anchor="middle">payoff 0,00&nbsp;€</text><circle class="f1 dot" cx="520.0" cy="194" r="7"/><text class="t-b halo" x="520.0" y="180" text-anchor="middle">100,00&nbsp;€</text><text class="t-s halo t-o" x="520.0" y="218" text-anchor="middle">payoff 0,00&nbsp;€</text><circle class="f1 dot" cx="520.0" cy="342" r="7"/><text class="t-b halo" x="520.0" y="328" text-anchor="middle">69,44&nbsp;€</text><text class="t-s halo t-o" x="520.0" y="366" text-anchor="middle">payoff 30,56&nbsp;€</text><text class="t-s t-m" x="80.0" y="408" text-anchor="middle">t = 0</text><text class="t-s t-m" x="300.0" y="408" text-anchor="middle">t = 1</text><text class="t-s t-m" x="520.0" y="408" text-anchor="middle">t = 2</text><rect x="20" y="424" width="10" height="10" rx="2" class="f2"/><text class="t-s" x="35" y="433">Exercice immédiat</text><rect x="177.4" y="424" width="10" height="10" rx="2" class="f3"/><text class="t-s" x="192.4" y="433">Continuation</text></svg><figcaption>Put américain, K = 100 €. Le nœud entouré est celui où l’on exerce en avance.</figcaption></figure>
+<div class="tw num scroll"><table>
+<thead><tr><th scope="col">Nœud</th><th scope="col">Exercice immédiat</th><th scope="col">Continuation</th><th scope="col">Décision</th><th scope="col">Valeur</th></tr></thead><tbody>
+<tr><td data-label="Nœud">t = 1, S = 120 €</td><td data-label="Exercice immédiat">0,00&nbsp;€</td><td data-label="Continuation">0,00&nbsp;€</td><td data-label="Décision">Continuer</td><td data-label="Valeur">0,00&nbsp;€</td></tr>
+<tr><td data-label="Nœud">t = 1, S = 83,33 €</td><td data-label="Exercice immédiat">16,67&nbsp;€</td><td data-label="Continuation">11,79&nbsp;€</td><td data-label="Décision"><strong>Exercer</strong></td><td data-label="Valeur">16,67&nbsp;€</td></tr>
+<tr><td data-label="Nœud">t = 0, S = 100 €</td><td data-label="Exercice immédiat">0,00&nbsp;€</td><td data-label="Continuation">6,43&nbsp;€</td><td data-label="Décision">Continuer</td><td data-label="Valeur">6,43&nbsp;€</td></tr>
+</tbody></table></div>
+<p class="eq">P₀ = 0,9512 × [0,5944 × 0 + 0,4056 × <strong>16,67</strong>] = <strong>6,43&nbsp;€</strong></p>
+<p class="def"><strong>Le put américain vaut 6,43&nbsp;€, contre 4,55&nbsp;€ pour le put européen.</strong> Au nœud 83,33 €, on exerce tout de suite : on encaisse 16,67 € au lieu d’une valeur de continuation de 11,79&nbsp;€. Cette possibilité vaut 1,88&nbsp;€ aujourd’hui.</p>
+<h3>Pourquoi le put, lui, est-il exercé en avance ?</h3>
+<p>Exercer un put, c’est <strong>recevoir</strong> K tout de suite. Quand le put est déjà très <a class="t" href="#g-monnaie" data-g="monnaie" aria-haspopup="dialog">dans la monnaie</a>, c’est-à-dire quand le prix a beaucoup baissé, encaisser 16,67 € maintenant et les placer rapporte plus qu’attendre : le gain d’un put est limité (au maximum K, si le prix tombe à 0), alors que l’argent encaissé tôt rapporte des intérêts.</p>
+</section>
+
+<section id="us-recap"><h2>4. Récapitulatif</h2>
+<div class="tw num"><table>
+<thead><tr><th scope="col">Option</th><th scope="col">Européenne</th><th scope="col">Américaine</th><th scope="col">Différence</th></tr></thead><tbody>
+<tr><td data-label="Option">Call</td><td data-label="Européenne">14,07&nbsp;€</td><td data-label="Américaine">14,07&nbsp;€</td><td data-label="Différence">0 € : jamais d’exercice anticipé</td></tr>
+<tr><td data-label="Option">Put</td><td data-label="Européenne">4,55&nbsp;€</td><td data-label="Américaine">6,43&nbsp;€</td><td data-label="Différence">1,88&nbsp;€ : exercice au nœud 83,33 €</td></tr>
+</tbody></table></div>
+<p class="def"><strong>Américaine ≥ européenne, toujours.</strong> La différence est la valeur du droit d’exercer en avance.</p>
+</section>
+
+<a class="toplink" href="#options">Retour au début ↑</a></article>
+<article class="part" id="vba"><div class="chapter">Partie V</div><h2>Programmation VBA</h2>
+<p class="lead">À la main, on fait 2 ou 3 périodes. Pour un prix précis, il en faut des centaines : on programme le modèle en <a class="t" href="#g-vba" data-g="vba" aria-haspopup="dialog">VBA</a>, le langage d’Excel. Le code suit exactement les trois étapes du cours.</p>
+<section id="vba-utiliser"><h2>1. Utiliser les macros dans Excel</h2>
+<ol><li>Dans Excel, ouvrir l’éditeur VBA avec <strong>Alt + F11</strong> (sur Mac : Outils › Macros › Éditeur Visual Basic).</li><li>Dans l’onglet Développeur, insérer un <strong>bouton</strong> (contrôle ActiveX) sur la feuille. Son nom par défaut ressemble à CommandButton4.</li><li>Double-cliquer sur le bouton et coller le code de la <a class="t" href="#g-macro" data-g="macro" aria-haspopup="dialog">macro</a> : le nom de la procédure (CommandButton4_Click) doit correspondre à celui du bouton.</li><li>Quitter le mode Création, cliquer sur le bouton, puis taper les paramètres dans les fenêtres <a class="t" href="#g-inputbox" data-g="inputbox" aria-haspopup="dialog">InputBox</a>.</li></ol>
+<p class="def"><strong>Taux et volatilité en décimal</strong> : 0,05 pour 5 %, et non 5. Dans un Excel en français, tapez une <strong>virgule</strong> (0,05) : CDbl lit les nombres selon la langue de l’ordinateur.</p>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Dans le cours</th><th scope="col">Dans le code</th></tr></thead><tbody>
+<tr><td data-label="Dans le cours">S₀, K, T, r, σ, N</td><td data-label="Dans le code">S, K, T, r, sigma, N</td></tr>
+<tr><td data-label="Dans le cours">Δt</td><td data-label="Dans le code">deltat</td></tr>
+<tr><td data-label="Dans le cours">u, d, p</td><td data-label="Dans le code">u, d, p</td></tr>
+<tr><td data-label="Dans le cours">Valeurs de l’option aux nœuds</td><td data-label="Dans le code">Le <a class="t" href="#g-tableau" data-g="tableau" aria-haspopup="dialog">tableau</a> prix_options()</td></tr>
+<tr><td data-label="Dans le cours">e<sup>−rΔt</sup></td><td data-label="Dans le code">Exp(-r * deltat)</td></tr>
+<tr><td data-label="Dans le cours">max(… ; 0)</td><td data-label="Dans le code"><a class="t" href="#g-wsf" data-g="wsf" aria-haspopup="dialog">WorksheetFunction</a>.Max(…, 0)</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="vba-eu"><h2>2. Le code de l’option européenne</h2>
+<figure class="code" id="code-eu"><figcaption><span>VBA · Option européenne</span><button type="button" class="copy" aria-label="Copier le code">Copier</button></figcaption><pre><code><span class="k">Private</span> <span class="k">Sub</span> CommandButton4_Click()
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 1. SAISIE DES PARAMETRES</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="k">Dim</span> S <span class="k">As</span> <span class="k">Double</span>, K <span class="k">As</span> <span class="k">Double</span>, T <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> r <span class="k">As</span> <span class="k">Double</span>, sigma <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> N <span class="k">As</span> <span class="k">Integer</span>, i <span class="k">As</span> <span class="k">Integer</span>, j <span class="k">As</span> <span class="k">Integer</span>
+<span class="k">Dim</span> Type_option <span class="k">As</span> <span class="k">String</span>
+<span class="k">Dim</span> deltat <span class="k">As</span> <span class="k">Double</span>, u <span class="k">As</span> <span class="k">Double</span>, d <span class="k">As</span> <span class="k">Double</span>, p <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> Prix_sous_jacent <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> prix_options() <span class="k">As</span> <span class="k">Double</span>
+
+S = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Prix du sous-jacent&quot;</span>))
+K = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Prix d&#x27;exercice (strike)&quot;</span>))
+T = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Echeance en annees&quot;</span>))
+r = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Taux sans risque (ex. 0,05 pour 5 %)&quot;</span>))
+sigma = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Volatilite (ex. 0,2 pour 20 %)&quot;</span>))
+N = <span class="f">CInt</span>(<span class="f">InputBox</span>(<span class="s">&quot;Nombre de periodes&quot;</span>))
+Type_option = <span class="f">UCase</span>(<span class="f">InputBox</span>(<span class="s">&quot;Type d&#x27;option : CALL ou PUT&quot;</span>))
+
+<span class="k">If</span> Type_option &lt;&gt; <span class="s">&quot;CALL&quot;</span> <span class="k">And</span> Type_option &lt;&gt; <span class="s">&quot;PUT&quot;</span> <span class="k">Then</span>
+    <span class="f">MsgBox</span> <span class="s">&quot;Type d&#x27;option incorrect&quot;</span>
+    <span class="k">Exit</span> <span class="k">Sub</span>
+<span class="k">End</span> <span class="k">If</span>
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 2. CALCUL DES PARAMETRES CRR</span>
+<span class="c">&#x27;-----------------------------------------</span>
+deltat = T / N
+u = <span class="f">Exp</span>(sigma * <span class="f">Sqr</span>(deltat))
+d = <span class="n">1</span> / u
+p = (<span class="f">Exp</span>(r * deltat) - d) / (u - d)
+
+<span class="k">If</span> p &lt;= <span class="n">0</span> <span class="k">Or</span> p &gt;= <span class="n">1</span> <span class="k">Then</span>
+    <span class="f">MsgBox</span> <span class="s">&quot;Parametres incoherents : p doit etre entre 0 et 1&quot;</span>
+    <span class="k">Exit</span> <span class="k">Sub</span>
+<span class="k">End</span> <span class="k">If</span>
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 3. PAYOFFS A MATURITE</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="k">ReDim</span> prix_options(<span class="n">1</span> <span class="k">To</span> N + <span class="n">1</span>)
+<span class="k">For</span> i = <span class="n">1</span> <span class="k">To</span> N + <span class="n">1</span>
+    <span class="c">&#x27; Noeud i : (N + 1 - i) hausses et (i - 1) baisses</span>
+    Prix_sous_jacent = S * u ^ (N + <span class="n">1</span> - i) * d ^ (i - <span class="n">1</span>)
+    <span class="k">If</span> Type_option = <span class="s">&quot;CALL&quot;</span> <span class="k">Then</span>
+        prix_options(i) = <span class="f">WorksheetFunction</span>.<span class="f">Max</span>(Prix_sous_jacent - K, <span class="n">0</span>)
+    <span class="k">Else</span>
+        prix_options(i) = <span class="f">WorksheetFunction</span>.<span class="f">Max</span>(K - Prix_sous_jacent, <span class="n">0</span>)
+    <span class="k">End</span> <span class="k">If</span>
+<span class="k">Next</span> i
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 4. RETROPROPAGATION</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="k">For</span> j = N <span class="k">To</span> <span class="n">1</span> <span class="k">Step</span> -<span class="n">1</span>
+    <span class="k">For</span> i = <span class="n">1</span> <span class="k">To</span> j
+        prix_options(i) = <span class="f">Exp</span>(-r * deltat) * _
+            (p * prix_options(i) + (<span class="n">1</span> - p) * prix_options(i + <span class="n">1</span>))
+    <span class="k">Next</span> i
+<span class="k">Next</span> j
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 5. AFFICHAGE DU RESULTAT</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="f">MsgBox</span> <span class="s">&quot;Le prix de l&#x27;option europeenne est : &quot;</span> &amp; _
+    <span class="f">Format</span>(prix_options(<span class="n">1</span>), <span class="s">&quot;0.0000&quot;</span>)
+<span class="k">End</span> <span class="k">Sub</span></code></pre></figure>
+<h3>Le code bloc par bloc</h3>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Bloc</th><th scope="col">Ce qu’il fait</th></tr></thead><tbody>
+<tr><td data-label="Bloc">1. Saisie</td><td data-label="Ce qu’il fait">Déclare les variables (Dim) et demande les paramètres. CDbl et CInt transforment le texte tapé en nombre. Le type d’option est vérifié tout de suite.</td></tr>
+<tr><td data-label="Bloc">2. Paramètres CRR</td><td data-label="Ce qu’il fait">Calcule Δt, u, d et p avec les formules du cours, et vérifie que 0 &lt; p &lt; 1.</td></tr>
+<tr><td data-label="Bloc">3. Payoffs</td><td data-label="Ce qu’il fait">Pour i = 1 à N + 1, calcule le prix final du nœud i, qui a (N + 1 − i) hausses et (i − 1) baisses, puis son payoff.</td></tr>
+<tr><td data-label="Bloc">4. Rétropropagation</td><td data-label="Ce qu’il fait">Une <a class="t" href="#g-boucle" data-g="boucle" aria-haspopup="dialog">boucle For</a> parcourt les dates, de la dernière à la première (Step −1), remplace chaque valeur par la valeur de continuation.</td></tr>
+<tr><td data-label="Bloc">5. Résultat</td><td data-label="Ce qu’il fait">Après la dernière remontée, prix_options(1) contient le prix de l’option. <a class="t" href="#g-msgbox" data-g="msgbox" aria-haspopup="dialog">MsgBox</a> l’affiche avec 4 décimales.</td></tr>
+</tbody></table></div>
+<h3>L’astuce : un seul tableau</h3>
+<p>Le code ne garde pas tout l’arbre. Il utilise une seule liste de N + 1 valeurs et l’écrase à chaque remontée : à chaque passage, la liste perd une case utile. Voici son contenu pour le put européen de la page :</p>
+<div class="tw num scroll"><table>
+<thead><tr><th scope="col">Moment</th><th scope="col">prix_options(1)</th><th scope="col">prix_options(2)</th><th scope="col">prix_options(3)</th></tr></thead><tbody>
+<tr><td data-label="Moment">Après le bloc 3 (t = 2)</td><td data-label="prix_options(1)">0</td><td data-label="prix_options(2)">0</td><td data-label="prix_options(3)">30,56</td></tr>
+<tr><td data-label="Moment">Après j = 2 (t = 1)</td><td data-label="prix_options(1)">0</td><td data-label="prix_options(2)">11,79</td><td data-label="prix_options(3)"><span class="muted">inutilisée</span></td></tr>
+<tr><td data-label="Moment">Après j = 1 (t = 0)</td><td data-label="prix_options(1)"><strong>4,55</strong></td><td data-label="prix_options(2)"></td><td data-label="prix_options(3)"></td></tr>
+</tbody></table></div>
+<div class="simple"><p><strong>Ce qui a changé par rapport au code du document :</strong> la vérification du type d’option est faite avant la boucle (et non à l’intérieur), le code vérifie que 0 &lt; p &lt; 1, et le tableau est numéroté de 1 à N + 1. Les calculs sont identiques.</p></div>
+</section>
+
+<section id="vba-us"><h2>3. Le code de l’option américaine</h2>
+<p>Les blocs 1, 2, 3 et 5 sont identiques à ceux de l’option européenne. Seul le <strong>bloc 4</strong> change : à chaque nœud, on compare la valeur de continuation au payoff d’un exercice immédiat.</p>
+<figure class="code" id="code-us"><figcaption><span>VBA · Option américaine</span><button type="button" class="copy" aria-label="Copier le code">Copier</button></figcaption><pre><code><span class="k">Private</span> <span class="k">Sub</span> CommandButton5_Click()
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 1. SAISIE DES PARAMETRES (identique)</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="k">Dim</span> S <span class="k">As</span> <span class="k">Double</span>, K <span class="k">As</span> <span class="k">Double</span>, T <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> r <span class="k">As</span> <span class="k">Double</span>, sigma <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> N <span class="k">As</span> <span class="k">Integer</span>, i <span class="k">As</span> <span class="k">Integer</span>, j <span class="k">As</span> <span class="k">Integer</span>
+<span class="k">Dim</span> Type_option <span class="k">As</span> <span class="k">String</span>
+<span class="k">Dim</span> deltat <span class="k">As</span> <span class="k">Double</span>, u <span class="k">As</span> <span class="k">Double</span>, d <span class="k">As</span> <span class="k">Double</span>, p <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> Prix_sous_jacent <span class="k">As</span> <span class="k">Double</span>, Exercice <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> prix_options() <span class="k">As</span> <span class="k">Double</span>
+
+S = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Prix du sous-jacent&quot;</span>))
+K = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Prix d&#x27;exercice (strike)&quot;</span>))
+T = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Echeance en annees&quot;</span>))
+r = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Taux sans risque (ex. 0,05 pour 5 %)&quot;</span>))
+sigma = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Volatilite (ex. 0,2 pour 20 %)&quot;</span>))
+N = <span class="f">CInt</span>(<span class="f">InputBox</span>(<span class="s">&quot;Nombre de periodes&quot;</span>))
+Type_option = <span class="f">UCase</span>(<span class="f">InputBox</span>(<span class="s">&quot;Type d&#x27;option : CALL ou PUT&quot;</span>))
+
+<span class="k">If</span> Type_option &lt;&gt; <span class="s">&quot;CALL&quot;</span> <span class="k">And</span> Type_option &lt;&gt; <span class="s">&quot;PUT&quot;</span> <span class="k">Then</span>
+    <span class="f">MsgBox</span> <span class="s">&quot;Type d&#x27;option incorrect&quot;</span>
+    <span class="k">Exit</span> <span class="k">Sub</span>
+<span class="k">End</span> <span class="k">If</span>
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 2. CALCUL DES PARAMETRES CRR (identique)</span>
+<span class="c">&#x27;-----------------------------------------</span>
+deltat = T / N
+u = <span class="f">Exp</span>(sigma * <span class="f">Sqr</span>(deltat))
+d = <span class="n">1</span> / u
+p = (<span class="f">Exp</span>(r * deltat) - d) / (u - d)
+
+<span class="k">If</span> p &lt;= <span class="n">0</span> <span class="k">Or</span> p &gt;= <span class="n">1</span> <span class="k">Then</span>
+    <span class="f">MsgBox</span> <span class="s">&quot;Parametres incoherents : p doit etre entre 0 et 1&quot;</span>
+    <span class="k">Exit</span> <span class="k">Sub</span>
+<span class="k">End</span> <span class="k">If</span>
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 3. PAYOFFS A MATURITE (identique)</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="k">ReDim</span> prix_options(<span class="n">1</span> <span class="k">To</span> N + <span class="n">1</span>)
+<span class="k">For</span> i = <span class="n">1</span> <span class="k">To</span> N + <span class="n">1</span>
+    Prix_sous_jacent = S * u ^ (N + <span class="n">1</span> - i) * d ^ (i - <span class="n">1</span>)
+    <span class="k">If</span> Type_option = <span class="s">&quot;CALL&quot;</span> <span class="k">Then</span>
+        prix_options(i) = <span class="f">WorksheetFunction</span>.<span class="f">Max</span>(Prix_sous_jacent - K, <span class="n">0</span>)
+    <span class="k">Else</span>
+        prix_options(i) = <span class="f">WorksheetFunction</span>.<span class="f">Max</span>(K - Prix_sous_jacent, <span class="n">0</span>)
+    <span class="k">End</span> <span class="k">If</span>
+<span class="k">Next</span> i
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 4. RETROPROPAGATION AVEC EXERCICE ANTICIPE</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="k">For</span> j = N <span class="k">To</span> <span class="n">1</span> <span class="k">Step</span> -<span class="n">1</span>
+    <span class="k">For</span> i = <span class="n">1</span> <span class="k">To</span> j
+        <span class="c">&#x27; a) Valeur de continuation (comme pour l&#x27;europeenne)</span>
+        prix_options(i) = <span class="f">Exp</span>(-r * deltat) * _
+            (p * prix_options(i) + (<span class="n">1</span> - p) * prix_options(i + <span class="n">1</span>))
+
+        <span class="c">&#x27; b) Prix du sous-jacent a ce noeud : (j - i) hausses, (i - 1) baisses</span>
+        Prix_sous_jacent = S * u ^ (j - i) * d ^ (i - <span class="n">1</span>)
+
+        <span class="c">&#x27; c) Payoff d&#x27;un exercice immediat</span>
+        <span class="k">If</span> Type_option = <span class="s">&quot;CALL&quot;</span> <span class="k">Then</span>
+            Exercice = <span class="f">WorksheetFunction</span>.<span class="f">Max</span>(Prix_sous_jacent - K, <span class="n">0</span>)
+        <span class="k">Else</span>
+            Exercice = <span class="f">WorksheetFunction</span>.<span class="f">Max</span>(K - Prix_sous_jacent, <span class="n">0</span>)
+        <span class="k">End</span> <span class="k">If</span>
+
+        <span class="c">&#x27; d) On garde la meilleure decision</span>
+        prix_options(i) = <span class="f">WorksheetFunction</span>.<span class="f">Max</span>(prix_options(i), Exercice)
+    <span class="k">Next</span> i
+<span class="k">Next</span> j
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 5. AFFICHAGE DU RESULTAT</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="f">MsgBox</span> <span class="s">&quot;Le prix de l&#x27;option americaine est : &quot;</span> &amp; _
+    <span class="f">Format</span>(prix_options(<span class="n">1</span>), <span class="s">&quot;0.0000&quot;</span>)
+<span class="k">End</span> <span class="k">Sub</span></code></pre></figure>
+<h3>Ce qui change dans le bloc 4</h3>
+<ol><li><strong>a)</strong> On calcule la valeur de continuation, comme pour l’européenne.</li><li><strong>b)</strong> On recalcule le prix du sous-jacent au nœud : à la date j − 1, le nœud i a eu (i − 1) baisses et (j − 1) − (i − 1) = <strong>j − i hausses</strong>.</li><li><strong>c)</strong> On calcule le payoff d’un exercice immédiat à ce prix.</li><li><strong>d)</strong> On garde le plus grand des deux : c’est la décision « exercer ou continuer ».</li></ol>
+<div class="tw num scroll"><table>
+<thead><tr><th scope="col">Moment</th><th scope="col">prix_options(1)</th><th scope="col">prix_options(2)</th><th scope="col">prix_options(3)</th></tr></thead><tbody>
+<tr><td data-label="Moment">Après le bloc 3 (t = 2)</td><td data-label="prix_options(1)">0</td><td data-label="prix_options(2)">0</td><td data-label="prix_options(3)">30,56</td></tr>
+<tr><td data-label="Moment">Après j = 2 (t = 1)</td><td data-label="prix_options(1)">max(0 ; 0) = 0</td><td data-label="prix_options(2)">max(11,79 ; 16,67) = <strong>16,67</strong></td><td data-label="prix_options(3)"><span class="muted">inutilisée</span></td></tr>
+<tr><td data-label="Moment">Après j = 1 (t = 0)</td><td data-label="prix_options(1)"><strong>6,43</strong></td><td data-label="prix_options(2)"></td><td data-label="prix_options(3)"></td></tr>
+</tbody></table></div>
+<p class="muted">Put américain de la page : on retrouve l’exercice anticipé au nœud 83,33 €.</p>
+</section>
+
+<section id="vba-test"><h2>4. Vérifier ses calculs</h2>
+<p>Pour contrôler un exercice ou le résultat d’une macro, ce calculateur fait la même chose que le code VBA, pour l’option européenne et l’option américaine. Jusqu’à 5 périodes, il dessine aussi l’arbre.</p>
+<div class="lab calc" id="calc" hidden>
+<h3>Calculateur binomial</h3><p class="muted">Le même calcul que les macros VBA. Avec les valeurs ci-dessous, vous devez retrouver 14,0652 (call), 4,5489 (put européen) et 6,4307 (put américain).</p>
+<div class="calc-grid">
+<label>S₀<input id="c-S" type="number" step="any" value="100" inputmode="decimal"></label>
+<label>K<input id="c-K" type="number" step="any" value="100" inputmode="decimal"></label>
+<label>T (années)<input id="c-T" type="number" step="any" value="2" inputmode="decimal"></label>
+<label>r (%)<input id="c-r" type="number" step="any" value="5" inputmode="decimal"></label>
+<label>σ (%)<input id="c-s" type="number" step="any" value="18.2322" inputmode="decimal"></label>
+<label>N<input id="c-N" type="number" step="1" min="1" max="1000" value="2" inputmode="numeric"></label>
+</div>
+<div class="seg" role="group" aria-label="Type d’option"><button type="button" data-k="type" data-v="call" aria-pressed="true">Call</button><button type="button" data-k="type" data-v="put" aria-pressed="false">Put</button></div>
+<div class="readout" aria-live="polite"></div>
+<div class="fig calc-tree"></div>
+</div>
+<noscript><p class="muted">Le calculateur nécessite JavaScript.</p></noscript>
+</section>
+
+<a class="toplink" href="#options">Retour au début ↑</a></article>
+<article class="part" id="plus-loin"><div class="chapter">Partie VI</div><h2>Pour aller plus loin</h2>
+<p class="lead">Trois notions souvent vues avec le modèle binomial. Elles ne figurent pas dans le document du cours : vérifie si ton prof les a traitées.</p>
+<section id="pl-delta"><h2>1. Le delta et la couverture</h2>
+<p>Le <a class="t" href="#g-delta" data-g="delta" aria-haspopup="dialog">delta</a> est le nombre d’actions qui reproduit l’option sur une période. Il sert à la <a class="t" href="#g-couverture" data-g="couverture" aria-haspopup="dialog">couverture</a> : une banque qui vend un call achète Δ actions pour ne pas perdre si le prix monte.</p>
+<p class="eq">Δ = (C<sub>hausse</sub> − C<sub>baisse</sub>) / (S<sub>hausse</sub> − S<sub>baisse</sub>)</p>
+<p class="eq">Au départ : Δ = (24,88 − 0) / (120 − 83,33) ≈ <strong>0,68</strong></p>
+<p>Pour couvrir un call vendu, il faut détenir environ 0,68 action par call. Le delta d’un call est entre 0 et 1, celui d’un put entre −1 et 0. Il change à chaque nœud : la couverture doit être ajustée en permanence.</p>
+</section>
+
+<section id="pl-parite"><h2>2. La parité call-put</h2>
+<p>Pour des options <strong>européennes</strong> de même strike et de même échéance, le prix du call et celui du put sont liés : c’est la <a class="t" href="#g-parite" data-g="parite" aria-haspopup="dialog">parité call-put</a>.</p>
+<p class="eq">C − P = S₀ − K × e<sup>−rT</sup></p>
+<p class="eq">Vérification : 14,07 − 4,55 = 9,52  et  100 − 100 × e<sup>−0,10</sup> = 9,52 ✓</p>
+<div class="simple"><p><strong>Pourquoi ?</strong> Acheter un call et vendre un put de strike K revient, à l’échéance, à acheter l’action au prix K dans tous les cas. Ce portefeuille vaut donc aujourd’hui l’action moins K actualisé. La relation ne vaut pas pour les options américaines.</p></div>
+</section>
+
+<section id="pl-bs"><h2>3. Vers Black-Scholes</h2>
+<p>Plus on augmente le nombre de périodes, plus le prix binomial d’une option européenne se rapproche de celui de la formule de <a class="t" href="#g-black-scholes" data-g="black-scholes" aria-haspopup="dialog">Black-Scholes</a> : 15,25&nbsp;€ pour le call de la page.</p>
+<figure class="fig"><svg viewBox="0 0 680 260" role="img" aria-labelledby="t-bs"><title id="t-bs">Prix binomial du call selon le nombre de périodes, comparé à Black-Scholes</title><line class="grid" x1="56" y1="197.8" x2="660" y2="197.8"/><text class="t-s t-m" x="48" y="201.8" text-anchor="end">14,0</text><line class="grid" x1="56" y1="157.4" x2="660" y2="157.4"/><text class="t-s t-m" x="48" y="161.4" text-anchor="end">14,5</text><line class="grid" x1="56" y1="117.0" x2="660" y2="117.0"/><text class="t-s t-m" x="48" y="121.0" text-anchor="end">15,0</text><line class="grid" x1="56" y1="76.6" x2="660" y2="76.6"/><text class="t-s t-m" x="48" y="80.6" text-anchor="end">15,5</text><line class="grid" x1="56" y1="36.2" x2="660" y2="36.2"/><text class="t-s t-m" x="48" y="40.2" text-anchor="end">16,0</text><text class="t-s t-m" x="56.0" y="230" text-anchor="middle">2</text><text class="t-s t-m" x="100.4" y="230" text-anchor="middle">3</text><text class="t-s t-m" x="156.2" y="230" text-anchor="middle">5</text><text class="t-s t-m" x="232.1" y="230" text-anchor="middle">10</text><text class="t-s t-m" x="307.9" y="230" text-anchor="middle">20</text><text class="t-s t-m" x="408.1" y="230" text-anchor="middle">50</text><text class="t-s t-m" x="483.9" y="230" text-anchor="middle">100</text><text class="t-s t-m" x="559.8" y="230" text-anchor="middle">200</text><text class="t-s t-m" x="660.0" y="230" text-anchor="middle">500</text><text class="t-s t-m" x="660" y="248" text-anchor="end">Nombre de périodes N (échelle logarithmique)</text><line class="s3 w2 dash" x1="56" y1="96.9" x2="660" y2="96.9"/><text class="t-s halo" x="660" y="88.9" text-anchor="end" fill="var(--s3)">Black-Scholes : 15,25 €</text><polyline class="s1 w2" points="56.0,192.6 100.4,45.8 156.2,66.1 232.1,117.6 307.9,107.3 408.1,101.1 483.9,99.0 559.8,97.9 660.0,97.3"/><circle class="f1 dot" cx="56.0" cy="192.6" r="5"/><circle class="f1 dot" cx="100.4" cy="45.8" r="5"/><circle class="f1 dot" cx="156.2" cy="66.1" r="5"/><circle class="f1 dot" cx="232.1" cy="117.6" r="5"/><circle class="f1 dot" cx="307.9" cy="107.3" r="5"/><circle class="f1 dot" cx="408.1" cy="101.1" r="5"/><circle class="f1 dot" cx="483.9" cy="99.0" r="5"/><circle class="f1 dot" cx="559.8" cy="97.9" r="5"/><circle class="f1 dot" cx="660.0" cy="97.3" r="5"/></svg><figcaption>Call européen (S₀ = K = 100 €, T = 2 ans, r = 5 %, σ = 18,23 %) : prix binomial selon N.</figcaption></figure>
+<div class="tw num"><table>
+<thead><tr><th scope="col">N</th><th scope="col">Prix binomial du call</th><th scope="col">Écart à Black-Scholes</th></tr></thead><tbody>
+<tr><td data-label="N">2</td><td data-label="Prix binomial du call">14,0652&nbsp;€</td><td data-label="Écart à Black-Scholes">-1,1838&nbsp;€</td></tr>
+<tr><td data-label="N">3</td><td data-label="Prix binomial du call">15,8804&nbsp;€</td><td data-label="Écart à Black-Scholes">0,6314&nbsp;€</td></tr>
+<tr><td data-label="N">5</td><td data-label="Prix binomial du call">15,6303&nbsp;€</td><td data-label="Écart à Black-Scholes">0,3813&nbsp;€</td></tr>
+<tr><td data-label="N">10</td><td data-label="Prix binomial du call">14,9925&nbsp;€</td><td data-label="Écart à Black-Scholes">-0,2565&nbsp;€</td></tr>
+<tr><td data-label="N">20</td><td data-label="Prix binomial du call">15,1198&nbsp;€</td><td data-label="Écart à Black-Scholes">-0,1292&nbsp;€</td></tr>
+<tr><td data-label="N">50</td><td data-label="Prix binomial du call">15,1971&nbsp;€</td><td data-label="Écart à Black-Scholes">-0,0519&nbsp;€</td></tr>
+<tr><td data-label="N">100</td><td data-label="Prix binomial du call">15,2230&nbsp;€</td><td data-label="Écart à Black-Scholes">-0,0260&nbsp;€</td></tr>
+<tr><td data-label="N">200</td><td data-label="Prix binomial du call">15,2360&nbsp;€</td><td data-label="Écart à Black-Scholes">-0,0130&nbsp;€</td></tr>
+<tr><td data-label="N">500</td><td data-label="Prix binomial du call">15,2437&nbsp;€</td><td data-label="Écart à Black-Scholes">-0,0052&nbsp;€</td></tr>
+</tbody></table></div>
+<div class="simple"><p><strong>Pourquoi le prix oscille-t-il ?</strong> Avec peu de périodes, le strike tombe tantôt sur un nœud, tantôt entre deux nœuds : le prix saute d’un côté à l’autre avant de se stabiliser. C’est pour ça qu’on programme le modèle avec beaucoup de périodes.</p></div>
+</section>
+
+<a class="toplink" href="#options">Retour au début ↑</a></article>
+<article class="part" id="revision"><div class="chapter">Révisions</div><h2>Réviser</h2>
+<p class="lead">Les formules à connaître, les erreurs fréquentes et des questions pour vérifier que tout est compris.</p>
+<section id="rev-formules"><h2>1. Formules essentielles</h2>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Grandeur</th><th scope="col">Formule</th></tr></thead><tbody>
+<tr><td data-label="Grandeur">Payoff du call</td><td data-label="Formule">max(Sₜ − K ; 0)</td></tr>
+<tr><td data-label="Grandeur">Payoff du put</td><td data-label="Formule">max(K − Sₜ ; 0)</td></tr>
+<tr><td data-label="Grandeur">Gain net de l’acheteur</td><td data-label="Formule">Payoff − prime</td></tr>
+<tr><td data-label="Grandeur">Durée d’une période</td><td data-label="Formule">Δt = T / N</td></tr>
+<tr><td data-label="Grandeur">Facteur de hausse (CRR)</td><td data-label="Formule">u = e<sup>σ√Δt</sup></td></tr>
+<tr><td data-label="Grandeur">Facteur de baisse</td><td data-label="Formule">d = 1 / u</td></tr>
+<tr><td data-label="Grandeur">Probabilité risque-neutre</td><td data-label="Formule">p = (e<sup>rΔt</sup> − d) / (u − d)</td></tr>
+<tr><td data-label="Grandeur">Prix à l’échéance après i baisses</td><td data-label="Formule">S₀ × u<sup>N−i</sup> × d<sup>i</sup></td></tr>
+<tr><td data-label="Grandeur">Valeur de continuation</td><td data-label="Formule">e<sup>−rΔt</sup> × [p × V<sub>hausse</sub> + (1 − p) × V<sub>baisse</sub>]</td></tr>
+<tr><td data-label="Grandeur">Option américaine</td><td data-label="Formule">max(payoff immédiat ; continuation)</td></tr>
+<tr><td data-label="Grandeur">Delta</td><td data-label="Formule">(C<sub>hausse</sub> − C<sub>baisse</sub>) / (S<sub>hausse</sub> − S<sub>baisse</sub>)</td></tr>
+<tr><td data-label="Grandeur">Parité call-put (européennes)</td><td data-label="Formule">C − P = S₀ − K × e<sup>−rT</sup></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="rev-erreurs"><h2>2. Les erreurs à éviter</h2>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Erreur</th><th scope="col">Ce qu’il faut retenir</th></tr></thead><tbody>
+<tr><td data-label="Erreur">Écrire S₀ × u<sup>N−1</sup> × d<sup>i</sup></td><td data-label="Ce qu’il faut retenir">C’est S₀ × u<sup><strong>N−i</strong></sup> × d<sup>i</sup> : N − i hausses et i baisses.</td></tr>
+<tr><td data-label="Erreur">Compter 4 prix finaux pour N = 2</td><td data-label="Ce qu’il faut retenir">Il y a 4 chemins mais 3 prix : l’arbre est recombinant, N + 1 prix à l’échéance.</td></tr>
+<tr><td data-label="Erreur">Dire que l’acheteur ne peut pas perdre</td><td data-label="Ce qu’il faut retenir">Le payoff n’est jamais négatif, mais l’acheteur peut perdre la prime.</td></tr>
+<tr><td data-label="Erreur">Mélanger continu et discret</td><td data-label="Ce qu’il faut retenir">Avec e<sup>−rΔt</sup>, p utilise e<sup>rΔt</sup> ; avec 1 / (1 + r), p utilise 1 + r. Et r est le taux d’une période.</td></tr>
+<tr><td data-label="Erreur">Oublier la formule de u</td><td data-label="Ce qu’il faut retenir">u = e<sup>σ√Δt</sup> et d = 1 / u dans le modèle CRR.</td></tr>
+<tr><td data-label="Erreur">Calculer les payoffs américains seulement à la fin</td><td data-label="Ce qu’il faut retenir">Pour une américaine, on calcule le payoff à tous les nœuds, avec le prix Sₜ du nœud.</td></tr>
+<tr><td data-label="Erreur">Penser que le call américain vaut plus que l’européen</td><td data-label="Ce qu’il faut retenir">Sans dividende, ils ont le même prix. La différence apparaît avec le put.</td></tr>
+<tr><td data-label="Erreur">Taper 5 pour un taux de 5 % dans la macro</td><td data-label="Ce qu’il faut retenir">En décimal : 0,05, avec une virgule dans un Excel en français.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="rev-questions"><h2>3. Questions de révision</h2>
+<details class=""><summary>Quelle différence entre le payoff et le gain net ?</summary><div class="details-body">
+<p>Le payoff est ce que rapporte l’exercice de l’option, max(S − K ; 0) pour un call. Le gain net retire la prime payée. Le payoff n’est jamais négatif ; le gain net peut l’être, au pire de −prime.</p>
+</div></details><details class=""><summary>Pourquoi utilise-t-on la fonction max dans un payoff ?</summary><div class="details-body">
+<p>Parce que l’acheteur n’est pas obligé d’exercer. Si l’exercice lui ferait perdre de l’argent, il ne fait rien et son payoff vaut 0.</p>
+</div></details><details class=""><summary>Combien y a-t-il de prix à l’échéance avec N = 3 ?</summary><div class="details-body">
+<p>N + 1 = 4 prix, car l’arbre est recombinant (pour 2³ = 8 chemins).</p>
+</div></details><details class=""><summary>La probabilité p est-elle la probabilité réelle que l’action monte ?</summary><div class="details-body">
+<p>Non. C’est une probabilité risque-neutre : le poids qui donne le prix sans arbitrage. Elle ne dépend que de u, d, r et Δt, pas des anticipations des investisseurs.</p>
+</div></details><details class=""><summary>Que se passe-t-il si p est supérieur à 1 ?</summary><div class="details-body">
+<p>Le placement sans risque rapporte plus qu’une hausse de l’action : il y a un arbitrage et le modèle n’a plus de sens. Il faut d &lt; e<sup>rΔt</sup> &lt; u. En pratique, cela arrive quand Δt est trop grand par rapport à la volatilité : augmentez N.</p>
+</div></details><details class=""><summary>À quels nœuds calcule-t-on les payoffs pour une option européenne ? Américaine ?</summary><div class="details-body">
+<p>Européenne : seulement à l’échéance. Américaine : à tous les nœuds, car on peut exercer à chaque date.</p>
+</div></details><details class=""><summary>Pourquoi le call américain vaut-il le même prix que le call européen ?</summary><div class="details-body">
+<p>Sans dividende, exercer un call en avance n’est jamais intéressant : on paierait K plus tôt et on perdrait la protection de l’option. Mieux vaut revendre le call.</p>
+</div></details><details class=""><summary>Dans l’exemple, où et pourquoi exerce-t-on le put américain en avance ?</summary><div class="details-body">
+<p>Au nœud 83,33 € : l’exercice immédiat rapporte 16,67 €, plus que la valeur de continuation de 11,79&nbsp;€. Encaisser K tout de suite et le placer rapporte plus qu’attendre.</p>
+</div></details><details class=""><summary>Dans le code VBA, pourquoi le nœud i a-t-il (N + 1 − i) hausses ?</summary><div class="details-body">
+<p>Le tableau commence à 1 : le nœud 1 est le plus haut (N hausses, 0 baisse), le nœud N + 1 le plus bas (0 hausse, N baisses). Le nœud i a donc i − 1 baisses et N − (i − 1) = N + 1 − i hausses.</p>
+</div></details><details class=""><summary>Que contient prix_options(1) à la fin de la macro ?</summary><div class="details-body">
+<p>Le prix de l’option aujourd’hui : après N remontées, il ne reste qu’une valeur utile, celle du nœud de départ.</p>
+</div></details>
+</section>
+
+<a class="toplink" href="#options">Retour au début ↑</a></article>
+<article class="part" id="dico"><div class="chapter">Dictionnaire</div><h2>Les mots techniques</h2>
+<p class="lead">Les définitions simples de tous les mots soulignés en pointillés. Dans la page, un clic sur un de ces mots ouvre sa définition dans une bulle, sans quitter votre lecture.</p>
+<div class="gloss-tools"><label class="visually-hidden" for="gloss-filter">Chercher un mot</label><input id="gloss-filter" type="search" placeholder="Chercher un mot : strike, delta, rétropropagation…" autocomplete="off"></div>
+<dl class="gloss" id="gloss">
+<div class="letter" aria-hidden="true">A</div>
+<div class="entry" id="g-actualiser"><dt>Actualiser</dt><dd id="gd-actualiser">Ramener une somme future à sa valeur d’aujourd’hui en tenant compte des intérêts. En capitalisation continue, on multiplie par e^(−rΔt).</dd></div>
+<div class="entry" id="g-arbitrage"><dt>Arbitrage</dt><dd id="gd-arbitrage">Gagner de l’argent sans risque et sans mise de départ en profitant d’une incohérence de prix. Le modèle suppose qu’il n’existe pas d’arbitrage : c’est ce qui fixe le prix de l’option.</dd></div>
+<div class="entry" id="g-recombinant"><dt>Arbre recombinant</dt><dd id="gd-recombinant">Arbre où une hausse puis une baisse donnent le même prix qu’une baisse puis une hausse (u × d = 1). Avec N périodes, il y a N + 1 prix possibles à la fin, et non 2^N.</dd></div>
+<div class="letter" aria-hidden="true">B</div>
+<div class="entry" id="g-black-scholes"><dt>Black-Scholes</dt><dd id="gd-black-scholes">Formule fermée (1973) qui donne le prix d’une option européenne. Le prix du modèle binomial s’en rapproche quand on augmente le nombre de périodes.</dd></div>
+<div class="entry" id="g-boucle"><dt>Boucle For … Next</dt><dd id="gd-boucle">Répète des instructions pour chaque valeur d’un compteur : For i = 1 To 5 … Next i. Step −1 permet de compter à rebours.</dd></div>
+<div class="letter" aria-hidden="true">C</div>
+<div class="entry" id="g-call"><dt>Call</dt><dd id="gd-call">Option d’achat : le droit d’acheter le sous-jacent au prix d’exercice K. Elle rapporte quand le prix du sous-jacent monte au-dessus de K.</dd></div>
+<div class="entry" id="g-capi-continue"><dt>Capitalisation continue</dt><dd id="gd-capi-continue">Les intérêts sont réinvestis en permanence. 100 € placés à 5 % pendant un an deviennent 100 × e^0,05 ≈ 105,13 €. C’est la convention du cours.</dd></div>
+<div class="entry" id="g-capi-discrete"><dt>Capitalisation discrète</dt><dd id="gd-capi-discrete">Les intérêts sont ajoutés à dates fixes, par exemple une fois par an. 100 € placés à 5 % pendant un an deviennent 100 × 1,05 = 105 €.</dd></div>
+<div class="entry" id="g-couverture"><dt>Couverture</dt><dd id="gd-couverture">Prendre une position qui compense les pertes possibles d’une autre. Une banque qui vend un call se couvre en achetant Δ actions.</dd></div>
+<div class="entry" id="g-crr"><dt>CRR</dt><dd id="gd-crr">Cox, Ross et Rubinstein (1979), les auteurs du modèle binomial le plus utilisé. Leur choix : u = e^(σ√Δt) et d = 1/u.</dd></div>
+<div class="letter" aria-hidden="true">D</div>
+<div class="entry" id="g-monnaie"><dt>Dans la monnaie</dt><dd id="gd-monnaie">Une option est dans la monnaie quand son payoff immédiat est positif : S > K pour un call, S < K pour un put.</dd></div>
+<div class="entry" id="g-delta"><dt>Delta</dt><dd id="gd-delta">Nombre d’actions à détenir pour reproduire l’option sur une période : Δ = (C_hausse − C_baisse) / (S_hausse − S_baisse). Il sert à couvrir l’option.</dd></div>
+<div class="entry" id="g-dividende"><dt>Dividende</dt><dd id="gd-dividende">Somme versée par une entreprise à ses actionnaires. Le cours suppose une action sans dividende ; avec des dividendes, exercer un call américain avant l’échéance peut devenir intéressant.</dd></div>
+<div class="letter" aria-hidden="true">E</div>
+<div class="entry" id="g-echeance"><dt>Échéance</dt><dd id="gd-echeance">Date à laquelle l’option expire, aussi appelée maturité. La durée jusqu’à l’échéance est notée T, en années.</dd></div>
+<div class="entry" id="g-esperance"><dt>Espérance</dt><dd id="gd-esperance">Moyenne des valeurs possibles, pondérée par leurs probabilités. Dans le modèle : p × valeur en cas de hausse + (1 − p) × valeur en cas de baisse.</dd></div>
+<div class="entry" id="g-exercer"><dt>Exercer</dt><dd id="gd-exercer">Utiliser son droit : acheter (call) ou vendre (put) le sous-jacent au prix d’exercice K. L’acheteur n’exerce que si cela lui rapporte quelque chose.</dd></div>
+<div class="entry" id="g-exercice-anticipe"><dt>Exercice anticipé</dt><dd id="gd-exercice-anticipe">Exercer une option américaine avant l’échéance. On le fait à un nœud quand le payoff immédiat dépasse la valeur de continuation.</dd></div>
+<div class="letter" aria-hidden="true">F</div>
+<div class="entry" id="g-u-d"><dt>Facteurs u et d</dt><dd id="gd-u-d">Coefficients multiplicateurs de hausse (u, pour up) et de baisse (d, pour down) du prix sur une période. Dans le modèle CRR : u = e^(σ√Δt) et d = 1/u.</dd></div>
+<div class="entry" id="g-max"><dt>Fonction max</dt><dd id="gd-max">Donne la plus grande de deux valeurs : max(44 ; 0) = 44, max(−10 ; 0) = 0. Dans un payoff, elle traduit le choix de l’acheteur : exercer si c’est intéressant, sinon ne rien faire.</dd></div>
+<div class="letter" aria-hidden="true">G</div>
+<div class="entry" id="g-gain-net"><dt>Gain net</dt><dd id="gd-gain-net">Payoff moins la prime payée. Il peut être négatif : au pire, l’acheteur perd la prime.</dd></div>
+<div class="letter" aria-hidden="true">I</div>
+<div class="entry" id="g-inputbox"><dt>InputBox</dt><dd id="gd-inputbox">Fonction VBA qui ouvre une petite fenêtre pour que l’utilisateur tape une valeur. Elle renvoie du texte, que l’on convertit en nombre avec CDbl ou CInt.</dd></div>
+<div class="letter" aria-hidden="true">L</div>
+<div class="entry" id="g-long"><dt>Long</dt><dd id="gd-long">Position de l’acheteur. Long call : on a acheté un call. L’acheteur paie la prime et reçoit le droit.</dd></div>
+<div class="letter" aria-hidden="true">M</div>
+<div class="entry" id="g-macro"><dt>Macro</dt><dd id="gd-macro">Programme VBA que l’on lance dans Excel, par exemple en cliquant sur un bouton. Ici, une procédure Sub … End Sub.</dd></div>
+<div class="entry" id="g-binomial"><dt>Modèle binomial</dt><dd id="gd-binomial">Modèle de calcul du prix d’une option. À chaque période, le prix du sous-jacent ne peut que monter (×u) ou baisser (×d) ; on obtient un arbre de tous les prix possibles, que l’on remonte pour trouver le prix de l’option aujourd’hui.</dd></div>
+<div class="entry" id="g-msgbox"><dt>MsgBox</dt><dd id="gd-msgbox">Fonction VBA qui affiche un message dans une fenêtre, ici le prix de l’option.</dd></div>
+<div class="letter" aria-hidden="true">N</div>
+<div class="entry" id="g-noeud"><dt>Nœud</dt><dd id="gd-noeud">Un point de l’arbre : un prix possible du sous-jacent à une date donnée. Chaque nœud a deux successeurs, la hausse et la baisse.</dd></div>
+<div class="letter" aria-hidden="true">O</div>
+<div class="entry" id="g-option"><dt>Option</dt><dd id="gd-option">Contrat qui donne à son acheteur le droit, mais pas l’obligation, d’acheter (call) ou de vendre (put) un actif à un prix fixé à l’avance, à une date donnée ou jusqu’à cette date.</dd></div>
+<div class="entry" id="g-americaine"><dt>Option américaine</dt><dd id="gd-americaine">Option qui peut être exercée à n’importe quel moment jusqu’à l’échéance. Elle vaut au moins autant que l’option européenne équivalente.</dd></div>
+<div class="entry" id="g-europeenne"><dt>Option européenne</dt><dd id="gd-europeenne">Option qui ne peut être exercée qu’à l’échéance, et pas avant.</dd></div>
+<div class="letter" aria-hidden="true">P</div>
+<div class="entry" id="g-parite"><dt>Parité call-put</dt><dd id="gd-parite">Relation entre les prix d’un call et d’un put européens de même strike et même échéance : C − P = S₀ − K × e^(−rT).</dd></div>
+<div class="entry" id="g-payoff"><dt>Payoff</dt><dd id="gd-payoff">Ce que rapporte l’option au moment où on l’exerce, sans compter la prime : max(S − K ; 0) pour un call, max(K − S ; 0) pour un put. Il n’est jamais négatif.</dd></div>
+<div class="entry" id="g-periode"><dt>Période (Δt)</dt><dd id="gd-periode">Durée d’un pas de l’arbre : Δt = T / N. Avec T = 2 ans et N = 2 périodes, Δt = 1 an.</dd></div>
+<div class="entry" id="g-replication"><dt>Portefeuille de réplication</dt><dd id="gd-replication">Portefeuille d’actions et de placement (ou d’emprunt) au taux sans risque qui rapporte exactement la même chose que l’option dans tous les scénarios. Sans arbitrage, l’option coûte le prix de ce portefeuille.</dd></div>
+<div class="entry" id="g-prime"><dt>Prime</dt><dd id="gd-prime">Le prix de l’option, payé par l’acheteur au vendeur au moment de l’achat. C’est ce que le modèle binomial cherche à calculer.</dd></div>
+<div class="entry" id="g-proba-rn"><dt>Probabilité risque-neutre</dt><dd id="gd-proba-rn">Notée p (hausse) et 1 − p (baisse), avec p = (e^(rΔt) − d) / (u − d). Ce ne sont pas les vraies chances de hausse : ce sont les poids qui donnent le prix sans arbitrage de l’option.</dd></div>
+<div class="entry" id="g-put"><dt>Put</dt><dd id="gd-put">Option de vente : le droit de vendre le sous-jacent au prix d’exercice K. Elle rapporte quand le prix du sous-jacent descend sous K.</dd></div>
+<div class="letter" aria-hidden="true">R</div>
+<div class="entry" id="g-retropropagation"><dt>Rétropropagation</dt><dd id="gd-retropropagation">Backward induction : on part des payoffs à l’échéance et on remonte l’arbre de droite à gauche, nœud par nœud, jusqu’au prix d’aujourd’hui.</dd></div>
+<div class="letter" aria-hidden="true">S</div>
+<div class="entry" id="g-short"><dt>Short</dt><dd id="gd-short">Position du vendeur. Short call : on a vendu un call. Le vendeur encaisse la prime et doit respecter le contrat si l’acheteur exerce.</dd></div>
+<div class="entry" id="g-sous-jacent"><dt>Sous-jacent</dt><dd id="gd-sous-jacent">L’actif sur lequel porte l’option : une action, de l’or, un indice… Son prix est noté S (S₀ aujourd’hui, Sₜ à la date t).</dd></div>
+<div class="entry" id="g-strike"><dt>Strike</dt><dd id="gd-strike">Prix d’exercice, noté K : le prix fixé à l’avance auquel l’acheteur de l’option peut acheter (call) ou vendre (put) le sous-jacent.</dd></div>
+<div class="letter" aria-hidden="true">T</div>
+<div class="entry" id="g-tableau"><dt>Tableau VBA</dt><dd id="gd-tableau">Variable qui contient une liste de valeurs numérotées : prix_options(1), prix_options(2)… ReDim fixe sa taille une fois N connu.</dd></div>
+<div class="entry" id="g-taux-sans-risque"><dt>Taux sans risque</dt><dd id="gd-taux-sans-risque">Noté r : taux auquel on peut placer ou emprunter de l’argent sans risque (taux d’un emprunt d’État, par exemple). Il s’écrit en décimal : 5 % = 0,05.</dd></div>
+<div class="letter" aria-hidden="true">V</div>
+<div class="entry" id="g-continuation"><dt>Valeur de continuation</dt><dd id="gd-continuation">Valeur de l’option à un nœud si l’on ne l’exerce pas tout de suite : e^(−rΔt) × [p × valeur en cas de hausse + (1 − p) × valeur en cas de baisse].</dd></div>
+<div class="entry" id="g-vba"><dt>VBA</dt><dd id="gd-vba">Visual Basic for Applications : le langage de programmation intégré à Excel. On l’écrit dans l’éditeur VBA (Alt + F11).</dd></div>
+<div class="entry" id="g-volatilite"><dt>Volatilité</dt><dd id="gd-volatilite">Notée σ : mesure de l’ampleur des variations du prix du sous-jacent, en % par an. Plus elle est forte, plus u est grand et plus l’arbre s’écarte.</dd></div>
+<div class="letter" aria-hidden="true">W</div>
+<div class="entry" id="g-wsf"><dt>WorksheetFunction</dt><dd id="gd-wsf">Permet d’utiliser en VBA les fonctions d’Excel, comme WorksheetFunction.Max, l’équivalent de MAX dans une cellule.</dd></div>
+</dl><p class="gloss-empty" id="gloss-empty" hidden>Aucun mot ne correspond.</p>
+<a class="toplink" href="#options">Retour au début ↑</a></article>
+</main></div>
+<script>(()=>{
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement,nav=$('nav'),menu=$('.menu-btn'),mobile=matchMedia('(max-width:820px)');
+let current='',currentPart='',pending=false;
+const parts=all('.part'),sections=all('main section');
+function setMenu(open){
+ nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));
+ menu.textContent=open?'Fermer':'Sommaire';
+ if(!open&&mobile.matches)nav.scrollTop=0;
+}
+menu.onclick=()=>setMenu(!nav.classList.contains('open'));
+function expand(id){
+ all('nav .sub').forEach(el=>{
+  const show=el.id==='sub-'+id||mobile.matches;
+  el.hidden=!show;el.previousElementSibling.setAttribute('aria-expanded',String(show))
+ });
+}
+function highlight(){
+ pending=false;
+ const threshold=mobile.matches?144:99;
+ let p=parts.filter(el=>el.getBoundingClientRect().top<=threshold).pop()||parts[0];
+ let s=sections.filter(el=>el.closest('.part')===p&&el.getBoundingClientRect().top<=threshold).pop();
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4){p=parts.at(-1);s=sections.filter(el=>el.closest('.part')===p).at(-1)}
+ let key=s?s.id:p.id;
+ if(key===current&&p.id===currentPart)return;
+ if(currentPart!==p.id){expand(p.id);currentPart=p.id}
+ current=key;
+ all('nav a[data-main]').forEach(a=>a.classList.toggle('active',a.hash==='#'+p.id));
+ all('nav .sub a').forEach(a=>{
+  const active=a.hash==='#'+key;a.classList.toggle('current',active);
+  if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
+ });
+ let a=$('nav .current')||$('nav .active');
+ if(!mobile.matches&&a){
+  const n=nav.getBoundingClientRect(),r=a.getBoundingClientRect();
+  if(r.bottom>n.bottom-12)nav.scrollTop+=r.bottom-n.bottom+22;
+  if(r.top<n.top+10)nav.scrollTop-=n.top-r.top+30;
+  if(key==='options')nav.scrollTop=0;
+ }
+}
+function queue(){if(!pending){pending=true;requestAnimationFrame(highlight)}}
+window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',()=>{queue();closePop()});
+mobile.addEventListener('change',()=>{setMenu(false);expand(currentPart);queue()});
+
+/* ---- bulles de définition ---- */
+const pop=document.createElement('div');pop.className='pop';pop.hidden=true;pop.setAttribute('role','dialog');
+document.body.append(pop);
+let opener=null;
+function closePop(back){
+ if(pop.hidden)return;
+ pop.hidden=true;
+ if(opener){opener.setAttribute('aria-expanded','false');if(back)opener.focus({preventScroll:true})}
+ opener=null;
+}
+function place(a){
+ const r=a.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,vw=document.documentElement.clientWidth;
+ let left=r.left+r.width/2-w/2;left=Math.max(12,Math.min(left,vw-w-12));
+ let top=r.bottom+8;
+ if(top+h>innerHeight-8&&r.top-h-8>50)top=r.top-h-8;
+ pop.style.left=(left+scrollX)+'px';pop.style.top=(top+scrollY)+'px';
+}
+function openPop(a,content,label,wide){
+ if(opener===a){closePop(true);return}
+ closePop();
+ pop.className='pop'+(wide?' figpop':'');
+ pop.setAttribute('aria-label',label);
+ pop.innerHTML='';pop.append(...content);
+ pop.hidden=false;opener=a;a.setAttribute('aria-expanded','true');
+ place(a);
+ pop.querySelector('.pop-x').focus({preventScroll:true});
+}
+function head(title){
+ const h=document.createElement('div');h.className='pop-h';
+ const b=document.createElement('b');b.textContent=title;
+ const x=document.createElement('button');x.type='button';x.className='pop-x';x.setAttribute('aria-label','Fermer');x.textContent='×';
+ x.onclick=()=>closePop(true);
+ h.append(b,x);return h;
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('a.t[data-g]');
+ if(t){
+  e.preventDefault();
+  const key=t.dataset.g,entry=document.getElementById('g-'+key);
+  const p=document.createElement('p');p.textContent=entry.querySelector('dd').textContent;
+  const more=document.createElement('a');more.className='pop-more';more.href='#g-'+key;more.textContent='Voir dans le dictionnaire →';
+  more.onclick=()=>closePop();
+  openPop(t,[head(entry.querySelector('dt').textContent),p,more],'Définition : '+entry.querySelector('dt').textContent,false);
+  return;
+ }
+ const f=e.target.closest('a.figlink[data-fig]');
+ if(f){
+  e.preventDefault();
+  const fig=document.getElementById(f.dataset.fig),img=fig.querySelector('img').cloneNode();
+  img.loading='eager';
+  const box=document.createElement('div');box.className='pop-img';box.append(img);
+  openPop(f,[head(f.textContent.replace(/^Revoir le /,'').replace(/^./,c=>c.toUpperCase())),box],f.textContent,true);
+  img.decode?.().then(()=>{if(opener===f)place(f)}).catch(()=>{});
+  return;
+ }
+ if(!pop.hidden&&!pop.contains(e.target))closePop();
+ const link=e.target.closest('a[href^="#"]');
+ if(link&&mobile.matches&&nav.classList.contains('open')){
+  e.preventDefault();setMenu(false);
+  let hash=link.hash;
+  requestAnimationFrame(()=>{if(location.hash===hash)$(hash).scrollIntoView();else location.hash=hash});
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ if(!pop.hidden){closePop(true);return}
+ if(nav.classList.contains('open')){setMenu(false);menu.focus()}
+});
+
+/* ---- recherche dans le dictionnaire ---- */
+const filter=$('#gloss-filter'),entries=all('#gloss .entry'),letters=all('#gloss .letter');
+const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+filter.addEventListener('input',()=>{
+ const q=fold(filter.value.trim());let n=0;
+ entries.forEach(el=>{const ok=!q||fold(el.textContent).includes(q);el.hidden=!ok;if(ok)n++});
+ letters.forEach(l=>{let x=l.nextElementSibling,any=false;while(x&&!x.classList.contains('letter')){if(!x.hidden)any=true;x=x.nextElementSibling}l.hidden=!any});
+ $('#gloss-empty').hidden=n>0;
+});
+
+/* ---- thème ---- */
+const theme=$('#theme');
+function paint(){
+ const d=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+ theme.title=d?'Passer au thème clair':'Passer au thème sombre';theme.setAttribute('aria-label',theme.title);
+ theme.querySelector('path').setAttribute('d',d?'M12 2V4 M12 20V22 M2 12H4 M20 12H22 M5 5L6 6 M18 18L19 19 M5 19L6 18 M18 6L19 5 M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12Z':'M21 13A9 9 0 0 1 11 3A9 9 0 1 0 21 13Z');
+ return d
+}
+try{const t=localStorage.getItem('ao-theme');if(['dark','light'].includes(t))root.dataset.theme=t}catch{}
+paint();theme.onclick=()=>{root.dataset.theme=paint()?'light':'dark';paint();try{localStorage.setItem('ao-theme',root.dataset.theme)}catch{}};
+
+let printState=[];
+window.addEventListener('beforeprint',()=>{closePop();printState=all('details:not([open])');printState.forEach(x=>x.open=true)});
+window.addEventListener('afterprint',()=>{printState.forEach(x=>x.open=false);printState=[]});
+highlight();window.addEventListener('load',queue)
+})();
+</script>
+<script>
+(function(){
+  var K="chrono-debut", t0=Date.now();
+  try{var v=sessionStorage.getItem(K); if(v&&!isNaN(+v)) t0=+v; else sessionStorage.setItem(K,String(t0));}catch(e){}
+  var el=document.getElementById("chrono");
+  function p(n){return (n<10?"0":"")+n;}
+  function tick(){var s=Math.max(0,Math.floor((Date.now()-t0)/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;
+    el.textContent="⏱ "+(h?h+":"+p(m):m)+":"+p(r);}
+  tick(); setInterval(tick,1000);
+})();
+</script>
+<script>
+(function(){if(location.protocol==="file:"){var a=document.querySelector(".site-switch a[data-eco]");if(a)a.setAttribute("href","cours-econometrie.html");}})();
+</script>
+<script>(()=>{
+document.querySelectorAll('.code .copy').forEach(b=>b.addEventListener('click',async()=>{
+ const code=b.closest('.code').querySelector('code');
+ try{await navigator.clipboard.writeText(code.textContent);b.textContent='Copié ✓'}
+ catch{const r=document.createRange();r.selectNodeContents(code);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Code sélectionné'}
+ setTimeout(()=>b.textContent='Copier',1800)}));
+const box=document.getElementById('calc');if(!box)return;box.hidden=false;
+const g=id=>parseFloat(String(document.getElementById(id).value).replace(',','.'));
+const f=(x,k=4)=>x.toLocaleString('fr-FR',{minimumFractionDigits:k,maximumFractionDigits:k});
+let type='call';
+box.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{type=b.dataset.v;box.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));run()}));
+box.querySelectorAll('input').forEach(i=>i.addEventListener('input',run));
+function price(S,K,T,r,s,N,call,amer,keep){
+ const dt=T/N,u=Math.exp(s*Math.sqrt(dt)),d=1/u,p=(Math.exp(r*dt)-d)/(u-d),disc=Math.exp(-r*dt);
+ const pay=x=>Math.max(call?x-K:K-x,0),nodes={};
+ let v=[];
+ for(let i=0;i<=N;i++){const st=S*u**(N-i)*d**i;v.push(pay(st));if(keep)nodes[N+','+i]={S:st,V:v[i],ex:false}}
+ for(let j=N-1;j>=0;j--){const nv=[];
+  for(let i=0;i<=j;i++){const c=disc*(p*v[i]+(1-p)*v[i+1]),st=S*u**(j-i)*d**i,e=pay(st),val=amer?Math.max(c,e):c;nv.push(val);if(keep)nodes[j+','+i]={S:st,V:val,ex:amer&&e>c+1e-9}}
+  v=nv}
+ return{price:v[0],u,d,p,dt,nodes};
+}
+function drawTree(nodes,N){
+ const W=640,dy=Math.min(64,280/N),step=(W-130)/N,cy=N*dy+30,H=2*N*dy+86;
+ const x=j=>60+j*step,y=(j,i)=>cy-(j-2*i)*dy;
+ let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Arbre de l’option américaine">';
+ for(let j=0;j<N;j++)for(let i=0;i<=j;i++)for(const k of[i,i+1])s+='<line class="km" x1="'+x(j)+'" y1="'+y(j,i)+'" x2="'+x(j+1)+'" y2="'+y(j+1,k)+'"/>';
+ for(let j=0;j<=N;j++)for(let i=0;i<=j;i++){const n=nodes[j+','+i];
+  if(n.ex)s+='<circle class="hlring" cx="'+x(j)+'" cy="'+y(j,i)+'" r="11"/>';
+  s+='<circle class="f1 dot" cx="'+x(j)+'" cy="'+y(j,i)+'" r="6"/>';
+  s+='<text class="t-s t-b halo" x="'+x(j)+'" y="'+(y(j,i)-11)+'" text-anchor="middle">'+f(n.S,2)+'</text>';
+  s+='<text class="t-s t-o halo" x="'+x(j)+'" y="'+(y(j,i)+20)+'" text-anchor="middle">'+f(n.V,2)+'</text>'}
+ for(let j=0;j<=N;j++)s+='<text class="t-s t-m" x="'+x(j)+'" y="'+(H-6)+'" text-anchor="middle">t = '+j+'</text>';
+ return s+'</svg><p class="muted" style="font-size:13.5px;margin:6px 0 0">Option américaine : en noir le prix du sous-jacent, en orange la valeur de l’option. Un cercle marque un nœud où l’on exerce en avance.</p>';
+}
+function run(){
+ const S=g('c-S'),K=g('c-K'),T=g('c-T'),r=g('c-r')/100,s=g('c-s')/100,N=Math.round(g('c-N'));
+ const out=box.querySelector('.readout'),tree=box.querySelector('.calc-tree');
+ if(![S,K,T,r,s,N].every(Number.isFinite)||S<=0||K<=0||T<=0||s<=0||N<1||N>1000){out.innerHTML='<p>Vérifiez les paramètres : S₀, K, T et σ doivent être positifs, et N compris entre 1 et 1 000.</p>';tree.innerHTML='';return}
+ const call=type==='call',name=call?'Call':'Put';
+ const eu=price(S,K,T,r,s,N,call,false,false),us=price(S,K,T,r,s,N,call,true,N<=5);
+ if(!(eu.p>0&&eu.p<1)){out.innerHTML='<p><b>p = '+f(eu.p)+'</b> n’est pas compris entre 0 et 1 : les paramètres créent un arbitrage. Augmentez N ou la volatilité.</p>';tree.innerHTML='';return}
+ const gap=us.price-eu.price;
+ out.innerHTML='<p>Δt = '+f(eu.dt)+' · u = '+f(eu.u)+' · d = '+f(eu.d)+' · p = '+f(eu.p)+'</p><p>'+name+' européen : <strong>'+f(eu.price)+' €</strong></p><p>'+name+' américain : <strong>'+f(us.price)+' €</strong></p><small>'+(gap>1e-9?'L’exercice anticipé vaut '+f(gap)+' €.':'Pas d’exercice anticipé : les deux prix sont égaux.')+'</small>';
+ tree.innerHTML=N<=5?drawTree(us.nodes,N):'<p class="muted" style="margin:0;font-size:14px">L’arbre est dessiné jusqu’à 5 périodes.</p>';
+}
+run();
+})();</script>
+<script>(function(){var s=document.querySelector('.site-switch .subj');if(!s)return;var a=s.querySelector('[aria-current]');function m(){s.classList.toggle('l',s.scrollLeft>2);s.classList.toggle('r',s.scrollLeft+s.clientWidth<s.scrollWidth-2)}if(a&&s.scrollWidth>s.clientWidth){s.scrollLeft+=a.getBoundingClientRect().left-s.getBoundingClientRect().left-(s.clientWidth-a.offsetWidth)/2}m();s.addEventListener('scroll',m,{passive:true});window.addEventListener('resize',m)})();</script>
+
+</body></html>

@@ -142,10 +142,19 @@ details>div{padding:0 16px 8px;font-size:15.5px}
 @media print{.site-switch{display:none}}
 @media (max-width:560px){.site-switch a{white-space:normal;line-height:1.15;text-align:center;padding:4px 7px;flex-shrink:1}.site-switch .chrono,.site-switch button{flex-shrink:0}}
 @media (max-width:400px){.site-switch{gap:0;padding-left:4px;padding-right:4px}.site-switch a{padding:4px 5px;font-size:12px}.site-switch .chrono{padding:4px 6px;font-size:11px}}
+
+/* bandeau des matières : défilement horizontal si nécessaire */
+.site-switch .subj{display:flex;align-items:center;gap:4px;min-width:0;flex:0 1 auto;height:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.site-switch .subj::-webkit-scrollbar{display:none}
+.site-switch .subj a{flex-shrink:0}
+.site-switch .subj.r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+.site-switch .subj.l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+.site-switch .subj.l.r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
+@media (max-width:560px){.site-switch .subj a{max-width:98px}}
 </style>
 </head>
 <body>
-<div class="site-switch" role="navigation" aria-label="Choisir le cours"><a href="index.html" data-eco aria-current="page">Économétrie</a><a href="gestion-des-risques.html">Gestion des risques</a><a href="actions-et-obligations.html">Actions et obligations</a><a href="analyse-des-donnees.html">Analyse des données</a><span class="chrono" id="chrono" role="timer" aria-label="Temps passé sur le site">⏱ 0:00</span></div>
+<div class="site-switch" role="navigation" aria-label="Choisir le cours"><span class="subj"><a href="index.html" data-eco aria-current="page">Économétrie</a><a href="gestion-des-risques.html">Gestion des risques</a><a href="actions-et-obligations.html">Actions et obligations</a><a href="analyse-des-donnees.html">Analyse des données</a><a href="modelisation-financiere.html">Modélisation financière</a></span><span class="chrono" id="chrono" role="timer" aria-label="Temps passé sur le site">⏱ 0:00</span></div>
 <div class="layout">
 <nav aria-label="Sections">
   <p class="brand">L’économétrie</p>
@@ -1886,5 +1895,7 @@ details>div{padding:0 16px 8px;font-size:15.5px}
 <script>
 (function(){if(location.protocol==="file:"){var a=document.querySelector(".site-switch a[data-eco]");if(a)a.setAttribute("href","cours-econometrie.html");}})();
 </script>
+<script>(function(){var s=document.querySelector('.site-switch .subj');if(!s)return;var a=s.querySelector('[aria-current]');function m(){s.classList.toggle('l',s.scrollLeft>2);s.classList.toggle('r',s.scrollLeft+s.clientWidth<s.scrollWidth-2)}if(a&&s.scrollWidth>s.clientWidth){s.scrollLeft+=a.getBoundingClientRect().left-s.getBoundingClientRect().left-(s.clientWidth-a.offsetWidth)/2}m();s.addEventListener('scroll',m,{passive:true});window.addEventListener('resize',m)})();</script>
+
 </body>
 </html>
