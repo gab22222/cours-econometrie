@@ -48,7 +48,7 @@ nav li a{font-size:14px;line-height:1.35;font-weight:400;padding:7px 8px;overflo
 .annex-view th{background:#e5edf8}
 .annex-view tbody tr:nth-child(even){background:#f2f6fc}
 
-.site-switch{grid-column:1/-1;z-index:70;display:flex;align-items:center;gap:4px;height:60px;padding:0 10px;padding-top:env(safe-area-inset-top,0px);box-sizing:content-box;background:#14243b;border-bottom:1px solid #0b1626;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.site-switch{grid-column:1/-1;z-index:70;display:flex;align-items:center;gap:4px;height:42px;padding:0 10px;padding-top:env(safe-area-inset-top,0px);box-sizing:content-box;background:#14243b;border-bottom:1px solid #0b1626;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
 .site-switch a{color:#c9d6ea;text-decoration:none;padding:7px 12px;border-radius:7px;white-space:nowrap}
 .site-switch a:hover{background:#1f3556;color:#fff}
 .site-switch a[aria-current]{background:#3a64a3;color:#fff}
@@ -85,17 +85,28 @@ nav li a{font-size:14px;line-height:1.35;font-weight:400;padding:7px 8px;overflo
 .site-switch .subj.l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
 .site-switch .subj.l.r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
 @media (max-width:560px){.site-switch .subj a{max-width:98px}}
-/* bandeau sur deux lignes */
-.site-switch .subj{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px}
-.site-switch .srow{display:flex;align-items:center;gap:4px;flex-shrink:0}
-.site-switch .subj .srow a{padding:5px 11px;white-space:nowrap;max-width:none;flex-shrink:0}
-@media (max-width:560px){.site-switch .subj .srow a{padding:4px 8px;font-size:13px}}
-@media (max-width:400px){.site-switch .subj .srow a{padding:4px 6px;font-size:12px}}
+/* menu Options du bandeau */
+.site-switch .opt{position:relative;flex-shrink:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.site-switch .opt>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;color:#c9d6ea;padding:7px 10px 7px 12px;border-radius:7px;line-height:1;font-weight:inherit;white-space:nowrap;user-select:none;-webkit-user-select:none}
+.site-switch .opt>summary::-webkit-details-marker{display:none}
+.site-switch .opt>summary::marker{content:""}
+.site-switch .opt>summary:hover,.site-switch .opt[open]>summary{background:#1f3556;color:#fff}
+.site-switch .opt.on>summary{background:#3a64a3;color:#fff}
+.site-switch .opt>summary:focus-visible{outline:2px solid #8fb0e6;outline-offset:1px}
+.site-switch .opt>summary svg{transition:transform .15s}
+.site-switch .opt[open]>summary svg{transform:rotate(180deg)}
+.site-switch .opt-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:80;min-width:250px;padding:6px;display:grid;gap:2px;background:#14243b;border:1px solid #2b4366;border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.38)}
+.site-switch .opt-menu a{display:block;max-width:none;padding:11px 12px;border-radius:7px;color:#c9d6ea;font-size:14px;line-height:1.2;text-align:left;white-space:nowrap}
+.site-switch .opt-menu a:hover{background:#1f3556;color:#fff}
+.site-switch .opt-menu a[aria-current]{background:#3a64a3;color:#fff}
+@media (max-width:560px){.site-switch .opt>summary{padding:6px 7px 6px 9px;font-size:13px}}
+@media (max-width:400px){.site-switch .opt>summary{padding:6px 5px 6px 7px;font-size:12px;gap:4px}}
+@media print{.site-switch .opt{display:none}}
 
 </style>
 </head>
 <body>
-<div class="site-switch" role="navigation" aria-label="Choisir le cours"><span class="subj"><span class="srow"><a href="index.html" data-eco>Économétrie</a><a href="gestion-des-risques.html">Gestion des risques</a><a href="analyse-des-donnees.html">Analyse des données</a><a href="modelisation-financiere.html">Modélisation financière</a></span><span class="srow"><a href="risque-de-credit.html" aria-current="page">Risque de crédit</a><a href="actions-et-obligations.html">Actions et obligations</a><a href="fiscalite-des-produits-financiers.html">Fiscalité des produits financiers</a></span></span><span class="chrono" id="chrono" role="timer" aria-label="Temps passé sur le site">⏱ 0:00</span></div>
+<div class="site-switch" role="navigation" aria-label="Choisir le cours"><span class="subj"><a href="index.html" data-eco>Économétrie</a><a href="gestion-des-risques.html">Gestion des risques</a><a href="analyse-des-donnees.html">Analyse des données</a><a href="modelisation-financiere.html">Modélisation financière</a></span><details class="opt on"><summary>Options<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary><div class="opt-menu"><a href="risque-de-credit.html" aria-current="page">Risque de crédit</a><a href="actions-et-obligations.html">Actions et obligations</a><a href="fiscalite-des-produits-financiers.html">Fiscalité des produits financiers</a></div></details><span class="chrono" id="chrono" role="timer" aria-label="Temps passé sur le site">⏱ 0:00</span></div>
 <aside><h1>Risque de crédit</h1>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="gr-nav">Chapitres</button>
 <nav aria-label="Chapitres" id="gr-nav">
@@ -416,4 +427,5 @@ navigate();
 </script>
 <script>(function(){var s=document.querySelector('.site-switch .subj');if(!s)return;var a=s.querySelector('[aria-current]');function m(){s.classList.toggle('l',s.scrollLeft>2);s.classList.toggle('r',s.scrollLeft+s.clientWidth<s.scrollWidth-2)}if(a&&s.scrollWidth>s.clientWidth){s.scrollLeft+=a.getBoundingClientRect().left-s.getBoundingClientRect().left-(s.clientWidth-a.offsetWidth)/2}m();s.addEventListener('scroll',m,{passive:true});window.addEventListener('resize',m)})();</script>
 
+<script>/* menu Options du bandeau */(function(){var d=document.querySelector('.site-switch .opt');if(!d)return;document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});window.addEventListener('blur',function(){d.open=false})})();</script>
 </body></html>
