@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fiscalité des produits financiers · Impôt sur le revenu, revenus fonciers et revenus de placement</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%232b4a7a'/%3E%3Cpath d='M13 46L25 32L35 39L52 17M13 52H52' stroke='white' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<style>:root{
+  --bg:#fcfcfb;--panel:#f3f3f1;--ink:#1c1f23;--muted:#5f656d;--line:#e2e2de;--accent:#2b4a7a;--accent-soft:#e8eef7;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s1-soft:rgba(42,120,214,.15);--s2-soft:rgba(235,104,52,.17);--s3-soft:rgba(27,175,122,.17);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#15171a;--panel:#1b1e22;--ink:#e8e9eb;--muted:#9aa0a8;--line:#2a2e33;--accent:#8fb0e6;--accent-soft:#1f2a3b;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s1-soft:rgba(57,135,229,.24);--s2-soft:rgba(217,89,38,.26);--s3-soft:rgba(25,158,112,.26);color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#15171a;--panel:#1b1e22;--ink:#e8e9eb;--muted:#9aa0a8;--line:#2a2e33;--accent:#8fb0e6;--accent-soft:#1f2a3b;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s1-soft:rgba(57,135,229,.24);--s2-soft:rgba(217,89,38,.26);--s3-soft:rgba(25,158,112,.26);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:67px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.menu-btn{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.layout{display:flex;min-height:100vh}
+nav{position:sticky;top:43px;align-self:flex-start;width:260px;flex-shrink:0;height:calc(100vh - 43px);padding:40px 28px;background:var(--panel);border-right:1px solid var(--line);overflow-y:auto}
+nav .brand{font:600 20px/1.2 Georgia,"Times New Roman",serif;margin:0 0 32px}
+nav a{display:block;padding:9px 12px;margin:2px -12px;border-radius:6px;color:var(--muted);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink)}
+nav a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+nav .sub{margin:0 0 6px}
+nav .sub[hidden]{display:none}
+nav .sub a{padding:6px 12px 6px 26px;font-size:13.5px;line-height:1.4}
+nav .sub a.ex{padding:4px 12px 4px 40px;font-size:12.5px;line-height:1.35}
+nav .nav-extra{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+main{flex:1;min-width:0;padding:72px 56px 120px}
+section{max-width:720px;margin:0 auto 96px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+h2{font-size:34px;margin:0 0 20px}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0 0 16px}
+.lead{font-size:19px;line-height:1.6}
+.muted{color:var(--muted)}
+.def{border-left:3px solid var(--accent);padding:4px 0 4px 18px;margin:24px 0}
+.domain{padding:22px 0;border-top:1px solid var(--line)}
+.domain:first-of-type{border-top:0}
+.domain p{margin:0}
+.domain .role{margin-top:8px;color:var(--muted);font-size:15px}
+.tool{display:grid;grid-template-columns:40px 1fr;gap:4px 16px;padding:22px 0;border-top:1px solid var(--line)}
+.tool .rank{font:600 22px Georgia,serif;color:var(--accent)}
+.tool p{margin:0 0 8px}
+.tool .origin{font-size:14.5px;color:var(--muted)}
+.tool .origin b{color:var(--ink);font-weight:600}
+.tl{border-left:2px solid var(--line);margin:24px 0 0 6px;padding-left:24px}
+.tl .ev{position:relative;padding-bottom:26px}
+.tl .ev::before{content:"";position:absolute;left:-31px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl .date{font-weight:600;color:var(--accent)}
+.tl p{margin:2px 0 0}
+.part{max-width:720px;margin:0 auto 110px}
+.part>h2{font-size:40px;margin:0 0 40px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.part section{margin:0 0 64px}
+.part>p+section{margin-top:44px}
+.part section h2{font-size:26px}
+.part h3{margin:36px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:15px}
+.card b{display:block;font:600 17px Georgia,serif;margin-bottom:4px}
+.eq{background:var(--accent-soft);border-radius:8px;padding:12px 16px;margin:16px 0;font:17px/1.8 Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;overflow-x:auto;white-space:pre-wrap}
+.tw td.f{white-space:nowrap}
+.simple{background:var(--panel);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;font-size:15.5px}
+.tw{overflow-x:auto;margin:16px 0}
+.tw.bb table{font-size:12.5px}
+.tw.bb th,.tw.bb td{padding:4px 7px;white-space:nowrap;text-align:right}
+.tw.bb th:first-child{text-align:left}
+.exercise code{font:13.5px/1.5 Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.part ul{padding-left:20px;margin:0 0 16px}
+details{border:1px solid var(--line);border-radius:10px;margin:18px 0;background:var(--panel)}
+summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--accent)}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details>div{padding:0 16px 8px;font-size:15.5px}
+.part li{margin-bottom:6px}
+/* ---- figures ---- */
+.fig{margin:22px 0;padding:14px 12px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:520px}
+.fig figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:8px}
+.fig text{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.fig .t-s{font-size:12px}.fig .t-m{fill:var(--muted)}.fig .t-b{font-weight:600}
+.fig .t-serif{font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;font-size:16px}
+.fig line,.fig polyline,.fig path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig .k{stroke:var(--ink);stroke-width:1.3}.fig .km{stroke:var(--muted);stroke-width:1.3}
+.fig .ax{stroke:var(--muted);stroke-width:1}.fig .grid{stroke:var(--line);stroke-width:1}
+.fig .s1{stroke:var(--s1);stroke-width:1.6}.fig .s2{stroke:var(--s2);stroke-width:1.6}
+.fig .s3{stroke:var(--s3);stroke-width:1.6}.fig .sm{stroke:var(--muted);stroke-width:1.6}
+.fig .s1thin{stroke:var(--s1);stroke-width:1}.fig .s2thin{stroke:var(--s2);stroke-width:1}.fig .s3thin{stroke:var(--s3);stroke-width:1}
+.fig .w2,.fig .thick{stroke-width:2}.fig .w3{stroke-width:3}
+.fig .dash{stroke-dasharray:5 4}
+.fig .f1{fill:var(--s1)}.fig .f2{fill:var(--s2)}.fig .f3{fill:var(--s3)}
+.fig .fk{fill:var(--ink)}.fig .fm{fill:var(--muted)}.fig .fbg{fill:var(--bg)}.fig .fpanel,.fig .fsoftk{fill:var(--panel)}
+.fig .fsoft1{fill:var(--s1-soft)}.fig .fsoft2{fill:var(--s2-soft)}.fig .fsoft3{fill:var(--s3-soft)}
+.fig .box{fill:var(--panel);stroke:var(--line);stroke-width:1}.fig .box.dash{stroke:var(--muted)}
+.fig .ring{fill:none;stroke:var(--line);stroke-width:1.2}.fig .vline{stroke:var(--muted);stroke-width:1}
+.fig .dot{stroke:var(--bg);stroke-width:1.5}
+.fig .g{font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif}.fig .faint{opacity:.45}
+.fig .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.cm{font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif}
+@media (max-width:820px){.part>h2{font-size:30px}.part section h2{font-size:23px}}
+@media (max-width:820px){
+  html{scroll-padding-top:119px}
+  .layout{display:block}
+  nav{position:sticky;top:43px;z-index:50;width:auto;height:auto;max-height:calc(100vh - 43px);max-height:calc(100dvh - 43px);overflow-y:auto;padding:8px 16px;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+  nav .brand{flex:1;margin:0;font-size:18px}
+  .menu-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--accent-soft);color:var(--accent);font:600 15px system-ui,-apple-system,sans-serif;cursor:pointer}
+  .menu-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  nav > a,nav .sub,nav .sub[hidden],nav .nav-extra{display:none}
+  nav.open{padding-bottom:12px}
+  nav.open > a{display:flex;align-items:center;width:100%;min-height:44px;margin:4px 0 0;padding:8px 12px;font-size:16px}
+  nav.open .sub,nav.open .sub[hidden]{display:block;width:100%;margin:0 0 4px}
+  nav.open .sub a{display:flex;align-items:center;min-height:44px;margin:0;padding:6px 12px 6px 28px;font-size:14.5px;line-height:1.35}
+  nav.open .sub a.ex{padding-left:44px;font-size:13.5px}
+  nav.open .nav-extra{display:block;width:100%;margin-top:8px;padding-top:8px}
+  nav.open .nav-extra a{display:flex;align-items:center;min-height:44px;margin:0;padding:8px 12px;font-size:16px}
+  main{padding:28px 16px 72px}
+  h2{font-size:28px}
+  .eq{font-size:15.5px;padding:10px 12px}
+  .fig{margin:20px -16px;padding:10px 4px 8px;border-left:0;border-right:0;border-radius:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .fig svg{min-width:560px}
+  .fig figcaption{padding:0 12px;position:sticky;left:0}
+  .tw{margin-left:-16px;margin-right:-16px;padding:0 16px}
+}
+
+
+.site-switch{position:sticky;top:0;z-index:70;display:flex;align-items:center;gap:4px;height:42px;padding:0 10px;padding-top:env(safe-area-inset-top,0px);box-sizing:content-box;background:#14243b;border-bottom:1px solid #0b1626;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.site-switch a{color:#c9d6ea;text-decoration:none;padding:7px 12px;border-radius:7px;white-space:nowrap}
+.site-switch a:hover{background:#1f3556;color:#fff}
+.site-switch a[aria-current]{background:#3a64a3;color:#fff}
+.site-switch a:focus-visible{outline:2px solid #8fb0e6;outline-offset:1px}
+.site-switch .chrono{margin-left:auto;font:600 12px/1 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;color:#c9d6ea;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 9px;white-space:nowrap}
+@media (max-width:420px){.site-switch{gap:2px;padding:0 6px}.site-switch a{padding:7px 8px;font-size:13px}.site-switch .chrono{padding:4px 7px;font-size:11px}}
+@media print{.site-switch{display:none}}
+
+main a{color:var(--accent);text-underline-offset:3px}
+main a:hover{text-decoration-thickness:2px}
+.site-switch button{cursor:pointer;color:#dce7f7;border:0;background:transparent;display:flex;align-items:center;justify-content:center;height:36px;width:34px;padding:5px}
+.site-switch button:hover{background:#294365;border-radius:6px}
+nav .brand{color:var(--ink);font-weight:600;letter-spacing:-.4px}
+nav .brand a{margin:0;padding:0;display:inline;color:inherit;font:inherit}
+nav .sub a.current{color:var(--accent);font-weight:650}
+nav .sub{border-left:1px solid var(--line)}
+nav .sub a{margin-left:0;padding-left:14px}
+nav .nav-extra{font-size:13px;color:var(--muted)}
+main{padding-top:62px}
+.part>h2{margin-bottom:26px}
+.part>p.lead{margin-bottom:32px}
+.part h3{margin-top:30px}
+.part>.cards+section{margin-top:46px}
+.cards a{display:block;color:var(--ink);text-decoration:none;padding:17px 18px;font-size:15px;line-height:1.55}
+.cards a:hover{border-color:var(--accent)}
+.cards a b{color:var(--accent);font-size:19px;margin-bottom:8px}
+.cards a b span{float:right;font:16px system-ui}
+.eq{line-height:1.57;font-size:18px;white-space:normal;overflow-wrap:anywhere}
+.def{font-size:16.5px}
+.tw table{font-variant-numeric:tabular-nums}
+th{background:var(--panel)}
+td:first-child{font-weight:550}
+.tw tr:last-child td{border-bottom:1px solid var(--line)}
+.details-body>:first-child{margin-top:6px}
+.details-body table th{background:var(--accent-soft);color:var(--ink)}
+.details-body .eq{font-size:17px}
+.details-body p:last-child{margin-bottom:6px}
+#questions details{margin:10px 0}
+details[open] summary{padding-bottom:8px}
+summary{line-height:1.45}
+.refs a{display:block;margin:6px 0;font-size:15px}
+.lab{margin-top:24px;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:15px}
+.lab h3{margin:0 0 8px}
+.lab label{display:flex;align-items:baseline;justify-content:space-between;font-weight:600;font-size:15px;gap:12px;flex-wrap:wrap}
+.lab output{font:600 19px Georgia,serif;color:var(--accent)}
+.lab input{width:100%;margin:12px 0 0;accent-color:var(--accent);cursor:pointer}
+.lab .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.lab .readout{padding:14px 0 0;border-top:1px solid var(--line);margin-top:14px;font-variant-numeric:tabular-nums}
+.readout p{margin-bottom:6px}
+.lab button{cursor:pointer;color:var(--accent);background:var(--accent-soft);border:none;font:600 14px system-ui;padding:7px 12px;border-radius:6px;margin:6px 5px 0 0}
+.lab button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+.lab .meter{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);margin:10px 0}
+.lab .meter span{background:var(--accent);transition:width .15s}
+.lab .meter span+span{background:var(--s2)}
+.lab small{display:block;color:var(--muted);font-size:13.5px}
+.lab .key{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--accent);margin-right:5px}
+.lab .key.alt{background:var(--s2);margin-left:12px}
+.part>.chapter{font-size:13px;font-weight:650;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.toplink{display:block;margin-top:44px;text-align:right;font-size:14px}
+@media(min-width:821px){nav{scrollbar-width:thin;padding-top:38px}.part>h2{font-size:39px}}
+@media(max-width:820px){
+ main{padding-top:28px}.part>h2{font-size:30px}.part>p.lead{font-size:18px}.part{margin-bottom:76px}.part section{margin-bottom:50px}
+ .cards{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+ .part section h2{font-size:23px}
+ .eq{font-size:16.5px}.lab{padding:14px}.lab label{gap:4px}
+ .tw{margin:16px 0;padding:0}.tw table{font-size:14px}td,th{padding:8px 7px}
+ .tw:not(.wide) td,.tw:not(.wide) th{overflow-wrap:break-word;hyphens:auto}
+ .wide table{min-width:510px}
+ nav.open .sub[hidden]{display:none}
+ nav.open .sub{display:block}
+ nav.open .sub a{padding:9px 16px}
+ .site-switch a{font-size:13px;padding:7px 8px}
+}
+@media(max-width:400px){.site-switch{gap:1px;padding:0 4px}.site-switch a{padding:7px 6px;font-size:12px}.site-switch .chrono{font-size:11px;padding:4px 5px}.site-switch button{width:29px}nav .brand{font-size:17px}.lab .key.alt{margin-left:4px}}
+@media(max-width:345px){.site-switch .chrono{display:none}.site-switch button{margin-left:auto}}
+@media print{
+ :root,:root[data-theme]{--bg:#fff;--panel:#f6f7f8;--accent:#29446b;--accent-soft:#eef2f8;--line:#c9cdd0;--ink:#13171c;--muted:#444;color-scheme:light}
+ nav,.site-switch,.lab,.toplink{display:none!important}.layout{display:block}main{padding:0}body{font-size:11pt}
+ .part{margin:0 auto;break-before:page}.part:first-child{break-before:auto}.part section{margin-bottom:24px}
+ h2,h3,summary{break-after:avoid}tr,.eq,.def,.simple,.card,.ev{break-inside:avoid}
+ details{background:none}details::details-content{display:block;content-visibility:visible}
+ .tw{overflow:visible}.tw table{font-size:10pt}a{text-decoration:none}
+}
+@media(max-width:560px){
+ .tw.wide table{min-width:0}
+ .tw:is(.wide,.medium) :is(table,tbody,tr,td){display:block;width:100%}
+ .tw:is(.wide,.medium) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .tw:is(.wide,.medium) tr{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+ .tw:is(.wide,.medium) tr td{padding:9px 12px;border:0}
+ .tw:is(.wide,.medium) tr td:first-child{background:var(--accent-soft);color:var(--accent);font-weight:650}
+ .tw:is(.wide,.medium) td[data-label]::before{content:attr(data-label);font-size:12px;font-weight:600;display:block;color:var(--muted);margin-bottom:3px}
+ .tw:is(.wide,.medium) tr td+td+td{border-top:1px solid var(--line)}
+}
+@media(min-width:561px) and (max-width:620px){
+ .wide table{min-width:0}
+}
+@media (max-width:560px){.site-switch a{white-space:normal;line-height:1.15;text-align:center;padding:4px 7px;flex-shrink:1}.site-switch .chrono,.site-switch button{flex-shrink:0}}
+@media (max-width:400px){.site-switch{gap:0;padding-left:4px;padding-right:4px}.site-switch a{padding:4px 5px;font-size:12px}.site-switch .chrono{padding:4px 6px;font-size:11px}}
+
+/* bandeau des matières : défilement horizontal si nécessaire */
+.site-switch .subj{display:flex;align-items:center;gap:4px;min-width:0;flex:0 1 auto;height:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.site-switch .subj::-webkit-scrollbar{display:none}
+.site-switch .subj a{flex-shrink:0}
+.site-switch .subj.r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+.site-switch .subj.l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+.site-switch .subj.l.r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
+@media (max-width:560px){.site-switch .subj a{max-width:98px}}
+
+/* ---- ajouts : page de révision TAD ---- */
+.part ol{padding-left:22px;margin:0 0 16px}.part ol li{margin-bottom:6px}
+.simple p{margin:0}.simple p+p{margin-top:8px}
+.simple.heard{border-left-color:var(--s3);background:var(--s3-soft)}
+.simple.heard strong:first-child{color:var(--ink)}
+.ask{font-weight:600;font-size:16.5px;margin:18px 0 12px;padding-left:14px;border-left:3px solid var(--s2)}
+.model{margin:14px 0 6px;padding:12px 14px;border:1px dashed var(--accent);border-radius:8px;font-size:15px}
+.model span{display:block;font:600 12px system-ui,-apple-system,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.card.bad b{color:var(--s2)}.card.good b{color:var(--s3)}
+.card.good{border-color:var(--s3)}.card.bad{align-self:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.two .tw{margin:0}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+.tw.num td:not(:first-child),.tw.num th:not(:first-child){text-align:right}
+.tw.num td,.tw.num th{hyphens:none!important}.tw.num td:not(:first-child){white-space:nowrap}
+.tw.scroll table{min-width:560px}
+@media(max-width:820px){.tw.scroll{margin-left:-16px;margin-right:-16px;padding:0 16px}}
+.fig.sq svg{min-width:0;max-width:400px;margin:0 auto}
+.shot{margin:22px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.shot .frame{background:#fff;border-radius:6px;padding:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.shot img{display:block;width:100%;height:auto;margin:0 auto}
+.shot.square img{max-width:560px}
+.shot figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:8px}
+.figlink-p{margin:0 0 10px}
+.figlink{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--accent-soft)}
+.figlink::before{content:"";width:14px;height:11px;border:1.6px solid currentColor;border-radius:2px;flex-shrink:0}
+main a.t{color:inherit;text-decoration:underline dotted;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help}
+main a.t:hover,main a.t[aria-expanded=true]{color:var(--accent);text-decoration-style:solid}
+.pop{position:absolute;z-index:90;width:340px;max-width:calc(100vw - 24px);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.2);padding:12px 14px 12px;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pop[hidden]{display:none}
+.pop-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.pop-h b{font:600 18px Georgia,"Times New Roman",serif;color:var(--accent)}
+.pop-x{border:0;background:var(--panel);color:var(--muted);width:32px;height:32px;border-radius:8px;cursor:pointer;font:400 20px/1 system-ui;flex-shrink:0}
+.pop-x:hover{color:var(--ink)}.pop-x:focus-visible{outline:2px solid var(--accent)}
+.pop p{margin:0}
+.pop .pop-more{display:inline-block;margin-top:8px;font-size:13.5px;color:var(--accent)}
+.pop.figpop{width:700px}
+.pop.figpop .pop-img{background:#fff;border-radius:6px;padding:4px;max-height:70vh;overflow:auto}
+.pop.figpop img{display:block;width:100%;height:auto}
+.gloss-tools{position:sticky;top:43px;z-index:5;background:var(--bg);padding:10px 0;margin-bottom:8px}
+.gloss-tools input{width:100%;font:16px system-ui,-apple-system,sans-serif;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.gloss-tools input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gloss{margin:0}
+.gloss .entry{padding:12px 14px;border-radius:8px;border-bottom:1px solid var(--line)}
+.gloss dt{font:600 17px Georgia,"Times New Roman",serif;color:var(--accent)}
+.gloss dd{margin:3px 0 0;font-size:15.5px}
+.gloss .entry:target{background:var(--accent-soft)}
+.gloss .letter{font:600 13px system-ui;letter-spacing:.1em;color:var(--muted);margin:22px 0 4px;padding-left:14px}
+.gloss-empty{color:var(--muted)}
+#dico .entry{scroll-margin-top:120px}
+@media(max-width:820px){.gloss-tools{top:43px}.shot{margin:20px -16px;border-left:0;border-right:0;border-radius:0;padding:10px 6px}.shot.wide img{min-width:640px}.shot.square img{min-width:500px}.shot .frame::after{content:"Faites glisser pour voir tout le graphique →";display:block;font:12.5px system-ui;color:#666;padding:6px 4px 0;position:sticky;left:0}.pop.figpop .pop-img img{min-width:560px}}
+@media print{.pop,.figlink-p,.gloss-tools{display:none!important}.shot .frame{padding:0}main a.t{text-decoration:none}}
+
+/* ---- ajouts : fiscalité des produits financiers ---- */
+.calc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 8px}
+.lab .calc-grid label{display:flex;flex-direction:column;align-items:stretch;gap:5px;font-size:13.5px;color:var(--muted)}
+.lab .calc-grid input,.lab .calc-grid select{width:100%;min-width:0;margin:0;font:16px system-ui,-apple-system,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-variant-numeric:tabular-nums}
+.lab .calc-grid input:focus-visible,.lab .calc-grid select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.lab .readout p{margin:0 0 6px}.lab .readout table{width:100%;border-collapse:collapse;font-size:14.5px}
+.lab .readout td{padding:5px 0;border-bottom:1px solid var(--line)}.lab .readout td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+.lab .readout tr.tot td{font-weight:700;border-bottom:0}
+.steps-calc{counter-reset:st;list-style:none;padding:0;margin:18px 0}
+.steps-calc li{counter-increment:st;position:relative;padding:0 0 14px 44px;margin:0}
+.steps-calc li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:700 15px/30px system-ui,-apple-system,sans-serif;text-align:center}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0;font-size:14.5px}
+.flow span{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.flow b{color:var(--accent);font-size:18px}
+@media(max-width:520px){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* bandeau des matières : défilement horizontal si nécessaire */
+.site-switch .subj{display:flex;align-items:center;gap:4px;min-width:0;flex:0 1 auto;height:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.site-switch .subj::-webkit-scrollbar{display:none}
+.site-switch .subj a{flex-shrink:0}
+.site-switch .subj.r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+.site-switch .subj.l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+.site-switch .subj.l.r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
+@media (max-width:560px){.site-switch .subj a{max-width:98px}}
+</style>
+<noscript><style>.menu-btn,.site-switch button,.chrono,.gloss-tools,.lab{display:none!important}@media(max-width:820px){nav{position:static;display:block}nav>a,nav .sub{display:block}nav .brand{margin-bottom:16px}}</style></noscript>
+</head><body>
+<div class="site-switch" role="navigation" aria-label="Choisir le cours"><span class="subj"><a href="index.html" data-eco>Économétrie</a><a href="gestion-des-risques.html">Gestion des risques</a><a href="actions-et-obligations.html">Actions et obligations</a><a href="analyse-des-donnees.html">Analyse des données</a><a href="modelisation-financiere.html">Modélisation financière</a><a href="risque-de-credit.html">Risque de crédit</a><a href="fiscalite-des-produits-financiers.html" aria-current="page">Fiscalité des produits financiers</a></span><span class="chrono" id="chrono" role="timer" aria-label="Temps passé sur le site">⏱ 0:00</span><button id="theme" type="button" aria-label="Changer le thème"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path/></svg></button></div>
+<div class="layout"><nav aria-label="Sommaire"><h1 class="brand"><a href="#methode">Fiscalité des produits financiers</a></h1><button class="menu-btn" type="button" aria-expanded="false">Sommaire</button><a href="#methode" data-main aria-controls="sub-methode">I · La mécanique de l’impôt</a><div class="sub" id="sub-methode"><a href="#met-foyer">Foyer fiscal et catégories</a><a href="#met-etapes">Les étapes du calcul</a><a href="#met-tmi">Pourquoi la TMI compte</a></div><a href="#salaires" data-main aria-controls="sub-salaires">II · Les salaires</a><div class="sub" id="sub-salaires"><a href="#sal-abattement">L’abattement de 10 %</a><a href="#sal-pensions">Le cas des pensions</a></div><a href="#foncier" data-main aria-controls="sub-foncier">III · Les revenus fonciers</a><div class="sub" id="sub-foncier"><a href="#fon-champ">Location nue ou meublée</a><a href="#fon-micro">Le micro-foncier</a><a href="#fon-reel">Le régime réel</a><a href="#fon-charges">Les charges déductibles</a><a href="#fon-travaux">Les travaux</a><a href="#fon-deficit">Le déficit foncier</a><a href="#fon-ps">Les prélèvements sociaux</a></div><a href="#bareme" data-main aria-controls="sub-bareme">IV · Du revenu à l’impôt</a><div class="sub" id="sub-bareme"><a href="#bar-parts">Parts et quotient familial</a><a href="#bar-calcul">Appliquer le barème</a><a href="#bar-formule">La formule rapide</a><a href="#bar-plafond">Le plafonnement du quotient familial</a><a href="#bar-corrections">Décote et réductions d’impôt</a></div><a href="#placements" data-main aria-controls="sub-placements">V · Les revenus de placement</a><div class="sub" id="sub-placements"><a href="#pla-familles">Les familles de revenus</a><a href="#pla-pfu">Le PFU : 12,8 % + 18,6 %</a><a href="#pla-acompte">L’acompte et la dispense</a><a href="#pla-option">L’option pour le barème</a><a href="#pla-interets">Exemple : compte à terme</a><a href="#pla-dividendes">Exemple : dividendes</a><a href="#pla-choisir">PFU ou barème : la règle rapide</a></div><a href="#cas" data-main aria-controls="sub-cas">VI · Le cas complet</a><div class="sub" id="sub-cas"><a href="#cas-enonce">L’énoncé</a><a href="#cas-corrige">Le corrigé pas à pas</a><a href="#cas-sim">Simulateur</a></div><a href="#revision" data-main aria-controls="sub-revision">Révisions</a><div class="sub" id="sub-revision"><a href="#rev-formules">Chiffres et formules</a><a href="#rev-erreurs">Les erreurs à éviter</a><a href="#rev-questions">Questions de révision</a></div><a href="#dico" data-main>Dictionnaire</a><div class="nav-extra">Impôt sur le revenu · revenus fonciers · revenus de placement</div></nav><main>
+<article class="part" id="methode"><div class="chapter">Partie I</div><h2>La mécanique de l’impôt sur le revenu</h2>
+<p class="lead">Avant de parler de placements, il faut savoir comment la France calcule l’impôt d’un ménage. Toute la fiscalité des produits financiers repose sur une question : <strong>à quel taux le prochain euro gagné sera-t-il taxé ?</strong></p>
+<section id="met-foyer"><h2>1. Le foyer fiscal et les catégories de revenus</h2>
+<p>L’impôt sur le revenu ne se calcule pas personne par personne, mais par <a class="t" href="#g-foyer-fiscal" data-g="foyer-fiscal" aria-haspopup="dialog">foyer fiscal</a> : une personne seule, ou un couple marié ou pacsé avec ses enfants à charge. Le couple de notre exemple (A et B, mariés, un enfant) remplit une seule déclaration.</p>
+<p>Les revenus du foyer sont rangés par catégorie. Chaque catégorie a ses règles propres pour passer du montant perçu au <a class="t" href="#g-revenu-categoriel" data-g="revenu-categoriel" aria-haspopup="dialog">revenu catégoriel</a> net, puis on les additionne. Ce cours traite trois catégories :</p>
+<div class="cards"><div class="card"><b>Traitements et salaires</b>Les salaires de A et B. On retire 10 % pour frais professionnels (partie II).</div><div class="card"><b>Revenus fonciers</b>Les loyers d’un logement loué vide. On retire les charges ou 30 % selon le régime (partie III).</div><div class="card"><b>Revenus de capitaux mobiliers</b>Intérêts et dividendes. Ils sont en principe taxés à part, au PFU (partie V).</div></div>
+<div class="simple"><p><strong>À retenir.</strong> Les salaires et les revenus fonciers sont ajoutés les uns aux autres et taxés ensemble au barème progressif. Les revenus de placement suivent par défaut une autre route : un taux forfaitaire, le <a class="t" href="#g-pfu" data-g="pfu" aria-haspopup="dialog">PFU</a>, sauf si l’on choisit le barème.</p></div>
+</section>
+
+<section id="met-etapes"><h2>2. Les étapes du calcul</h2>
+<p>Le calcul suit toujours le même chemin. Le cas complet de la partie VI le parcourt de bout en bout.</p>
+<div class="flow"><span>Revenus catégoriels</span><b aria-hidden="true">→</b><span>Revenu brut global</span><b aria-hidden="true">→</b><span>RNI</span><b aria-hidden="true">→</b><span>÷ parts = quotient familial</span><b aria-hidden="true">→</b><span>Barème</span><b aria-hidden="true">→</b><span>× parts</span><b aria-hidden="true">→</b><span>Corrections</span><b aria-hidden="true">→</b><span>Impôt net</span></div>
+<ol class="steps-calc"><li><strong>Calculer chaque revenu catégoriel.</strong> Salaires après abattement de 10 %, résultat foncier, etc.</li><li><strong>Les additionner.</strong> On obtient le <a class="t" href="#g-revenu-brut-global" data-g="revenu-brut-global" aria-haspopup="dialog">revenu brut global</a>. Un <a class="t" href="#g-deficit-foncier" data-g="deficit-foncier" aria-haspopup="dialog">déficit foncier</a> vient en diminution, dans une limite.</li><li><strong>Retirer les charges déductibles du revenu global.</strong> On obtient le <a class="t" href="#g-rni" data-g="rni" aria-haspopup="dialog">revenu net imposable</a> (RNI). Dans notre exemple, il n’y en a pas d’autres.</li><li><strong>Diviser par le nombre de parts.</strong> C’est le <a class="t" href="#g-quotient-familial" data-g="quotient-familial" aria-haspopup="dialog">quotient familial</a>.</li><li><strong>Appliquer le barème au quotient, puis multiplier par le nombre de parts.</strong> C’est l’impôt « issu du barème ».</li><li><strong>Corriger.</strong> Vérifier le <a class="t" href="#g-plafonnement-qf" data-g="plafonnement-qf" aria-haspopup="dialog">plafonnement du quotient familial</a>, la décote pour les petits impôts.</li><li><strong>Retirer les réductions et crédits d’impôt.</strong> Par exemple 153 € pour un enfant au lycée. On obtient l’impôt réellement dû.</li></ol>
+</section>
+
+<section id="met-tmi"><h2>3. Pourquoi la TMI compte</h2>
+<p>Le <a class="t" href="#g-bareme" data-g="bareme" aria-haspopup="dialog">barème</a> est progressif : le revenu est découpé en <a class="t" href="#g-tranche" data-g="tranche" aria-haspopup="dialog">tranches</a>, et chaque tranche est taxée à son propre taux. La <a class="t" href="#g-tmi" data-g="tmi" aria-haspopup="dialog">tranche marginale d’imposition</a> (TMI) est le taux de la tranche la plus haute atteinte.</p>
+<p class="def"><strong>Une TMI de 30 % ne veut pas dire que tout le revenu est taxé à 30 %.</strong> Seule la partie du revenu (par part) qui dépasse 29 579 € l’est. Le <a class="t" href="#g-taux-moyen" data-g="taux-moyen" aria-haspopup="dialog">taux moyen</a> est bien plus bas : 13,8 % pour le couple de l’exemple, dont la TMI est de 30 %.</p>
+<p>La TMI est l’outil du conseiller : elle dit combien coûte, ou rapporte, <strong>un euro de plus</strong> dans le revenu imposable.</p>
+<ul><li>Une charge déductible de 10 700 € fait économiser 10 700 × 30 % = <strong>3 210 €</strong> d’impôt à un foyer dont la TMI est de 30 %.</li><li>Un revenu de placement imposé au barème serait taxé à 30 % ; au PFU, à 12,8 %. C’est la comparaison de la partie V.</li><li>La même charge ne vaut que 11 % pour un foyer dans la tranche à 11 %, et rien pour un foyer non imposable.</li></ul>
+<div class="simple heard"><p><strong>Dit en cours.</strong> L’élément déterminant en fiscalité des particuliers, c’est la tranche marginale d’imposition : c’est elle qui guide les options fiscales et le choix des placements les mieux adaptés à chaque client. Calculer l’impôt final au centime près compte moins que comprendre cette mécanique.</p></div>
+</section>
+
+<a class="toplink" href="#methode">Retour au début ↑</a></article>
+<article class="part" id="salaires"><div class="chapter">Partie II</div><h2>Les traitements et salaires</h2>
+<p class="lead">Le salaire est souvent le revenu stable du foyer : c’est en général lui qui fixe la tranche marginale. Une seule règle à connaître : l’abattement de 10 %.</p>
+<section id="sal-abattement"><h2>1. L’abattement de 10 %</h2>
+<p>Pour tenir compte des frais professionnels (trajets, repas…), l’administration retire automatiquement 10 % du salaire déclaré : c’est un <a class="t" href="#g-abattement" data-g="abattement" aria-haspopup="dialog">abattement</a>. Il se calcule <strong>pour chaque membre du foyer</strong>, salaire par salaire.</p>
+<div class="tw num"><table>
+<thead><tr><th scope="col"></th><th scope="col">A</th><th scope="col">B</th><th scope="col">Foyer</th></tr></thead><tbody>
+<tr><td data-label="">Salaire déclaré</td><td data-label="A">70 000 €</td><td data-label="B">50 000 €</td><td data-label="Foyer">120 000 €</td></tr>
+<tr><td data-label="">Abattement de 10 %</td><td data-label="A">− 7 000 €</td><td data-label="B">− 5 000 €</td><td data-label="Foyer">− 12 000 €</td></tr>
+<tr><td data-label=""><strong>Salaire net imposable</strong></td><td data-label="A"><strong>63 000 €</strong></td><td data-label="B"><strong>45 000 €</strong></td><td data-label="Foyer"><strong>108 000 €</strong></td></tr>
+</tbody></table></div>
+<ul><li>L’abattement ne peut pas être inférieur à 509 € ni supérieur à 14 555 € par personne (revenus 2025). A et B sont loin du plafond.</li><li>À la place, chacun peut opter pour les <a class="t" href="#g-frais-reels" data-g="frais-reels" aria-haspopup="dialog">frais réels</a> : il déduit ses frais réellement payés, sur justificatifs. C’est intéressant quand ils dépassent 10 % du salaire, par exemple avec de longs trajets.</li></ul>
+</section>
+
+<section id="sal-pensions"><h2>2. Le cas des pensions</h2>
+<p>Les <a class="t" href="#g-pensions" data-g="pensions" aria-haspopup="dialog">pensions de retraite</a> ont aussi droit à un abattement de 10 %, mais avec une différence importante : il est plafonné <strong>pour l’ensemble du foyer</strong> (4 439 € pour les revenus 2025), et non par personne.</p>
+<div class="simple"><p><strong>Exemple.</strong> Un couple de retraités qui perçoit 120 000 € de pensions ne retire que 4 439 €, et non 12 000 €.</p></div>
+</section>
+
+<a class="toplink" href="#methode">Retour au début ↑</a></article>
+<article class="part" id="foncier"><div class="chapter">Partie III</div><h2>Les revenus fonciers</h2>
+<p class="lead">Le couple loue un logement vide et en tire 5 000 € de loyers par an. Il a payé cette année 17 000 € de charges, dont 15 000 € de travaux. Comment ces loyers sont-ils imposés, et que faire de ces charges ?</p>
+<section id="fon-champ"><h2>1. Location nue ou meublée</h2>
+<p>Les <a class="t" href="#g-revenus-fonciers" data-g="revenus-fonciers" aria-haspopup="dialog">revenus fonciers</a> sont les loyers d’un bien loué <strong>nu</strong>, c’est-à-dire vide, en général avec un bail d’habitation de 3 ans : la <a class="t" href="#g-location-nue" data-g="location-nue" aria-haspopup="dialog">location nue</a>.</p>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Type de location</th><th scope="col">Catégorie d’imposition</th></tr></thead><tbody>
+<tr><td data-label="Type de location">Logement vide (location nue)</td><td data-label="Catégorie d’imposition"><strong>Revenus fonciers</strong> : ce chapitre</td></tr>
+<tr><td data-label="Type de location">Logement meublé, y compris saisonnier ou de type Airbnb</td><td data-label="Catégorie d’imposition"><a class="t" href="#g-bic" data-g="bic" aria-haspopup="dialog">BIC</a> : un autre mécanisme, qui n’est pas vu ici</td></tr>
+</tbody></table></div>
+<div class="simple"><p><strong>Attention.</strong> La <a class="t" href="#g-location-meublee" data-g="location-meublee" aria-haspopup="dialog">location meublée</a> n’est jamais un revenu foncier, même si elle porte sur le même appartement.</p></div>
+</section>
+
+<section id="fon-micro"><h2>2. Le micro-foncier</h2>
+<p>Le <a class="t" href="#g-micro-foncier" data-g="micro-foncier" aria-haspopup="dialog">micro-foncier</a> est le régime <strong>de principe</strong> : il s’applique de plein droit, sans rien demander, quand les <a class="t" href="#g-recettes-brutes" data-g="recettes-brutes" aria-haspopup="dialog">recettes brutes</a> (les loyers encaissés) ne dépassent pas 15 000 € par an.</p>
+<ul><li>On déclare les loyers bruts.</li><li>On ne déduit <strong>aucune</strong> charge réelle.</li><li>L’administration applique un abattement forfaitaire de <strong>30 %</strong>, censé couvrir toutes les charges.</li></ul>
+<p class="eq">Revenu foncier imposable = loyers bruts × (1 − 30 %)</p>
+<div class="simple"><p><strong>Exemple.</strong> 5 000 € de loyers donnent 5 000 × 70 % = <strong>3 500 €</strong> imposables, ajoutés aux salaires. Les 17 000 € de charges sont ignorés.</p></div>
+</section>
+
+<section id="fon-reel"><h2>3. Le régime réel</h2>
+<p>Au <a class="t" href="#g-regime-reel" data-g="regime-reel" aria-haspopup="dialog">régime réel</a>, on retire des loyers <strong>les charges réellement payées</strong> :</p>
+<p class="eq">Résultat foncier = loyers − charges déductibles</p>
+<ul><li>Il est <strong>obligatoire</strong> au-delà de 15 000 € de loyers.</li><li>En dessous, c’est une <strong>option</strong> : intéressante dès que les charges réelles dépassent 30 % des loyers.</li><li>L’option engage pour <strong>3 ans</strong> : impossible de revenir au micro-foncier l’année suivante, même si les charges baissent.</li></ul>
+<div class="simple"><p><strong>Dans l’exemple.</strong> Les charges (17 000 €) représentent 340 % des loyers, bien plus que 30 %. Le couple a tout intérêt à opter pour le réel : 5 000 − 17 000 = <strong>−12 000 €</strong>. Le résultat est négatif : c’est un déficit foncier (voir plus bas).</p></div>
+</section>
+
+<section id="fon-charges"><h2>4. Les charges déductibles</h2>
+<p class="def"><strong>Une <a class="t" href="#g-charge-deductible" data-g="charge-deductible" aria-haspopup="dialog">charge est déductible</a> si elle a été engagée pour acquérir ou conserver un revenu.</strong> C’est la seule règle à retenir : elle permet de trancher presque tous les cas, y compris pour d’autres revenus que les loyers.</p>
+<p><em>Acquérir</em> : par exemple les <a class="t" href="#g-interets-emprunt" data-g="interets-emprunt" aria-haspopup="dialog">intérêts de l’emprunt</a> qui a financé le logement. <em>Conserver</em> : tout ce qui permet de continuer à louer, comme l’assurance, la gestion ou les travaux qui gardent le logement attractif et conforme.</p>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Charge</th><th scope="col">Déductible ?</th><th scope="col">Pourquoi</th></tr></thead><tbody>
+<tr><td data-label="Charge"><a class="t" href="#g-taxe-fonciere" data-g="taxe-fonciere" aria-haspopup="dialog">Taxe foncière</a> (1 000 €)</td><td data-label="Déductible ?">Oui, hors TEOM</td><td data-label="Pourquoi">Impôt lié à la propriété du bien loué. La <a class="t" href="#g-teom" data-g="teom" aria-haspopup="dialog">TEOM</a> qu’elle contient est refacturée au locataire, donc pas déductible.</td></tr>
+<tr><td data-label="Charge"><a class="t" href="#g-assurance-pno" data-g="assurance-pno" aria-haspopup="dialog">Assurance du propriétaire</a> (100 €)</td><td data-label="Déductible ?">Oui</td><td data-label="Pourquoi">Protège le bien, donc le revenu futur.</td></tr>
+<tr><td data-label="Charge"><a class="t" href="#g-gestion-locative" data-g="gestion-locative" aria-haspopup="dialog">Gestion locative</a> (900 €)</td><td data-label="Déductible ?">Oui</td><td data-label="Pourquoi">Frais d’agence pour trouver le locataire et encaisser les loyers.</td></tr>
+<tr><td data-label="Charge">Intérêts d’emprunt</td><td data-label="Déductible ?">Oui</td><td data-label="Pourquoi">Coût du financement du bien (achat, travaux, même un agrandissement).</td></tr>
+<tr><td data-label="Charge">Travaux d’entretien et d’amélioration (15 000 €)</td><td data-label="Déductible ?">Oui</td><td data-label="Pourquoi">Ils conservent le revenu (voir ci-dessous).</td></tr>
+<tr><td data-label="Charge">Travaux d’agrandissement ou de construction</td><td data-label="Déductible ?">Non</td><td data-label="Pourquoi">Ils créent de la valeur, comme un achat.</td></tr>
+</tbody></table></div>
+<div class="simple heard"><p><strong>Dit en cours.</strong> La taxe foncière est calculée sur la <a class="t" href="#g-valeur-locative" data-g="valeur-locative" aria-haspopup="dialog">valeur locative cadastrale</a>, qui pour beaucoup de logements n’a pas été revue depuis des décennies. Deux appartements voisins et presque identiques peuvent ainsi payer des montants très différents. Elle doit désormais être réestimée, notamment lors des ventes.</p></div>
+</section>
+
+<section id="fon-travaux"><h2>5. Les travaux</h2>
+<p>Les travaux sont souvent la plus grosse charge. Tout dépend de leur nature :</p>
+<div class="cards"><div class="card"><b><a class="t" href="#g-travaux-entretien" data-g="travaux-entretien" aria-haspopup="dialog">Entretien et réparation</a> : déductibles</b>Peinture, parquet, remplacement d’un radiateur… Ils maintiennent le bien en état.</div><div class="card"><b><a class="t" href="#g-travaux-amelioration" data-g="travaux-amelioration" aria-haspopup="dialog">Amélioration</a> : déductibles</b>Cuisine neuve, salle de bains refaite… Ils apportent du confort sans créer de surface.</div><div class="card"><b><a class="t" href="#g-agrandissement" data-g="agrandissement" aria-haspopup="dialog">Agrandissement et construction</a> : jamais déductibles</b>Ils créent de la surface ou un bâtiment. Ils augmentent la valeur du bien, comme le prix d’achat.</div></div>
+<p class="def"><strong>Les travaux d’agrandissement ne sont pas déductibles, mais les intérêts de l’emprunt qui les finance le sont.</strong> De même, si les travaux déductibles sont financés à crédit, on déduit les travaux <em>et</em> les intérêts.</p>
+<p>Faire des travaux, c’est aussi rester conforme : le <a class="t" href="#g-dpe" data-g="dpe" aria-haspopup="dialog">DPE</a> conditionne désormais le droit de louer, et un logement rénové attire plus facilement des locataires.</p>
+</section>
+
+<section id="fon-deficit"><h2>6. Le déficit foncier</h2>
+<p>Quand les charges dépassent les loyers, le résultat est un <a class="t" href="#g-deficit-foncier" data-g="deficit-foncier" aria-haspopup="dialog">déficit foncier</a>. C’est un déficit « comptable » : le placement n’est pas forcément mauvais, il a simplement supporté de grosses dépenses cette année.</p>
+<ol class="steps-calc"><li><strong>Jusqu’à 10 700 € par an s’imputent sur le revenu global.</strong> Le déficit vient diminuer les autres revenus du foyer, ici les salaires. Il fait donc baisser l’impôt immédiatement.</li><li><strong>Le plafond passe à 21 400 € pour certains travaux énergétiques.</strong> Pour des travaux de <a class="t" href="#g-renovation-energetique" data-g="renovation-energetique" aria-haspopup="dialog">rénovation énergétique</a> qui font passer un logement loué d’une classe E, F ou G à une classe A à D, payés jusqu’au 31 décembre 2027.</li><li><strong>Le reste est reporté.</strong> Il s’impute sur les revenus fonciers des 10 années suivantes : c’est le <a class="t" href="#g-report-deficit" data-g="report-deficit" aria-haspopup="dialog">report du déficit</a>.</li><li><strong>La part due aux intérêts d’emprunt ne touche jamais le revenu global.</strong> Elle s’impute seulement sur les revenus fonciers (année en cours et 10 suivantes).</li><li><strong>Il faut continuer à louer.</strong> Le bien doit rester loué jusqu’au 31 décembre de la 3<sup>e</sup> année qui suit l’imputation, sinon l’avantage est repris.</li></ol>
+<div class="tw num"><table>
+<thead><tr><th scope="col">Dans l’exemple</th><th scope="col">Montant</th></tr></thead><tbody>
+<tr><td data-label="Dans l’exemple">Loyers</td><td data-label="Montant">5 000 €</td></tr>
+<tr><td data-label="Dans l’exemple">Charges déductibles</td><td data-label="Montant">− 17 000 €</td></tr>
+<tr><td data-label="Dans l’exemple">Déficit foncier (sans intérêts d’emprunt)</td><td data-label="Montant">-12 000 €</td></tr>
+<tr><td data-label="Dans l’exemple">Imputé sur le revenu global cette année</td><td data-label="Montant"><strong>10 700 €</strong></td></tr>
+<tr><td data-label="Dans l’exemple">Reporté sur les revenus fonciers des 10 ans à venir</td><td data-label="Montant"><strong>1 300 €</strong></td></tr>
+</tbody></table></div>
+<div class="simple"><p><strong>L’année suivante.</strong> Si le logement rapporte 5 000 € avec 3 000 € de charges, le bénéfice foncier de 2 000 € est diminué du déficit reporté : 2 000 − 1 300 = <strong>700 €</strong> seulement sont imposables.</p></div>
+<h3>Ce que rapporte le régime réel</h3>
+<div class="tw num"><table>
+<thead><tr><th scope="col"></th><th scope="col">Micro-foncier</th><th scope="col">Régime réel</th></tr></thead><tbody>
+<tr><td data-label="">Effet sur le revenu imposable</td><td data-label="Micro-foncier">+ 3 500 €</td><td data-label="Régime réel">− 10 700 €</td></tr>
+<tr><td data-label="">Revenu net imposable du foyer</td><td data-label="Micro-foncier">111 500 €</td><td data-label="Régime réel">97 300 €</td></tr>
+<tr><td data-label="">Impôt final du foyer (partie VI)</td><td data-label="Micro-foncier">17 698 €</td><td data-label="Régime réel">13 438 €</td></tr>
+</tbody></table></div>
+<p>L’écart vaut 4 260 €, soit (3 500 + 10 700) × 30 % : chaque euro retiré du revenu imposable fait économiser la TMI. Le déficit seul fait gagner 10 700 × 30 % = 3 210 €.</p>
+</section>
+
+<section id="fon-ps"><h2>7. Les prélèvements sociaux</h2>
+<p>Un revenu foncier positif supporte, en plus de l’impôt sur le revenu, des <a class="t" href="#g-prelevements-sociaux" data-g="prelevements-sociaux" aria-haspopup="dialog">prélèvements sociaux</a> de <strong>17,2 %</strong> : les revenus fonciers ont été exclus de la hausse de 2026.</p>
+<ul><li>Ils ne sont pas prélevés à la source : il faut d’abord connaître le résultat (loyers moins charges), qui n’apparaît qu’avec la déclaration. Ils sont donc payés l’année suivante, avec l’impôt.</li><li>En déficit, aucun prélèvement social n’est dû. Au micro-foncier, le couple en aurait payé sur 3 500 €, soit 602 €.</li><li>Comme pour tout revenu soumis au barème, une partie de la CSG (6,8 %) est <a class="t" href="#g-csg-deductible" data-g="csg-deductible" aria-haspopup="dialog">déductible</a> du revenu de l’année où elle est payée. Pour des loyers de l’année N, les prélèvements sont payés en N + 1 : la CSG déductible n’apparaît que sur la déclaration des revenus N + 1, faite en N + 2.</li></ul>
+</section>
+
+<a class="toplink" href="#methode">Retour au début ↑</a></article>
+<article class="part" id="bareme"><div class="chapter">Partie IV</div><h2>Du revenu net imposable à l’impôt</h2>
+<p class="lead">Le couple a un revenu net imposable de 97 300 € : 108 000 € de salaires nets, moins 10 700 € de déficit foncier. Reste à le transformer en impôt.</p>
+<section id="bar-parts"><h2>1. Les parts et le quotient familial</h2>
+<p>Le nombre de <a class="t" href="#g-part" data-g="part" aria-haspopup="dialog">parts</a> dépend de la composition du foyer :</p>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Membre du foyer</th><th scope="col">Parts</th></tr></thead><tbody>
+<tr><td data-label="Membre du foyer">Chaque adulte (2 pour un couple marié ou pacsé)</td><td data-label="Parts">1</td></tr>
+<tr><td data-label="Membre du foyer">1<sup>er</sup> enfant à charge</td><td data-label="Parts">1/2</td></tr>
+<tr><td data-label="Membre du foyer">2<sup>e</sup> enfant à charge</td><td data-label="Parts">1/2</td></tr>
+<tr><td data-label="Membre du foyer">3<sup>e</sup> enfant et suivants, chacun</td><td data-label="Parts">1</td></tr>
+</tbody></table></div>
+<ul><li>A et B, un enfant : 1 + 1 + 0,5 = <strong>2,5 parts</strong>.</li><li>Un couple avec 6 enfants : 2 + 0,5 + 0,5 + 4 × 1 = <strong>7 parts</strong>.</li></ul>
+<p class="eq">Quotient familial = RNI ÷ nombre de parts = 97 300 ÷ 2,5 = <strong>38 920 €</strong></p>
+<p>Diviser avant d’appliquer le barème, puis remultiplier, permet de tenir compte des charges de famille : le revenu « par part » est plus bas, donc moins taxé.</p>
+</section>
+
+<section id="bar-calcul"><h2>2. Appliquer le barème</h2>
+<p>Barème applicable aux revenus 2025 (impôt payé en 2026), revalorisé de 0,9 % par la loi de finances pour 2026. Il s’applique au revenu <strong>d’une part</strong>.</p>
+<div class="tw num"><table>
+<thead><tr><th scope="col">Revenu par part</th><th scope="col">Taux</th></tr></thead><tbody>
+<tr><td data-label="Revenu par part">Jusqu’à 11 600 €</td><td data-label="Taux">0 %</td></tr>
+<tr><td data-label="Revenu par part">De 11 601 € à 29 579 €</td><td data-label="Taux">11 %</td></tr>
+<tr><td data-label="Revenu par part">De 29 580 € à 84 577 €</td><td data-label="Taux">30 %</td></tr>
+<tr><td data-label="Revenu par part">De 84 578 € à 181 917 €</td><td data-label="Taux">41 %</td></tr>
+<tr><td data-label="Revenu par part">Au-delà de 181 917 €</td><td data-label="Taux">45 %</td></tr>
+</tbody></table></div>
+<p>Le quotient de 38 920 € se situe dans la tranche à 30 % : <strong>la TMI du couple est de 30 %</strong>. Calcul tranche par tranche :</p>
+<div class="tw num"><table>
+<thead><tr><th scope="col">Tranche</th><th scope="col">Taux</th><th scope="col">Calcul</th><th scope="col">Impôt</th></tr></thead><tbody>
+<tr><td data-label="Tranche">De 0 € à 11 600 €</td><td data-label="Taux">0 %</td><td data-label="Calcul">11 600 € × 0 %</td><td data-label="Impôt">0,00 €</td></tr>
+<tr><td data-label="Tranche">De 11 600 € à 29 579 €</td><td data-label="Taux">11 %</td><td data-label="Calcul">17 979 € × 11 %</td><td data-label="Impôt">1 977,69 €</td></tr>
+<tr><td data-label="Tranche">De 29 579 € à 38 920 €</td><td data-label="Taux">30 %</td><td data-label="Calcul">9 341 € × 30 %</td><td data-label="Impôt">2 802,30 €</td></tr>
+<tr><td data-label="Tranche"><strong>Impôt pour une part</strong></td><td data-label="Taux"></td><td data-label="Calcul"></td><td data-label="Impôt"><strong>4 779,99 €</strong></td></tr>
+</tbody></table></div>
+<p class="eq">Impôt issu du barème = 4 779,99 × 2,5 = <strong>11 950 €</strong></p>
+</section>
+
+<section id="bar-formule"><h2>3. La formule rapide</h2>
+<p>Plutôt que de calculer chaque tranche, on peut utiliser une formule toute faite, valable dans la tranche de la TMI :</p>
+<p class="eq">Impôt = RNI × TMI − constante × nombre de parts</p>
+<div class="tw num"><table>
+<thead><tr><th scope="col">Quotient familial</th><th scope="col">Formule</th></tr></thead><tbody>
+<tr><td data-label="Quotient familial">De 11 601 € à 29 579 €</td><td data-label="Formule">RNI × 0,11 − 1 276,00 × parts</td></tr>
+<tr><td data-label="Quotient familial">De 29 580 € à 84 577 €</td><td data-label="Formule">RNI × 0,30 − 6 896,01 × parts</td></tr>
+<tr><td data-label="Quotient familial">De 84 578 € à 181 917 €</td><td data-label="Formule">RNI × 0,41 − 16 199,48 × parts</td></tr>
+<tr><td data-label="Quotient familial">Au-delà de 181 917 €</td><td data-label="Formule">RNI × 0,45 − 23 476,16 × parts</td></tr>
+</tbody></table></div>
+<div class="simple"><p><strong>Exemple.</strong> 97 300 × 0,30 − 6 896,01 × 2,5 = 29 190 − 17 240,03 = <strong>11 950 €</strong>, le même résultat.</p></div>
+<p>La constante corrige le fait que les premières tranches sont moins taxées que la TMI : c’est la « progressivité » du barème.</p>
+</section>
+
+<section id="bar-plafond"><h2>4. Le plafonnement du quotient familial</h2>
+<p>La demi-part de l’enfant fait baisser l’impôt. Mais cette économie est limitée : c’est le <a class="t" href="#g-plafonnement-qf" data-g="plafonnement-qf" aria-haspopup="dialog">plafonnement du quotient familial</a>. Pour les revenus 2025, <strong>une demi-part ne peut pas faire économiser plus de 1 807 €</strong>. Le plafond s’applique par demi-part : 3 614 € pour deux demi-parts, 7 228 € pour la part entière d’un 3<sup>e</sup> enfant en plus des deux premières demi-parts, etc.</p>
+<ol class="steps-calc"><li><strong>Calculer l’impôt avec toutes les parts.</strong> Fait plus haut : 11 950 € avec 2,5 parts.</li><li><strong>Recalculer l’impôt des parents seuls.</strong> Avec 2 parts : quotient 48 650 €, toujours dans la tranche à 30 %. 97 300 × 0,30 − 6 896,01 × 2 = <strong>15 398 €</strong>.</li><li><strong>Mesurer l’économie due à l’enfant.</strong> 15 398 − 11 950 = <strong>3 448 €</strong>.</li><li><strong>Comparer au plafond.</strong> 3 448 € &gt; 1 807 € : l’avantage est trop grand, il est raboté.</li><li><strong>Retenir l’impôt plafonné.</strong> Impôt des parents seuls − plafond = 15 398 − 1 807 = <strong>13 591 €</strong>.</li></ol>
+<p class="def"><strong>L’impôt du couple passe de 11 950 € à 13 591 €.</strong> Sans plafond, l’enfant aurait fait économiser 3 448 € ; avec le plafond, l’économie est de 1 807 €.</p>
+<div class="simple"><p><strong>Le repère du professeur.</strong> Quand le quotient reste dans la même tranche avec et sans l’enfant, l’économie d’une demi-part vaut la moitié de la constante : 6 896,01 × 0,5 = 3 448 €. On voit tout de suite qu’à 30 %, une demi-part dépasse le plafond de 1 807 €.</p></div>
+<div class="simple heard"><p><strong>Dit en cours.</strong> Ce montant est fixé par la loi et revalorisé en général comme le barème. Il a déjà été plus élevé par le passé avant d’être raboté.</p></div>
+</section>
+
+<section id="bar-corrections"><h2>5. Décote et réductions d’impôt</h2>
+<p>Deux derniers ajustements avant l’impôt à payer :</p>
+<ul><li><strong>La décote</strong> allège les petits impôts : elle ne joue que si l’impôt brut est inférieur à 1 982 € (personne seule) ou 3 277 € (couple). Elle vaut 897 € (ou 1 483 €) moins 45,25 % de l’impôt brut. Le couple de l’exemple n’y a pas droit.</li><li><strong>Les <a class="t" href="#g-reduction-impot" data-g="reduction-impot" aria-haspopup="dialog">réductions</a> et <a class="t" href="#g-credit-impot" data-g="credit-impot" aria-haspopup="dialog">crédits d’impôt</a></strong> viennent ensuite en déduction. Une réduction ne peut pas rendre l’impôt négatif ; un crédit d’impôt est remboursé s’il dépasse l’impôt.</li></ul>
+<div class="tw num"><table>
+<thead><tr><th scope="col">Frais de scolarité d’un enfant à charge</th><th scope="col">Réduction par enfant</th></tr></thead><tbody>
+<tr><td data-label="Frais de scolarité d’un enfant à charge">Collège</td><td data-label="Réduction par enfant">61 €</td></tr>
+<tr><td data-label="Frais de scolarité d’un enfant à charge">Lycée</td><td data-label="Réduction par enfant">153 €</td></tr>
+<tr><td data-label="Frais de scolarité d’un enfant à charge">Enseignement supérieur</td><td data-label="Réduction par enfant">183 €</td></tr>
+</tbody></table></div>
+<div class="simple"><p><strong>Dans l’exemple.</strong> L’enfant a 16 ans, il est au lycée : 153 € de réduction. Impôt dû = 13 591 − 153 = <strong>13 438 €</strong>.</p></div>
+<div class="simple heard"><p><strong>Dit en cours.</strong> Ces montants paraissent modestes, mais l’important est d’avoir le réflexe de les demander.</p></div>
+</section>
+
+<a class="toplink" href="#methode">Retour au début ↑</a></article>
+<article class="part" id="placements"><div class="chapter">Partie V</div><h2>Les revenus de placement</h2>
+<p class="lead">Intérêts et dividendes forment les <a class="t" href="#g-rcm" data-g="rcm" aria-haspopup="dialog">revenus de capitaux mobiliers</a>. Depuis 2018, ils sont taxés par défaut à un taux forfaitaire, le PFU. La vraie question est donc : faut-il garder le PFU ou choisir le barème ?</p>
+<section id="pla-familles"><h2>1. Les familles de revenus</h2>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Famille</th><th scope="col">Exemples</th><th scope="col">Régime</th></tr></thead><tbody>
+<tr><td data-label="Famille">Revenus d’<a class="t" href="#g-action" data-g="action" aria-haspopup="dialog">actions</a> et de <a class="t" href="#g-part-sociale" data-g="part-sociale" aria-haspopup="dialog">parts sociales</a></td><td data-label="Exemples"><a class="t" href="#g-dividende" data-g="dividende" aria-haspopup="dialog">Dividendes</a> d’une société cotée ou non, y compris de sa propre société</td><td data-label="Régime">PFU, ou barème sur option</td></tr>
+<tr><td data-label="Famille"><a class="t" href="#g-revenu-fixe" data-g="revenu-fixe" aria-haspopup="dialog">Placements à revenu fixe</a></td><td data-label="Exemples"><a class="t" href="#g-cat" data-g="cat" aria-haspopup="dialog">Compte à terme</a>, livrets bancaires fiscalisés, comptes sur livret, obligations</td><td data-label="Régime">PFU, ou barème sur option</td></tr>
+<tr><td data-label="Famille">Supports à régime spécifique</td><td data-label="Exemples">PEA, <a class="t" href="#g-assurance-vie" data-g="assurance-vie" aria-haspopup="dialog">assurance-vie</a>…</td><td data-label="Régime">Fiscalité propre, vue dans un autre chapitre</td></tr>
+</tbody></table></div>
+<ul><li>Une action est émise par une société par actions (SA, SAS ; les grandes sociétés cotées comme celles du CAC 40 sont des SA ou des sociétés européennes). Une part sociale est émise par une SARL. Dans les deux cas, le dividende est le revenu attaché au titre, et la fiscalité est la même.</li><li>Les <a class="t" href="#g-livret-reglemente" data-g="livret-reglemente" aria-haspopup="dialog">livrets réglementés</a> (Livret A, LDDS, LEP, livret jeune) sont exonérés : ni impôt, ni prélèvements sociaux.</li><li>Les plans d’épargne logement ouverts depuis 2018 sont imposés dès le premier euro d’intérêt.</li></ul>
+<div class="simple heard"><p><strong>Dit en cours.</strong> Le PEL offrait un prêt à taux préférentiel fixé à l’ouverture. Un plan ouvert vers 2007-2008 donnait droit à un prêt autour de 4,20 % : quand les taux du marché sont tombés sous 1 %, ce prêt n’avait plus aucun intérêt.</p></div>
+</section>
+
+<section id="pla-pfu"><h2>2. Le PFU : 12,8 % + 18,6 %</h2>
+<p>Le <a class="t" href="#g-pfu" data-g="pfu" aria-haspopup="dialog">prélèvement forfaitaire unique</a> (PFU, ou flat tax) a été créé en 2018 pour simplifier la fiscalité des placements. Il englobe l’impôt sur le revenu et les prélèvements sociaux en un seul taux :</p>
+<div class="tw num"><table>
+<thead><tr><th scope="col">Composante</th><th scope="col">Taux depuis le 1<sup>er</sup> janvier 2026</th><th scope="col">Avant 2026</th></tr></thead><tbody>
+<tr><td data-label="Composante">Impôt sur le revenu (forfaitaire)</td><td data-label="Taux depuis le 1&lt;sup&gt;er&lt;/sup&gt; janvier 2026">12,8 %</td><td data-label="Avant 2026">12,8 %</td></tr>
+<tr><td data-label="Composante"><a class="t" href="#g-csg" data-g="csg" aria-haspopup="dialog">CSG</a></td><td data-label="Taux depuis le 1&lt;sup&gt;er&lt;/sup&gt; janvier 2026">10,6 %</td><td data-label="Avant 2026">9,2 %</td></tr>
+<tr><td data-label="Composante">CRDS</td><td data-label="Taux depuis le 1&lt;sup&gt;er&lt;/sup&gt; janvier 2026">0,5 %</td><td data-label="Avant 2026">0,5 %</td></tr>
+<tr><td data-label="Composante">Prélèvement de solidarité</td><td data-label="Taux depuis le 1&lt;sup&gt;er&lt;/sup&gt; janvier 2026">7,5 %</td><td data-label="Avant 2026">7,5 %</td></tr>
+<tr><td data-label="Composante"><strong>Prélèvements sociaux</strong></td><td data-label="Taux depuis le 1&lt;sup&gt;er&lt;/sup&gt; janvier 2026"><strong>18,6 %</strong></td><td data-label="Avant 2026"><strong>17,2 %</strong></td></tr>
+<tr><td data-label="Composante"><strong>PFU total</strong></td><td data-label="Taux depuis le 1&lt;sup&gt;er&lt;/sup&gt; janvier 2026"><strong>31,4 %</strong></td><td data-label="Avant 2026"><strong>30 %</strong></td></tr>
+</tbody></table></div>
+<p class="def"><strong>Seuls les prélèvements sociaux ont augmenté : les 12,8 % d’impôt n’ont pas bougé.</strong> C’est ce taux de 12,8 % qu’on compare à la TMI pour choisir entre PFU et barème.</p>
+<ul><li>La hausse vient de la loi de financement de la Sécurité sociale pour 2026 (+1,4 point de CSG).</li><li>Restent à 17,2 % de prélèvements sociaux : l’épargne logement (PEL, CEL), dont les intérêts sont donc taxés à 30 % au PFU, l’assurance-vie, qui a sa propre fiscalité, ainsi que les revenus fonciers et les plus-values immobilières, qui ne relèvent pas du PFU.</li><li>Le PFU s’applique aux intérêts, aux dividendes et aux plus-values de cession de valeurs mobilières.</li></ul>
+</section>
+
+<section id="pla-acompte"><h2>3. L’acompte de 12,8 % et la dispense</h2>
+<p>Le PFU n’est pas payé une fois pour toutes l’année suivante. Dès que les intérêts ou les dividendes arrivent sur le compte, la banque retient deux montants :</p>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Retenu à la source sur 1 000 € d’intérêts</th><th scope="col">Montant</th><th scope="col">Nature</th></tr></thead><tbody>
+<tr><td data-label="Retenu à la source sur 1 000 € d’intérêts">Prélèvements sociaux (18,6 %)</td><td data-label="Montant">186 €</td><td data-label="Nature">Définitifs</td></tr>
+<tr><td data-label="Retenu à la source sur 1 000 € d’intérêts"><a class="t" href="#g-pfnl" data-g="pfnl" aria-haspopup="dialog">Prélèvement forfaitaire non libératoire</a> (12,8 %)</td><td data-label="Montant">128 €</td><td data-label="Nature"><a class="t" href="#g-acompte" data-g="acompte" aria-haspopup="dialog">Acompte</a> d’impôt sur le revenu</td></tr>
+<tr><td data-label="Retenu à la source sur 1 000 € d’intérêts">Versé sur le compte</td><td data-label="Montant">686 €</td><td data-label="Nature"></td></tr>
+</tbody></table></div>
+<p>Les 128 € ne sont qu’une avance : l’impôt définitif est calculé l’année suivante, avec la déclaration (12,8 % au PFU, ou le barème sur option). L’acompte est alors déduit, et l’excédent éventuel remboursé.</p>
+<div class="simple heard"><p><strong>Dit en cours.</strong> L’acompte a été le premier signe que l’État avait besoin d’argent vite : il préfère encaisser tout de suite et rembourser plus tard. Pour des intérêts reçus en janvier N, la régularisation arrive vers l’été N + 1 : l’administration dispose de l’argent pendant 18 à 20 mois.</p></div>
+<h3>La dispense d’acompte</h3>
+<p>Un foyer peut demander à sa banque de ne pas subir les 12,8 % si son <a class="t" href="#g-rfr" data-g="rfr" aria-haspopup="dialog">revenu fiscal de référence</a> de l’avant-dernière année (N − 2) est inférieur à :</p>
+<div class="tw num"><table>
+<thead><tr><th scope="col">Foyer</th><th scope="col">Pour les intérêts</th><th scope="col">Pour les dividendes</th></tr></thead><tbody>
+<tr><td data-label="Foyer">Personne seule</td><td data-label="Pour les intérêts">25 000 €</td><td data-label="Pour les dividendes">50 000 €</td></tr>
+<tr><td data-label="Foyer">Couple marié ou pacsé</td><td data-label="Pour les intérêts">50 000 €</td><td data-label="Pour les dividendes">75 000 €</td></tr>
+</tbody></table></div>
+<ul><li>La demande se fait avant le 30 novembre de l’année précédant le versement.</li><li>La <a class="t" href="#g-dispense" data-g="dispense" aria-haspopup="dialog">dispense de prélèvement</a> ne supprime pas l’impôt : il sera payé l’année suivante. Elle évite seulement d’avancer l’argent.</li><li>Les prélèvements sociaux restent toujours retenus à la source.</li><li>Elle vise des foyers peu ou pas imposables : il serait injuste de leur faire avancer un impôt qu’ils ne doivent pas.</li></ul>
+</section>
+
+<section id="pla-option"><h2>4. L’option pour le barème</h2>
+<p>Le PFU n’est pas obligatoire : on peut cocher l’<a class="t" href="#g-option-bareme" data-g="option-bareme" aria-haspopup="dialog">option pour le barème</a>. Les revenus de placement sont alors ajoutés aux autres revenus et taxés à la TMI.</p>
+<div class="tw medium"><table>
+<thead><tr><th scope="col"></th><th scope="col">PFU (par défaut)</th><th scope="col">Option pour le barème</th></tr></thead><tbody>
+<tr><td data-label="">Impôt sur le revenu</td><td data-label="PFU (par défaut)">12,8 % du montant brut</td><td data-label="Option pour le barème">TMI du foyer</td></tr>
+<tr><td data-label="">Prélèvements sociaux</td><td data-label="PFU (par défaut)">18,6 %</td><td data-label="Option pour le barème">18,6 % (identiques)</td></tr>
+<tr><td data-label="">Abattement de 40 % sur les dividendes</td><td data-label="PFU (par défaut)">Non</td><td data-label="Option pour le barème">Oui</td></tr>
+<tr><td data-label="">CSG déductible (6,8 %)</td><td data-label="PFU (par défaut)">Non</td><td data-label="Option pour le barème">Oui</td></tr>
+</tbody></table></div>
+<ol class="steps-calc"><li><strong>L’option est globale.</strong> Elle vaut pour <strong>tous</strong> les revenus et plus-values du foyer soumis au PFU cette année-là. Impossible de mettre les intérêts au barème et les dividendes au PFU.</li><li><strong>Elle se choisit chaque année, sur la déclaration.</strong> Depuis la loi de finances pour 2026, elle n’est plus irrévocable.</li><li><strong>L’<a class="t" href="#g-abattement-40" data-g="abattement-40" aria-haspopup="dialog">abattement de 40 %</a> ne concerne que les dividendes.</strong> Il s’applique aux distributions de sociétés soumises à l’impôt sur les sociétés, établies en France, dans l’Union européenne ou dans un pays lié à la France par une convention fiscale (la Suisse en fait partie). Les intérêts n’y ont jamais droit.</li><li><strong>La <a class="t" href="#g-csg-deductible" data-g="csg-deductible" aria-haspopup="dialog">CSG déductible</a> n’existe qu’avec l’option.</strong> Les prélèvements sociaux étant payés à la source l’année N, 6,8 % du revenu brut se déduisent du revenu imposable déclaré en N + 1 au titre de l’année N.</li></ol>
+<div class="simple"><p><strong>À ne pas confondre.</strong> Le PEA, vu plus tard, n’accepte que les actions de sociétés de l’Union européenne et de l’Espace économique européen : c’est une règle propre à cette enveloppe, différente de celle de l’abattement de 40 %.</p></div>
+</section>
+
+<section id="pla-interets"><h2>5. Exemple : les intérêts d’un compte à terme</h2>
+<p><strong>Énoncé.</strong> A est célibataire, sans enfant, avec un salaire de 50 000 €. Son placement sur un compte à terme arrive à échéance le 1<sup>er</sup> juin : il reçoit 10 000 € d’intérêts. PFU ou barème ?</p>
+<ol class="steps-calc"><li><strong>Trouver la TMI.</strong> Salaire net : 50 000 × 90 % = 45 000 €. Une part : quotient de 45 000 €, dans la tranche à 30 %. Avec 10 000 € de plus, il resterait sous 84 577 € : <strong>TMI de 30 %</strong>.</li><li><strong>Ce qui se passe le 1<sup>er</sup> juin.</strong> La banque retient 12,8 % d’acompte (1 280 €) et 18,6 % de prélèvements sociaux (1 860 €). A reçoit 6 860 €.</li></ol>
+<div class="tw medium"><table>
+<thead><tr><th scope="col"></th><th scope="col">PFU</th><th scope="col">Option pour le barème</th></tr></thead><tbody>
+<tr><td data-label="">Revenu imposé à l’IR</td><td data-label="PFU">10 000 € (brut)</td><td data-label="Option pour le barème">10 000 − 680 de CSG déductible = 9 320 €</td></tr>
+<tr><td data-label="">Taux</td><td data-label="PFU">12,8 %</td><td data-label="Option pour le barème">30 % (TMI)</td></tr>
+<tr><td data-label="">Impôt sur le revenu</td><td data-label="PFU">1 280 €</td><td data-label="Option pour le barème">2 796 €</td></tr>
+<tr><td data-label="">Prélèvements sociaux (18,6 %)</td><td data-label="PFU">1 860 €</td><td data-label="Option pour le barème">1 860 €</td></tr>
+<tr><td data-label=""><strong>Total</strong></td><td data-label="PFU"><strong>3 140 €</strong></td><td data-label="Option pour le barème"><strong>4 656 €</strong></td></tr>
+</tbody></table></div>
+<p class="def"><strong>Le PFU l’emporte : 3 140 € contre 4 656 €.</strong> Attention au piège : comparer 1 280 € et 2 796 € ne suffit pas à répondre sans préciser qu’on compare l’impôt seul. Au total, il faut ajouter les prélèvements sociaux des deux côtés.</p>
+<div class="simple heard"><p><strong>Dit en cours.</strong> Avant 2018, ce contribuable aurait payé 4 656 € ; avec le PFU, 3 140 €. Un salarié à 50 000 € qui a bien placé une somme n’est pas un « riche » : le PFU profite à tous les foyers imposés à 30 % ou plus.</p></div>
+</section>
+
+<section id="pla-dividendes"><h2>6. Exemple : les dividendes</h2>
+<p><strong>Même situation</strong>, mais A reçoit 10 000 € de dividendes d’actions européennes au lieu des intérêts.</p>
+<div class="tw medium"><table>
+<thead><tr><th scope="col"></th><th scope="col">PFU</th><th scope="col">Option pour le barème</th></tr></thead><tbody>
+<tr><td data-label="">Dividendes bruts</td><td data-label="PFU">10 000 €</td><td data-label="Option pour le barème">10 000 €</td></tr>
+<tr><td data-label="">Abattement de 40 %</td><td data-label="PFU">—</td><td data-label="Option pour le barème">− 4 000 €</td></tr>
+<tr><td data-label="">CSG déductible (6,8 % du brut)</td><td data-label="PFU">—</td><td data-label="Option pour le barème">− 680 €</td></tr>
+<tr><td data-label="">Revenu imposé à l’IR</td><td data-label="PFU">10 000 €</td><td data-label="Option pour le barème">5 320 €</td></tr>
+<tr><td data-label="">Impôt sur le revenu</td><td data-label="PFU">12,8 % → 1 280 €</td><td data-label="Option pour le barème">30 % → 1 596 €</td></tr>
+<tr><td data-label="">Prélèvements sociaux (18,6 % du brut)</td><td data-label="PFU">1 860 €</td><td data-label="Option pour le barème">1 860 €</td></tr>
+<tr><td data-label=""><strong>Total</strong></td><td data-label="PFU"><strong>3 140 €</strong></td><td data-label="Option pour le barème"><strong>3 456 €</strong></td></tr>
+</tbody></table></div>
+<p class="def"><strong>Le PFU reste le plus favorable, malgré l’abattement de 40 %.</strong> L’écart se resserre : au barème, seuls 53,2 % du dividende sont taxés, mais à 30 %.</p>
+<p>Les prélèvements sociaux portent toujours sur le montant brut, sans abattement : ils sont les mêmes dans les deux colonnes.</p>
+</section>
+
+<section id="pla-choisir"><h2>7. PFU ou barème : la règle rapide</h2>
+<p>Les prélèvements sociaux étant identiques, il suffit de comparer l’impôt : <strong>12,8 % du brut au PFU</strong>, contre <strong>TMI × la part taxée</strong> au barème.</p>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Revenu</th><th scope="col">Part taxée au barème</th><th scope="col">Le barème gagne si la TMI est inférieure à</th></tr></thead><tbody>
+<tr><td data-label="Revenu">Intérêts</td><td data-label="Part taxée au barème">100 % − 6,8 % = 93,2 %</td><td data-label="Le barème gagne si la TMI est inférieure à">12,8 % ÷ 93,2 % ≈ 13,7 %</td></tr>
+<tr><td data-label="Revenu">Dividendes</td><td data-label="Part taxée au barème">60 % − 6,8 % = 53,2 %</td><td data-label="Le barème gagne si la TMI est inférieure à">12,8 % ÷ 53,2 % ≈ 24,1 %</td></tr>
+</tbody></table></div>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">TMI</th><th scope="col">IR sur 10 000 € d’intérêts au barème</th><th scope="col">IR sur 10 000 € de dividendes au barème</th><th scope="col">Meilleur choix (intérêts)</th><th scope="col">Meilleur choix (dividendes)</th></tr></thead><tbody>
+<tr><td data-label="TMI">0 %</td><td data-label="IR sur 10 000 € d’intérêts au barème">0 €</td><td data-label="IR sur 10 000 € de dividendes au barème">0 €</td><td data-label="Meilleur choix (intérêts)">Barème</td><td data-label="Meilleur choix (dividendes)">Barème</td></tr>
+<tr><td data-label="TMI">11 %</td><td data-label="IR sur 10 000 € d’intérêts au barème">1 025 €</td><td data-label="IR sur 10 000 € de dividendes au barème">585 €</td><td data-label="Meilleur choix (intérêts)">Barème</td><td data-label="Meilleur choix (dividendes)">Barème</td></tr>
+<tr><td data-label="TMI">30 %</td><td data-label="IR sur 10 000 € d’intérêts au barème">2 796 €</td><td data-label="IR sur 10 000 € de dividendes au barème">1 596 €</td><td data-label="Meilleur choix (intérêts)">PFU</td><td data-label="Meilleur choix (dividendes)">PFU</td></tr>
+<tr><td data-label="TMI">41 %</td><td data-label="IR sur 10 000 € d’intérêts au barème">3 821 €</td><td data-label="IR sur 10 000 € de dividendes au barème">2 181 €</td><td data-label="Meilleur choix (intérêts)">PFU</td><td data-label="Meilleur choix (dividendes)">PFU</td></tr>
+<tr><td data-label="TMI">45 %</td><td data-label="IR sur 10 000 € d’intérêts au barème">4 194 €</td><td data-label="IR sur 10 000 € de dividendes au barème">2 394 €</td><td data-label="Meilleur choix (intérêts)">PFU</td><td data-label="Meilleur choix (dividendes)">PFU</td></tr>
+</tbody></table></div>
+<p class="muted">Au PFU, l’impôt sur 10 000 € est toujours de 1 280 €.</p>
+<div class="simple"><p><strong>En pratique.</strong> Avec une TMI de 0 % ou 11 %, le barème est en général plus intéressant ; à partir de 30 %, le PFU l’emporte presque toujours. Avant de conclure, il faut vérifier que les revenus ajoutés ne font pas changer de tranche, et se souvenir que l’option porte sur tous les revenus de placement du foyer.</p></div>
+<h3>Pour les très hauts revenus</h3>
+<p>Deux contributions s’ajoutent à l’impôt des foyers les plus aisés. La <strong>contribution exceptionnelle sur les hauts revenus</strong> (CEHR, depuis 2012) prélève 3 %, puis 4 %, sur la part du revenu de référence qui dépasse 250 000 € pour une personne seule (500 000 € pour un couple). La <strong>contribution différentielle sur les hauts revenus</strong> (CDHR), créée par la loi de finances pour 2025 et reconduite en 2026 jusqu’à ce que le déficit public repasse sous 3 % du PIB, garantit une imposition minimale de 20 % au-delà des mêmes seuils. Un foyer au-dessus de ces seuils qui vit surtout de dividendes taxés à 12,8 % la paie, puisque son taux moyen reste sous 20 %.</p>
+</section>
+
+<a class="toplink" href="#methode">Retour au début ↑</a></article>
+<article class="part" id="cas"><div class="chapter">Partie VI</div><h2>Le cas complet</h2>
+<p class="lead">L’exemple traité en cours pour réviser les quatre premières heures : quel impôt ce couple doit-il payer ?</p>
+<section id="cas-enonce"><h2>1. L’énoncé</h2>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Donnée</th><th scope="col">Valeur</th></tr></thead><tbody>
+<tr><td data-label="Donnée">Foyer</td><td data-label="Valeur">A et B, mariés, tous deux salariés, un enfant de 16 ans (lycéen)</td></tr>
+<tr><td data-label="Donnée">Salaire de A</td><td data-label="Valeur">70 000 €</td></tr>
+<tr><td data-label="Donnée">Salaire de B</td><td data-label="Valeur">50 000 €</td></tr>
+<tr><td data-label="Donnée">Loyers d’un logement loué vide</td><td data-label="Valeur">5 000 €</td></tr>
+<tr><td data-label="Donnée">Taxe foncière</td><td data-label="Valeur">1 000 €</td></tr>
+<tr><td data-label="Donnée">Assurance du propriétaire</td><td data-label="Valeur">100 €</td></tr>
+<tr><td data-label="Donnée">Gestion locative</td><td data-label="Valeur">900 €</td></tr>
+<tr><td data-label="Donnée">Travaux d’entretien et d’amélioration</td><td data-label="Valeur">15 000 €</td></tr>
+<tr><td data-label="Donnée">Intérêts d’emprunt</td><td data-label="Valeur">aucun</td></tr>
+</tbody></table></div>
+<p class="ask">Calculez le revenu net imposable, la TMI, l’impôt issu du barème, l’effet du plafonnement du quotient familial et l’impôt finalement dû.</p>
+</section>
+
+<section id="cas-corrige"><h2>2. Le corrigé pas à pas</h2>
+<details class="exercise"><summary>Étape 1 · Les salaires</summary><div class="details-body">
+<p>Abattement de 10 % sur chaque salaire : 63 000 + 45 000 = <strong>108 000 €</strong>.</p>
+</div></details>
+<details class="exercise"><summary>Étape 2 · Les revenus fonciers</summary><div class="details-body">
+<p>Loyers inférieurs à 15 000 € : le micro-foncier s’applique par principe (3 500 € imposables). Mais les charges, toutes déductibles, atteignent 17 000 € : on opte pour le réel. Résultat : 5 000 − 17 000 = <strong>−12 000 €</strong> de déficit.</p>
+</div></details>
+<details class="exercise"><summary>Étape 3 · Le déficit foncier</summary><div class="details-body">
+<p>Pas d’intérêts d’emprunt : 10 700 € s’imputent sur le revenu global ; 1 300 € sont reportés sur les revenus fonciers des 10 années suivantes.</p>
+</div></details>
+<details class="exercise"><summary>Étape 4 · Le revenu net imposable</summary><div class="details-body">
+<p>108 000 − 10 700 = <strong>97 300 €</strong>. (Au micro-foncier : 108 000 + 3 500 = 111 500 €.)</p>
+</div></details>
+<details class="exercise"><summary>Étape 5 · Le quotient familial et la TMI</summary><div class="details-body">
+<p>2,5 parts. Quotient : 97 300 ÷ 2,5 = 38 920 €, entre 29 580 € et 84 577 € : <strong>TMI de 30 %</strong>.</p>
+</div></details>
+<details class="exercise"><summary>Étape 6 · L’impôt issu du barème</summary><div class="details-body">
+<p>97 300 × 0,30 − 6 896,01 × 2,5 = <strong>11 950 €</strong>.</p>
+</div></details>
+<details class="exercise"><summary>Étape 7 · Le plafonnement du quotient familial</summary><div class="details-body">
+<p>Parents seuls (2 parts) : 97 300 × 0,30 − 6 896,01 × 2 = 15 398 €. Économie due à l’enfant : 3 448 €, supérieure au plafond de 1 807 €. Impôt retenu : 15 398 − 1 807 = <strong>13 591 €</strong>.</p>
+</div></details>
+<details class="exercise"><summary>Étape 8 · La réduction d’impôt</summary><div class="details-body">
+<p>Enfant lycéen : −153 €. <strong>Impôt dû : 13 438 €</strong>.</p>
+</div></details>
+<div class="tw num"><table>
+<thead><tr><th scope="col">Synthèse</th><th scope="col">Montant</th></tr></thead><tbody>
+<tr><td data-label="Synthèse">Revenu net imposable</td><td data-label="Montant">97 300 €</td></tr>
+<tr><td data-label="Synthèse">Nombre de parts</td><td data-label="Montant">2,5</td></tr>
+<tr><td data-label="Synthèse">Quotient familial</td><td data-label="Montant">38 920 €</td></tr>
+<tr><td data-label="Synthèse">TMI</td><td data-label="Montant">30 %</td></tr>
+<tr><td data-label="Synthèse">Impôt issu du barème</td><td data-label="Montant">11 950 €</td></tr>
+<tr><td data-label="Synthèse">Après plafonnement du quotient familial</td><td data-label="Montant">13 591 €</td></tr>
+<tr><td data-label="Synthèse">Réduction pour frais de scolarité</td><td data-label="Montant">− 153 €</td></tr>
+<tr><td data-label="Synthèse"><strong>Impôt dû</strong></td><td data-label="Montant"><strong>13 438 €</strong></td></tr>
+<tr><td data-label="Synthèse">Taux moyen</td><td data-label="Montant">13,8 %</td></tr>
+</tbody></table></div>
+<div class="simple"><p><strong>Ce que l’on retient.</strong> Le choix du régime réel a fait économiser 4 260 € d’impôt par rapport au micro-foncier, plus 602 € de prélèvements sociaux. Et l’an prochain, 1 300 € de déficit viendront encore réduire les loyers imposables.</p></div>
+</section>
+
+<section id="cas-sim"><h2>3. Simulateur</h2>
+<div class="lab" id="sim-ir"><h3>Refaire le calcul avec vos chiffres</h3>
+<p class="muted" style="font-size:14px;margin:4px 0 0">Barème des revenus 2025. Salaires et location nue seulement, sans intérêts d’emprunt ni cas particuliers (parent isolé, invalidité…).</p>
+<div class="calc-grid">
+<label>Situation<select id="s-sit"><option value="2">Couple marié ou pacsé</option><option value="1">Personne seule</option></select></label>
+<label>Salaire de A (€)<input id="s-a" type="text" inputmode="decimal" value="70000"></label>
+<label>Salaire de B (€)<input id="s-b" type="text" inputmode="decimal" value="50000"></label>
+<label>Enfants à charge<input id="s-e" type="text" inputmode="numeric" value="1"></label>
+<label>Loyers bruts (€)<input id="s-l" type="text" inputmode="decimal" value="5000"></label>
+<label>Charges déductibles (€)<input id="s-c" type="text" inputmode="decimal" value="17000"></label>
+<label>Régime foncier<select id="s-reg"><option value="reel">Réel</option><option value="micro">Micro-foncier</option></select></label>
+<label>Plafond du déficit<select id="s-pl"><option value="10700">10 700 € (cas général)</option><option value="21400">21 400 € (rénovation énergétique)</option></select></label>
+<label>Réductions d’impôt (€)<input id="s-r" type="text" inputmode="decimal" value="153"></label>
+</div><div class="readout" aria-live="polite"></div></div>
+</section>
+
+<a class="toplink" href="#methode">Retour au début ↑</a></article>
+<article class="part" id="revision"><div class="chapter">Révisions</div><h2>Réviser</h2>
+<p class="lead">Les chiffres à connaître, les erreurs fréquentes et des questions pour vérifier que tout est compris.</p>
+<section id="rev-formules"><h2>1. Chiffres et formules</h2>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Élément</th><th scope="col">Valeur ou formule</th></tr></thead><tbody>
+<tr><td data-label="Élément">Abattement sur les salaires</td><td data-label="Valeur ou formule">10 % par personne (minimum 509 €, maximum 14 555 €)</td></tr>
+<tr><td data-label="Élément">Micro-foncier</td><td data-label="Valeur ou formule">Loyers ≤ 15 000 € ; abattement de 30 %</td></tr>
+<tr><td data-label="Élément">Option pour le réel</td><td data-label="Valeur ou formule">Engage pour 3 ans</td></tr>
+<tr><td data-label="Élément">Charge déductible</td><td data-label="Valeur ou formule">Engagée pour acquérir ou conserver un revenu</td></tr>
+<tr><td data-label="Élément">Déficit foncier imputable sur le revenu global</td><td data-label="Valeur ou formule">10 700 € par an (21 400 € pour la rénovation énergétique) ; reste reporté 10 ans sur les revenus fonciers</td></tr>
+<tr><td data-label="Élément">Parts</td><td data-label="Valeur ou formule">1 par adulte ; 1/2 pour chacun des 2 premiers enfants ; 1 à partir du 3<sup>e</sup></td></tr>
+<tr><td data-label="Élément">Quotient familial</td><td data-label="Valeur ou formule">RNI ÷ nombre de parts</td></tr>
+<tr><td data-label="Élément">Barème (revenus 2025)</td><td data-label="Valeur ou formule">0 % jusqu’à 11 600 € ; 11 % ; 30 % dès 29 580 € ; 41 % dès 84 578 € ; 45 % au-delà de 181 917 €</td></tr>
+<tr><td data-label="Élément">Formule rapide (tranche à 30 %)</td><td data-label="Valeur ou formule">RNI × 0,30 − 6 896,01 × parts</td></tr>
+<tr><td data-label="Élément">Plafonnement du quotient familial</td><td data-label="Valeur ou formule">1 807 € par demi-part</td></tr>
+<tr><td data-label="Élément">Frais de scolarité</td><td data-label="Valeur ou formule">61 € (collège), 153 € (lycée), 183 € (supérieur)</td></tr>
+<tr><td data-label="Élément">PFU</td><td data-label="Valeur ou formule">12,8 % + 18,6 % = 31,4 % (30 % pour l’épargne logement, restée à 17,2 % de prélèvements sociaux)</td></tr>
+<tr><td data-label="Élément">Dispense d’acompte (RFR N − 2)</td><td data-label="Valeur ou formule">Intérêts : 25 000 € / 50 000 € ; dividendes : 50 000 € / 75 000 €</td></tr>
+<tr><td data-label="Élément">Option pour le barème</td><td data-label="Valeur ou formule">Globale ; abattement de 40 % sur les dividendes ; CSG déductible de 6,8 %</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="rev-erreurs"><h2>2. Les erreurs à éviter</h2>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Erreur</th><th scope="col">Ce qu’il faut retenir</th></tr></thead><tbody>
+<tr><td data-label="Erreur">« TMI de 30 % : tout mon revenu est taxé à 30 % »</td><td data-label="Ce qu’il faut retenir">Seule la partie du quotient au-dessus de 29 579 € l’est. Le taux moyen est bien plus bas.</td></tr>
+<tr><td data-label="Erreur">Appliquer le barème au RNI entier</td><td data-label="Ce qu’il faut retenir">On l’applique au quotient familial (RNI ÷ parts), puis on multiplie par le nombre de parts.</td></tr>
+<tr><td data-label="Erreur">Oublier le plafonnement du quotient familial</td><td data-label="Ce qu’il faut retenir">Dès qu’il y a des enfants, recalculer l’impôt sans leurs demi-parts et comparer l’économie à 1 807 € par demi-part.</td></tr>
+<tr><td data-label="Erreur">Mettre un meublé en revenus fonciers</td><td data-label="Ce qu’il faut retenir">Le meublé, même saisonnier, relève des BIC.</td></tr>
+<tr><td data-label="Erreur">Déduire toute la taxe foncière</td><td data-label="Ce qu’il faut retenir">La TEOM, refacturée au locataire, n’est pas déductible.</td></tr>
+<tr><td data-label="Erreur">Déduire des travaux d’agrandissement</td><td data-label="Ce qu’il faut retenir">Jamais déductibles. En revanche, les intérêts de l’emprunt qui les finance le sont.</td></tr>
+<tr><td data-label="Erreur">Imputer tout le déficit foncier sur le revenu global</td><td data-label="Ce qu’il faut retenir">10 700 € au maximum (21 400 € pour la rénovation énergétique), hors intérêts d’emprunt. Le reste est reporté.</td></tr>
+<tr><td data-label="Erreur">Croire que le PFU est passé de 12,8 % à 14,2 %</td><td data-label="Ce qu’il faut retenir">Les 12,8 % d’impôt sont inchangés : seuls les prélèvements sociaux sont passés de 17,2 % à 18,6 %.</td></tr>
+<tr><td data-label="Erreur">Comparer 12,8 % et la TMI sans la CSG déductible ni l’abattement</td><td data-label="Ce qu’il faut retenir">Au barème, seuls 93,2 % des intérêts et 53,2 % des dividendes sont taxés.</td></tr>
+<tr><td data-label="Erreur">Choisir le barème pour les dividendes et le PFU pour les intérêts</td><td data-label="Ce qu’il faut retenir">L’option est globale : tout au PFU, ou tout au barème.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="rev-questions"><h2>3. Questions de révision</h2>
+<details class=""><summary>Qu’est-ce qui rend une charge déductible ?</summary><div class="details-body">
+<p>Elle doit avoir été engagée pour acquérir ou conserver un revenu. Exemples : intérêts d’emprunt (acquérir), assurance, gestion, travaux d’entretien (conserver).</p>
+</div></details><details class=""><summary>Un propriétaire perçoit 8 000 € de loyers et paie 1 500 € de charges. Micro-foncier ou réel ?</summary><div class="details-body">
+<p>Au micro, il est imposé sur 8 000 × 70 % = 5 600 €. Au réel, sur 8 000 − 1 500 = 6 500 €. Les charges (18,75 % des loyers) sont inférieures à 30 % : il garde le micro-foncier.</p>
+</div></details><details class=""><summary>Que devient un déficit foncier de 15 000 € sans intérêts d’emprunt ?</summary><div class="details-body">
+<p>10 700 € s’imputent sur le revenu global de l’année ; 4 300 € sont reportés sur les revenus fonciers des 10 années suivantes (si le plafond majoré ne s’applique pas).</p>
+</div></details><details class=""><summary>Combien de parts pour un couple marié avec trois enfants ?</summary><div class="details-body">
+<p>2 + 0,5 + 0,5 + 1 = 4 parts.</p>
+</div></details><details class=""><summary>Pourquoi le plafonnement du quotient familial a-t-il joué dans le cas complet ?</summary><div class="details-body">
+<p>La demi-part de l’enfant faisait économiser 3 448 €, plus que le plafond de 1 807 € par demi-part. L’impôt retenu est celui des parents seuls moins 1 807 €.</p>
+</div></details><details class=""><summary>Quelle économie apporte une charge déductible de 2 000 € à un foyer dont la TMI est de 30 % ?</summary><div class="details-body">
+<p>2 000 × 30 % = 600 €, si la baisse du revenu ne fait pas changer de tranche.</p>
+</div></details><details class=""><summary>Que retient la banque sur 2 000 € d’intérêts versés en 2026 ?</summary><div class="details-body">
+<p>18,6 % de prélèvements sociaux (372 €) et 12,8 % d’acompte (256 €), sauf dispense. 1 372 € arrivent sur le compte.</p>
+</div></details><details class=""><summary>Les 12,8 % retenus par la banque sont-ils définitifs ?</summary><div class="details-body">
+<p>Non : c’est un acompte. L’impôt définitif est calculé l’année suivante ; l’acompte en est déduit et l’excédent remboursé.</p>
+</div></details><details class=""><summary>Un étudiant dans la tranche à 11 % reçoit 1 000 € de dividendes. PFU ou barème ?</summary><div class="details-body">
+<p>Au PFU : 128 € d’impôt. Au barème : (1 000 − 400 − 68) × 11 % = 58,52 €. Le barème est plus favorable (les prélèvements sociaux sont identiques).</p>
+</div></details><details class=""><summary>Pourquoi la CSG déductible n’existe-t-elle pas au PFU ?</summary><div class="details-body">
+<p>Elle n’existe que si le revenu est imposé au barème : on déduit 6,8 % du revenu imposable parce que l’impôt est calculé sur ce revenu. Au PFU, le taux forfaitaire s’applique au montant brut, sans aucune déduction.</p>
+</div></details>
+</section>
+
+<a class="toplink" href="#methode">Retour au début ↑</a></article>
+<article class="part" id="dico"><div class="chapter">Dictionnaire</div><h2>Les mots techniques</h2>
+<p class="lead">Les définitions simples de tous les mots soulignés en pointillés. Dans la page, un clic sur un de ces mots ouvre sa définition dans une bulle, sans quitter votre lecture.</p>
+<div class="gloss-tools"><label class="visually-hidden" for="gloss-filter">Chercher un mot</label><input id="gloss-filter" type="search" placeholder="Chercher un mot : PFU, quotient familial, déficit foncier…" autocomplete="off"></div>
+<dl class="gloss" id="gloss">
+<div class="letter" aria-hidden="true">A</div>
+<div class="entry" id="g-abattement"><dt>Abattement</dt><dd id="gd-abattement">Somme ou pourcentage retiré d’un revenu avant de l’imposer, par exemple 10 % sur les salaires ou 30 % en micro-foncier.</dd></div>
+<div class="entry" id="g-abattement-40"><dt>Abattement de 40 %</dt><dd id="gd-abattement-40">Réduction de 40 % des dividendes avant de les imposer, accordée seulement si l’on opte pour le barème progressif.</dd></div>
+<div class="entry" id="g-acompte"><dt>Acompte</dt><dd id="gd-acompte">Paiement anticipé d’une partie de l’impôt, déduit ensuite de l’impôt définitif ; l’excédent éventuel est remboursé.</dd></div>
+<div class="entry" id="g-action"><dt>Action</dt><dd id="gd-action">Titre de propriété d’une part du capital d’une société par actions (SA, SAS). Elle peut donner droit à des dividendes.</dd></div>
+<div class="entry" id="g-assurance-pno"><dt>Assurance propriétaire non occupant</dt><dd id="gd-assurance-pno">Assurance qui protège le bien loué pour le compte du propriétaire (PNO). Déductible des revenus fonciers.</dd></div>
+<div class="entry" id="g-assurance-vie"><dt>Assurance-vie</dt><dd id="gd-assurance-vie">Le placement préféré des Français, avec une fiscalité propre qui sera vue dans un autre chapitre. Ses gains sont restés à 17,2 % de prélèvements sociaux en 2026.</dd></div>
+<div class="letter" aria-hidden="true">B</div>
+<div class="entry" id="g-bareme"><dt>Barème progressif</dt><dd id="gd-bareme">Le tableau des tranches de revenu et de leurs taux (0 %, 11 %, 30 %, 41 %, 45 %). Chaque tranche n’est taxée qu’à son propre taux.</dd></div>
+<div class="entry" id="g-bic"><dt>BIC</dt><dd id="gd-bic">Bénéfices industriels et commerciaux : la catégorie d’imposition des loyers de location meublée, entre autres.</dd></div>
+<div class="letter" aria-hidden="true">C</div>
+<div class="entry" id="g-charge-deductible"><dt>Charge déductible</dt><dd id="gd-charge-deductible">Dépense qu’on peut retirer d’un revenu avant de l’imposer. Règle générale : elle doit avoir été engagée pour acquérir ou conserver ce revenu.</dd></div>
+<div class="entry" id="g-cat"><dt>Compte à terme</dt><dd id="gd-cat">Placement bancaire bloqué pour une durée fixée, à un taux d’intérêt connu dès l’ouverture. Ses intérêts sont soumis au PFU.</dd></div>
+<div class="entry" id="g-credit-impot"><dt>Crédit d’impôt</dt><dd id="gd-credit-impot">Montant déduit de l’impôt qui est remboursé par l’administration s’il dépasse l’impôt dû.</dd></div>
+<div class="entry" id="g-csg"><dt>CSG</dt><dd id="gd-csg">Contribution sociale généralisée, la plus grosse part des prélèvements sociaux : 10,6 % sur la plupart des revenus de placement depuis 2026, 9,2 % sur les revenus exclus de la hausse.</dd></div>
+<div class="entry" id="g-csg-deductible"><dt>CSG déductible</dt><dd id="gd-csg-deductible">Partie de la CSG (6,8 %) qui peut être déduite du revenu imposable de l’année suivante, seulement si l’on a opté pour le barème.</dd></div>
+<div class="letter" aria-hidden="true">D</div>
+<div class="entry" id="g-deficit-foncier"><dt>Déficit foncier</dt><dd id="gd-deficit-foncier">Situation où les charges déductibles dépassent les loyers. Il s’impute sur le revenu global jusqu’à 10 700 € par an (21 400 € pour certains travaux de rénovation énergétique) ; le reste est reporté.</dd></div>
+<div class="entry" id="g-dispense"><dt>Dispense de prélèvement</dt><dd id="gd-dispense">Demande faite à la banque, avant le 30 novembre, pour ne pas subir le prélèvement de 12,8 % l’année suivante quand le revenu fiscal de référence est sous un plafond.</dd></div>
+<div class="entry" id="g-dividende"><dt>Dividende</dt><dd id="gd-dividende">Part du bénéfice d’une société distribuée à ses associés, en contrepartie de leurs actions (SA, SAS) ou parts sociales (SARL).</dd></div>
+<div class="entry" id="g-dpe"><dt>DPE</dt><dd id="gd-dpe">Diagnostic de performance énergétique : classe le logement de A (très économe) à G (passoire thermique). Il conditionne le droit de louer et le déficit foncier majoré.</dd></div>
+<div class="letter" aria-hidden="true">F</div>
+<div class="entry" id="g-foyer-fiscal"><dt>Foyer fiscal</dt><dd id="gd-foyer-fiscal">L’ensemble des personnes imposées ensemble sur une même déclaration : une personne seule, ou un couple marié ou pacsé, avec ses enfants et personnes à charge.</dd></div>
+<div class="entry" id="g-frais-reels"><dt>Frais réels</dt><dd id="gd-frais-reels">Option qui remplace l’abattement de 10 % sur les salaires par la déduction des frais professionnels réellement payés (trajets, repas…), à justifier.</dd></div>
+<div class="letter" aria-hidden="true">G</div>
+<div class="entry" id="g-gestion-locative"><dt>Gestion locative</dt><dd id="gd-gestion-locative">Frais payés à une agence ou un administrateur de biens pour gérer la location : recherche du locataire, encaissement des loyers, suivi. Déductibles.</dd></div>
+<div class="letter" aria-hidden="true">I</div>
+<div class="entry" id="g-interets-emprunt"><dt>Intérêts d’emprunt</dt><dd id="gd-interets-emprunt">Les intérêts payés à la banque sur un prêt qui a servi à acheter, construire, agrandir ou réparer le bien loué. Déductibles, mais le déficit qu’ils créent ne s’impute que sur les revenus fonciers.</dd></div>
+<div class="letter" aria-hidden="true">L</div>
+<div class="entry" id="g-livret-reglemente"><dt>Livret réglementé</dt><dd id="gd-livret-reglemente">Livret d’épargne dont l’État fixe les règles : Livret A, LDDS, LEP, livret jeune. Ses intérêts sont exonérés d’impôt et de prélèvements sociaux.</dd></div>
+<div class="entry" id="g-location-meublee"><dt>Location meublée</dt><dd id="gd-location-meublee">Location d’un logement équipé de meubles (y compris saisonnière). Ses loyers ne sont pas des revenus fonciers : ils relèvent des BIC, avec d’autres règles.</dd></div>
+<div class="entry" id="g-location-nue"><dt>Location nue</dt><dd id="gd-location-nue">Location d’un logement vide, sans meubles, en général avec un bail de 3 ans. Ses loyers sont des revenus fonciers.</dd></div>
+<div class="letter" aria-hidden="true">M</div>
+<div class="entry" id="g-micro-foncier"><dt>Micro-foncier</dt><dd id="gd-micro-foncier">Régime simplifié des revenus fonciers, applicable de plein droit si les loyers bruts annuels ne dépassent pas 15 000 € : on est imposé sur les loyers après un abattement de 30 %.</dd></div>
+<div class="letter" aria-hidden="true">O</div>
+<div class="entry" id="g-option-bareme"><dt>Option pour le barème</dt><dd id="gd-option-bareme">Choix, sur la déclaration, d’imposer les revenus de placement au barème progressif au lieu de 12,8 %. Elle est globale : elle vaut pour tous les revenus concernés du foyer de l’année.</dd></div>
+<div class="letter" aria-hidden="true">P</div>
+<div class="entry" id="g-part"><dt>Part</dt><dd id="gd-part">Unité du quotient familial : 1 part par adulte du foyer, 1/2 part pour chacun des deux premiers enfants à charge, 1 part entière à partir du troisième.</dd></div>
+<div class="entry" id="g-part-sociale"><dt>Part sociale</dt><dd id="gd-part-sociale">Titre qui représente une part du capital d’une SARL ou d’une société civile. Comme l’action, elle peut donner droit à des dividendes.</dd></div>
+<div class="entry" id="g-pensions"><dt>Pensions de retraite</dt><dd id="gd-pensions">Revenus des retraités. Ils bénéficient eux aussi d’un abattement de 10 %, mais plafonné pour l’ensemble du foyer (4 439 € pour les revenus 2025).</dd></div>
+<div class="entry" id="g-pfnl"><dt>PFNL</dt><dd id="gd-pfnl">Prélèvement forfaitaire non libératoire de 12,8 % retenu par la banque au moment du versement des intérêts ou dividendes. C’est un acompte, régularisé l’année suivante.</dd></div>
+<div class="entry" id="g-pfu"><dt>PFU</dt><dd id="gd-pfu">Prélèvement forfaitaire unique, ou flat tax : 12,8 % d’impôt sur le revenu + prélèvements sociaux, soit 31,4 % en 2026 pour la plupart des revenus de placement (30 % pour ceux restés à 17,2 % de prélèvements sociaux).</dd></div>
+<div class="entry" id="g-revenu-fixe"><dt>Placement à revenu fixe</dt><dd id="gd-revenu-fixe">Placement dont la rémunération est connue d’avance : compte à terme, livret bancaire fiscalisé, obligation… Il produit des intérêts.</dd></div>
+<div class="entry" id="g-plafonnement-qf"><dt>Plafonnement du quotient familial</dt><dd id="gd-plafonnement-qf">Limite de l’économie d’impôt qu’apporte une demi-part d’enfant : 1 807 € par demi-part pour les revenus 2025. Au-delà, l’avantage est raboté.</dd></div>
+<div class="entry" id="g-prelevements-sociaux"><dt>Prélèvements sociaux</dt><dd id="gd-prelevements-sociaux">Contributions qui financent la protection sociale : CSG, CRDS et prélèvement de solidarité. 18,6 % sur la plupart des revenus de placement depuis 2026, 17,2 % sur les revenus fonciers, l’assurance-vie et l’épargne logement.</dd></div>
+<div class="letter" aria-hidden="true">Q</div>
+<div class="entry" id="g-quotient-familial"><dt>Quotient familial</dt><dd id="gd-quotient-familial">Le revenu net imposable divisé par le nombre de parts du foyer. On applique le barème à ce quotient, puis on multiplie le résultat par le nombre de parts.</dd></div>
+<div class="letter" aria-hidden="true">R</div>
+<div class="entry" id="g-rcm"><dt>RCM</dt><dd id="gd-rcm">Revenus de capitaux mobiliers : les revenus des placements financiers, comme les dividendes et les intérêts.</dd></div>
+<div class="entry" id="g-recettes-brutes"><dt>Recettes brutes</dt><dd id="gd-recettes-brutes">Le total des loyers encaissés dans l’année, avant toute déduction de charges.</dd></div>
+<div class="entry" id="g-reduction-impot"><dt>Réduction d’impôt</dt><dd id="gd-reduction-impot">Montant qui vient en déduction de l’impôt calculé. Si elle dépasse l’impôt, l’excédent est perdu, contrairement à un crédit d’impôt.</dd></div>
+<div class="entry" id="g-regime-reel"><dt>Régime réel</dt><dd id="gd-regime-reel">Régime où l’on déduit des loyers les charges réellement payées. Obligatoire au-delà de 15 000 € de loyers, il peut être choisi en dessous ; ce choix engage pour 3 ans.</dd></div>
+<div class="entry" id="g-renovation-energetique"><dt>Rénovation énergétique</dt><dd id="gd-renovation-energetique">Travaux qui améliorent la performance énergétique d’un logement. S’ils font passer un logement loué de la classe E, F ou G à une classe A à D, le plafond du déficit foncier passe à 21 400 €.</dd></div>
+<div class="entry" id="g-report-deficit"><dt>Report du déficit</dt><dd id="gd-report-deficit">La partie du déficit foncier qui n’a pas pu être imputée sur le revenu global : elle se déduit des revenus fonciers des 10 années suivantes.</dd></div>
+<div class="entry" id="g-revenu-brut-global"><dt>Revenu brut global</dt><dd id="gd-revenu-brut-global">La somme des revenus catégoriels nets du foyer, après imputation éventuelle d’un déficit (par exemple un déficit foncier).</dd></div>
+<div class="entry" id="g-revenu-categoriel"><dt>Revenu catégoriel</dt><dd id="gd-revenu-categoriel">Le revenu net d’une catégorie précise (salaires, revenus fonciers, revenus de capitaux mobiliers…). Chaque catégorie a ses propres règles de calcul avant d’être additionnée aux autres.</dd></div>
+<div class="entry" id="g-revenus-fonciers"><dt>Revenus fonciers</dt><dd id="gd-revenus-fonciers">Les loyers d’un bien immobilier loué nu (non meublé), à usage d’habitation ou professionnel, perçus par un particulier.</dd></div>
+<div class="entry" id="g-rfr"><dt>RFR</dt><dd id="gd-rfr">Revenu fiscal de référence : figure sur l’avis d’impôt et sert à vérifier des conditions de revenu, comme la dispense de prélèvement forfaitaire.</dd></div>
+<div class="entry" id="g-rni"><dt>RNI</dt><dd id="gd-rni">Revenu net imposable : le revenu sur lequel on calcule l’impôt, après toutes les déductions. C’est lui qu’on divise par le nombre de parts.</dd></div>
+<div class="letter" aria-hidden="true">T</div>
+<div class="entry" id="g-taux-moyen"><dt>Taux moyen</dt><dd id="gd-taux-moyen">L’impôt payé divisé par le revenu net imposable. Il est toujours inférieur à la TMI, puisque les premières tranches sont moins taxées.</dd></div>
+<div class="entry" id="g-taxe-fonciere"><dt>Taxe foncière</dt><dd id="gd-taxe-fonciere">Impôt local payé chaque année par le propriétaire d’un bien immobilier, calculé à partir de la valeur locative cadastrale. Déductible des revenus fonciers, sauf la TEOM qu’elle contient.</dd></div>
+<div class="entry" id="g-teom"><dt>TEOM</dt><dd id="gd-teom">Taxe d’enlèvement des ordures ménagères, incluse dans l’avis de taxe foncière. Le propriétaire la refacture au locataire : elle n’est donc pas déductible.</dd></div>
+<div class="entry" id="g-tmi"><dt>TMI</dt><dd id="gd-tmi">Tranche marginale d’imposition : le taux de la tranche la plus haute atteinte par le quotient familial. C’est le taux qui frappe le dernier euro gagné, pas tous les euros.</dd></div>
+<div class="entry" id="g-tranche"><dt>Tranche</dt><dd id="gd-tranche">Une fraction du revenu (par part) taxée à un même taux. Pour les revenus 2025 : jusqu’à 11 600 € à 0 %, puis 11 %, 30 %, 41 % et 45 %.</dd></div>
+<div class="entry" id="g-agrandissement"><dt>Travaux d’agrandissement et de construction</dt><dd id="gd-agrandissement">Travaux qui créent de la surface habitable ou un nouveau bâtiment. Jamais déductibles : ils augmentent la valeur du bien, comme un achat.</dd></div>
+<div class="entry" id="g-travaux-amelioration"><dt>Travaux d’amélioration</dt><dd id="gd-travaux-amelioration">Travaux qui apportent un équipement ou un confort nouveau sans créer de surface : nouvelle cuisine, salle de bains refaite, isolation… Déductibles pour un logement.</dd></div>
+<div class="entry" id="g-travaux-entretien"><dt>Travaux d’entretien et de réparation</dt><dd id="gd-travaux-entretien">Travaux qui maintiennent le bien en état sans le transformer : peinture, parquet, remplacement d’un radiateur… Déductibles.</dd></div>
+<div class="letter" aria-hidden="true">V</div>
+<div class="entry" id="g-valeur-locative"><dt>Valeur locative cadastrale</dt><dd id="gd-valeur-locative">Loyer théorique annuel d’un bien, fixé par l’administration, qui sert de base à la taxe foncière. Pour beaucoup de logements, elle n’a pas été révisée depuis des décennies.</dd></div>
+</dl><p class="gloss-empty" id="gloss-empty" hidden>Aucun mot ne correspond.</p>
+<a class="toplink" href="#methode">Retour au début ↑</a></article>
+</main></div>
+<script>(()=>{
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement,nav=$('nav'),menu=$('.menu-btn'),mobile=matchMedia('(max-width:820px)');
+let current='',currentPart='',pending=false;
+const parts=all('.part'),sections=all('main section');
+function setMenu(open){
+ nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));
+ menu.textContent=open?'Fermer':'Sommaire';
+ if(!open&&mobile.matches)nav.scrollTop=0;
+}
+menu.onclick=()=>setMenu(!nav.classList.contains('open'));
+function expand(id){
+ all('nav .sub').forEach(el=>{
+  const show=el.id==='sub-'+id||mobile.matches;
+  el.hidden=!show;el.previousElementSibling.setAttribute('aria-expanded',String(show))
+ });
+}
+function highlight(){
+ pending=false;
+ const threshold=mobile.matches?144:99;
+ let p=parts.filter(el=>el.getBoundingClientRect().top<=threshold).pop()||parts[0];
+ let s=sections.filter(el=>el.closest('.part')===p&&el.getBoundingClientRect().top<=threshold).pop();
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4){p=parts.at(-1);s=sections.filter(el=>el.closest('.part')===p).at(-1)}
+ let key=s?s.id:p.id;
+ if(key===current&&p.id===currentPart)return;
+ if(currentPart!==p.id){expand(p.id);currentPart=p.id}
+ current=key;
+ all('nav a[data-main]').forEach(a=>a.classList.toggle('active',a.hash==='#'+p.id));
+ all('nav .sub a').forEach(a=>{
+  const active=a.hash==='#'+key;a.classList.toggle('current',active);
+  if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
+ });
+ let a=$('nav .current')||$('nav .active');
+ if(!mobile.matches&&a){
+  const n=nav.getBoundingClientRect(),r=a.getBoundingClientRect();
+  if(r.bottom>n.bottom-12)nav.scrollTop+=r.bottom-n.bottom+22;
+  if(r.top<n.top+10)nav.scrollTop-=n.top-r.top+30;
+  if(key==='methode')nav.scrollTop=0;
+ }
+}
+function queue(){if(!pending){pending=true;requestAnimationFrame(highlight)}}
+window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',()=>{queue();closePop()});
+mobile.addEventListener('change',()=>{setMenu(false);expand(currentPart);queue()});
+
+/* ---- bulles de définition ---- */
+const pop=document.createElement('div');pop.className='pop';pop.hidden=true;pop.setAttribute('role','dialog');
+document.body.append(pop);
+let opener=null;
+function closePop(back){
+ if(pop.hidden)return;
+ pop.hidden=true;
+ if(opener){opener.setAttribute('aria-expanded','false');if(back)opener.focus({preventScroll:true})}
+ opener=null;
+}
+function place(a){
+ const r=a.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,vw=document.documentElement.clientWidth;
+ let left=r.left+r.width/2-w/2;left=Math.max(12,Math.min(left,vw-w-12));
+ let top=r.bottom+8;
+ if(top+h>innerHeight-8&&r.top-h-8>50)top=r.top-h-8;
+ pop.style.left=(left+scrollX)+'px';pop.style.top=(top+scrollY)+'px';
+}
+function openPop(a,content,label,wide){
+ if(opener===a){closePop(true);return}
+ closePop();
+ pop.className='pop'+(wide?' figpop':'');
+ pop.setAttribute('aria-label',label);
+ pop.innerHTML='';pop.append(...content);
+ pop.hidden=false;opener=a;a.setAttribute('aria-expanded','true');
+ place(a);
+ pop.querySelector('.pop-x').focus({preventScroll:true});
+}
+function head(title){
+ const h=document.createElement('div');h.className='pop-h';
+ const b=document.createElement('b');b.textContent=title;
+ const x=document.createElement('button');x.type='button';x.className='pop-x';x.setAttribute('aria-label','Fermer');x.textContent='×';
+ x.onclick=()=>closePop(true);
+ h.append(b,x);return h;
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('a.t[data-g]');
+ if(t){
+  e.preventDefault();
+  const key=t.dataset.g,entry=document.getElementById('g-'+key);
+  const p=document.createElement('p');p.textContent=entry.querySelector('dd').textContent;
+  const more=document.createElement('a');more.className='pop-more';more.href='#g-'+key;more.textContent='Voir dans le dictionnaire →';
+  more.onclick=()=>closePop();
+  openPop(t,[head(entry.querySelector('dt').textContent),p,more],'Définition : '+entry.querySelector('dt').textContent,false);
+  return;
+ }
+ const f=e.target.closest('a.figlink[data-fig]');
+ if(f){
+  e.preventDefault();
+  const fig=document.getElementById(f.dataset.fig),img=fig.querySelector('img').cloneNode();
+  img.loading='eager';
+  const box=document.createElement('div');box.className='pop-img';box.append(img);
+  openPop(f,[head(f.textContent.replace(/^Revoir le /,'').replace(/^./,c=>c.toUpperCase())),box],f.textContent,true);
+  img.decode?.().then(()=>{if(opener===f)place(f)}).catch(()=>{});
+  return;
+ }
+ if(!pop.hidden&&!pop.contains(e.target))closePop();
+ const link=e.target.closest('a[href^="#"]');
+ if(link&&mobile.matches&&nav.classList.contains('open')){
+  e.preventDefault();setMenu(false);
+  let hash=link.hash;
+  requestAnimationFrame(()=>{if(location.hash===hash)$(hash).scrollIntoView();else location.hash=hash});
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ if(!pop.hidden){closePop(true);return}
+ if(nav.classList.contains('open')){setMenu(false);menu.focus()}
+});
+
+/* ---- recherche dans le dictionnaire ---- */
+const filter=$('#gloss-filter'),entries=all('#gloss .entry'),letters=all('#gloss .letter');
+const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+filter.addEventListener('input',()=>{
+ const q=fold(filter.value.trim());let n=0;
+ entries.forEach(el=>{const ok=!q||fold(el.textContent).includes(q);el.hidden=!ok;if(ok)n++});
+ letters.forEach(l=>{let x=l.nextElementSibling,any=false;while(x&&!x.classList.contains('letter')){if(!x.hidden)any=true;x=x.nextElementSibling}l.hidden=!any});
+ $('#gloss-empty').hidden=n>0;
+});
+
+/* ---- thème ---- */
+const theme=$('#theme');
+function paint(){
+ const d=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+ theme.title=d?'Passer au thème clair':'Passer au thème sombre';theme.setAttribute('aria-label',theme.title);
+ theme.querySelector('path').setAttribute('d',d?'M12 2V4 M12 20V22 M2 12H4 M20 12H22 M5 5L6 6 M18 18L19 19 M5 19L6 18 M18 6L19 5 M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12Z':'M21 13A9 9 0 0 1 11 3A9 9 0 1 0 21 13Z');
+ return d
+}
+try{const t=localStorage.getItem('ao-theme');if(['dark','light'].includes(t))root.dataset.theme=t}catch{}
+paint();theme.onclick=()=>{root.dataset.theme=paint()?'light':'dark';paint();try{localStorage.setItem('ao-theme',root.dataset.theme)}catch{}};
+
+let printState=[];
+window.addEventListener('beforeprint',()=>{closePop();printState=all('details:not([open])');printState.forEach(x=>x.open=true)});
+window.addEventListener('afterprint',()=>{printState.forEach(x=>x.open=false);printState=[]});
+highlight();window.addEventListener('load',queue)
+})();
+</script>
+<script>
+(function(){
+  var K="chrono-debut", t0=Date.now();
+  try{var v=sessionStorage.getItem(K); if(v&&!isNaN(+v)) t0=+v; else sessionStorage.setItem(K,String(t0));}catch(e){}
+  var el=document.getElementById("chrono");
+  function p(n){return (n<10?"0":"")+n;}
+  function tick(){var s=Math.max(0,Math.floor((Date.now()-t0)/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;
+    el.textContent="⏱ "+(h?h+":"+p(m):m)+":"+p(r);}
+  tick(); setInterval(tick,1000);
+})();
+</script>
+<script>
+(function(){if(location.protocol==="file:"){var a=document.querySelector(".site-switch a[data-eco]");if(a)a.setAttribute("href","cours-econometrie.html");}})();
+</script>
+<script>(()=>{
+const box=document.getElementById('sim-ir');if(!box)return;
+const TR=[[11600,0],[29579,.11],[84577,.30],[181917,.41],[Infinity,.45]];
+const v=id=>{const x=parseFloat(String(document.getElementById(id).value).replace(/\s/g,'').replace(',','.'));return Number.isFinite(x)?x:NaN};
+const f=(x,k=0)=>x.toLocaleString('fr-FR',{minimumFractionDigits:k,maximumFractionDigits:k})+' €';
+function bar(q){let t=0,lo=0;for(const[hi,r]of TR){if(q>lo)t+=(Math.min(q,hi)-lo)*r;lo=hi}return t}
+function tmi(q){for(const[hi,r]of TR)if(q<=hi)return r;return .45}
+function abat(s){return s<=0?0:Math.min(s,Math.max(509,Math.min(.1*s,14555)))}
+function run(){
+ const sit=+document.getElementById('s-sit').value,a=v('s-a'),bb=sit===2?v('s-b'):0,e=Math.round(v('s-e')),l=v('s-l'),c=v('s-c'),red=v('s-r');
+ document.getElementById('s-b').disabled=sit!==2;
+ const out=box.querySelector('.readout');
+ if(![a,bb,e,l,c,red].every(Number.isFinite)||a<0||bb<0||e<0||e>15||l<0||c<0||red<0){out.innerHTML='<p>Vérifiez les montants : ils doivent être positifs, et le nombre d’enfants compris entre 0 et 15.</p>';return}
+ let reg=document.getElementById('s-reg').value,note='';
+ if(reg==='micro'&&l>15000){reg='reel';note='Loyers supérieurs à 15 000 € : le régime réel est obligatoire.'}
+ const sal=a-abat(a)+bb-abat(bb);
+ let fon=0,imp=0,rep=0;
+ if(reg==='micro')fon=.7*l;else{const r=l-c;if(r>=0)fon=r;else{imp=Math.min(-r,+document.getElementById('s-pl').value);rep=-r-imp}}
+ const rni=Math.max(0,sal+fon-imp);
+ const base=sit,parts=base+(e>=1?.5:0)+(e>=2?.5:0)+Math.max(0,e-2);
+ const iFull=bar(rni/parts)*parts,iBase=bar(rni/base)*base,demi=(parts-base)*2,plaf=1807*demi,gain=iBase-iFull;
+ let ib=gain>plaf?iBase-plaf:iFull;
+ const forf=sit===2?1483:897,seuil=sit===2?3277:1982;
+ let dec=0;if(ib>0&&ib<seuil)dec=Math.min(ib,Math.max(0,forf-.4525*ib));
+ const net=Math.max(0,ib-dec-red);
+ const row=(k,x,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td>'+k+'</td><td>'+x+'</td></tr>';
+ let h='<table>';
+ h+=row('Salaires après abattement de 10 %',f(sal));
+ h+=row(reg==='micro'?'Revenu foncier imposable (micro, 70 % des loyers)':'Résultat foncier (réel)',reg==='micro'?f(fon):f(l-c));
+ if(imp>0)h+=row('Déficit imputé sur le revenu global','− '+f(imp));
+ if(rep>0)h+=row('Déficit reporté sur les 10 années suivantes',f(rep));
+ h+=row('Revenu net imposable',f(rni));
+ h+=row('Parts · quotient familial',String(parts).replace('.',',')+' · '+f(rni/parts));
+ h+=row('Tranche marginale d’imposition',Math.round(tmi(rni/parts)*100)+' %');
+ h+=row('Impôt issu du barème',f(iFull));
+ if(demi>0)h+=row('Impôt sans les parts des enfants · économie (plafond '+f(plaf)+')',f(iBase)+' · '+f(gain));
+ if(demi>0&&gain>plaf)h+=row('Impôt après plafonnement du quotient familial',f(ib));
+ if(dec>0)h+=row('Décote','− '+f(dec));
+ if(red>0)h+=row('Réductions d’impôt','− '+f(Math.min(red,Math.max(0,ib-dec))));
+ h+=row('Impôt dû',f(net),'tot');
+ h+='</table>';
+ if(rni>0)h+='<p style="margin-top:8px">Taux moyen : <strong>'+(100*net/rni).toLocaleString('fr-FR',{maximumFractionDigits:1})+' %</strong>, pour une TMI de '+Math.round(tmi(rni/parts)*100)+' %.</p>';
+ if(note)h+='<p class="muted" style="font-size:14px">'+note+'</p>';
+ out.innerHTML=h;
+}
+box.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',run));
+run();
+})();</script>
+<script>(function(){var s=document.querySelector('.site-switch .subj');if(!s)return;var a=s.querySelector('[aria-current]');function m(){s.classList.toggle('l',s.scrollLeft>2);s.classList.toggle('r',s.scrollLeft+s.clientWidth<s.scrollWidth-2)}if(a&&s.scrollWidth>s.clientWidth){s.scrollLeft+=a.getBoundingClientRect().left-s.getBoundingClientRect().left-(s.clientWidth-a.offsetWidth)/2}m();s.addEventListener('scroll',m,{passive:true});window.addEventListener('resize',m)})();</script>
+
+</body></html>
