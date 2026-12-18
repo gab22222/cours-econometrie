@@ -74,7 +74,7 @@ h2{font-size:22px;margin:0 0 6px}
 @media (max-width:600px){.wrap{padding:18px 14px 64px}h1{font-size:28px}.q{font-size:17px}}
 
 
-.site-switch{position:sticky;top:0;z-index:70;display:flex;align-items:center;gap:4px;height:42px;padding:0 10px;padding-top:env(safe-area-inset-top,0px);box-sizing:content-box;background:#14243b;border-bottom:1px solid #0b1626;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.site-switch{position:sticky;top:0;z-index:70;display:flex;align-items:center;gap:4px;height:60px;padding:0 10px;padding-top:env(safe-area-inset-top,0px);box-sizing:content-box;background:#14243b;border-bottom:1px solid #0b1626;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
 .site-switch a{color:#c9d6ea;text-decoration:none;padding:7px 12px;border-radius:7px;white-space:nowrap}
 .site-switch a:hover{background:#1f3556;color:#fff}
 .site-switch a[aria-current]{background:#3a64a3;color:#fff}
@@ -93,10 +93,17 @@ h2{font-size:22px;margin:0 0 6px}
 .site-switch .subj.l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
 .site-switch .subj.l.r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
 @media (max-width:560px){.site-switch .subj a{max-width:98px}}
+/* bandeau sur deux lignes */
+.site-switch .subj{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px}
+.site-switch .srow{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.site-switch .subj .srow a{padding:5px 11px;white-space:nowrap;max-width:none;flex-shrink:0}
+@media (max-width:560px){.site-switch .subj .srow a{padding:4px 8px;font-size:13px}}
+@media (max-width:400px){.site-switch .subj .srow a{padding:4px 6px;font-size:12px}}
+
 </style>
 </head>
 <body>
-<div class="site-switch" role="navigation" aria-label="Choisir le cours"><span class="subj"><a href="index.html" data-eco aria-current="page">Économétrie</a><a href="gestion-des-risques.html">Gestion des risques</a><a href="analyse-des-donnees.html">Analyse des données</a><a href="modelisation-financiere.html">Modélisation financière</a><a href="risque-de-credit.html">Risque de crédit</a><a href="actions-et-obligations.html">Actions et obligations</a><a href="fiscalite-des-produits-financiers.html">Fiscalité des produits financiers</a></span><span class="chrono" id="chrono" role="timer" aria-label="Temps passé sur le site">⏱ 0:00</span></div>
+<div class="site-switch" role="navigation" aria-label="Choisir le cours"><span class="subj"><span class="srow"><a href="index.html" data-eco aria-current="page">Économétrie</a><a href="gestion-des-risques.html">Gestion des risques</a><a href="analyse-des-donnees.html">Analyse des données</a><a href="modelisation-financiere.html">Modélisation financière</a></span><span class="srow"><a href="risque-de-credit.html">Risque de crédit</a><a href="actions-et-obligations.html">Actions et obligations</a><a href="fiscalite-des-produits-financiers.html">Fiscalité des produits financiers</a></span></span><span class="chrono" id="chrono" role="timer" aria-label="Temps passé sur le site">⏱ 0:00</span></div>
 <div class="wrap">
   <header class="top">
     <a class="back" id="back" href="index.html">← Retour au cours</a>
