@@ -57,6 +57,7 @@ nav li a{font-size:14px;line-height:1.35;font-weight:400;padding:7px 8px;overflo
 @media (max-width:420px){.site-switch{gap:2px;padding:0 6px}.site-switch a{padding:7px 8px;font-size:13px}.site-switch .chrono{padding:4px 7px;font-size:11px}}
 @media print{.site-switch{display:none}}
 
+.sujets-link{margin-top:10px;color:#b0d0ff;font-weight:700}
 .menu-toggle{display:none}
 .pdfjs-view{position:relative;overflow:auto;background:#525659;padding:8px;-webkit-overflow-scrolling:touch}
 .pdfjs-view .pdf-page{background:#fff;margin:0 auto 8px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
@@ -171,6 +172,7 @@ nav li a{font-size:14px;line-height:1.35;font-weight:400;padding:7px 8px;overflo
 <li><a href="#chapitre-5-page-17" data-page="17">6 – Quelques exemples</a></li>
 <li class="corr-group"><a class="corr-link" href="#chapitre-5-page-25" data-page="25">Correction des applications</a><ul class="corr-topics" aria-label="Exercices corrigés"><li><a href="#chapitre-5-page-26" data-page="26">Collatéral et période curative</a></li><li><a href="#chapitre-5-page-28" data-page="28">Option et risque de défaut</a></li><li><a href="#chapitre-5-page-30" data-page="30">Forward sur l’or · CVA</a></li></ul></li>
 </ul></div>
+<a class="sujets-link" href="corrections-sujets-risque-de-credit.html">Corrections sujets</a>
 </nav></aside>
 <main><header><h2 id="heading">Chapitre 1</h2><a id="open" target="_blank" rel="noopener">Ouvrir le PDF ↗</a></header>
 <iframe id="viewer" title="Chapitre 1"></iframe></main>
@@ -180,7 +182,7 @@ nav li a{font-size:14px;line-height:1.35;font-weight:400;padding:7px 8px;overflo
 const documents = JSON.parse(document.getElementById('documents').textContent);
 const nav = document.querySelector('nav');
 const chapters = Array.from(nav.querySelectorAll('.chapter'));
-const links = Array.from(nav.querySelectorAll('a'));
+const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
 const urls = new Map();
 
 
@@ -268,12 +270,23 @@ function setExpanded(chapter, expanded) {
   chapter.querySelector('ul').hidden = !expanded;
 }
 
+/* Adresse d'une slide absente du menu (ex. #chapitre-5-page-22) : on ouvre cette page du PDF. */
+function askedSlide() {
+  const parts = /^#chapitre-(\d+)-page-(\d+)$/.exec(location.hash);
+  const chapter = parts && chapters[parts[1] - 1];
+  if (!chapter) return null;
+  const before = Array.from(chapter.querySelectorAll('a[data-page]')).filter(link => Number(link.dataset.page) <= Number(parts[2]));
+  return {active: before.pop() || chapter.querySelector('.chapter-link'), page: parts[2]};
+}
+
 function navigate() {
-  const active = links.find(link => link.hash === location.hash) || links[0];
+  const exact = links.find(link => link.hash === location.hash);
+  const slide = exact ? null : askedSlide();
+  const active = exact || (slide ? slide.active : links[0]);
   const chapter = active.closest('.chapter');
   const chapterLink = chapter.querySelector('.chapter-link');
   const index = chapters.indexOf(chapter);
-  const page = active.dataset.page || '1';
+  const page = slide ? slide.page : active.dataset.page || '1';
 
   for (const item of chapters) {
     item.classList.toggle('active', item === chapter);
@@ -313,7 +326,7 @@ function navigate() {
 }
 
 nav.addEventListener('click', event => {
-  const link = event.target.closest('a');
+  const link = event.target.closest('a[href^="#"]');
   if (!link || link.hash !== location.hash || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   if (link.classList.contains('chapter-link')) {

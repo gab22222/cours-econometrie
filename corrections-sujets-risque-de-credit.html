@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b4a7a'/%3E%3Cpath d='M12 50V12M12 50h40' stroke='%23c9d6ea' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3Cpath d='M16 45L52 19' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='34' r='4.5' fill='%23f0a35e'/%3E%3Ccircle cx='34' cy='38' r='4.5' fill='%23f0a35e'/%3E%3Ccircle cx='44' cy='22' r='4.5' fill='%23f0a35e'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>Corrections sujets risque de crédit</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-columns:clamp(170px,21vw,260px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);color:#172a46;background:#eef2f8;font:16px/1.6 "Inter","Segoe UI",system-ui,-apple-system,sans-serif}
+aside{padding:30px 16px;background:#132743;color:#fff;overflow:auto;line-height:1.45}
+h1{font-family:Georgia,serif;font-size:clamp(23px,2.4vw,32px);line-height:1.15;font-weight:normal;margin:0 10px 32px}
+nav{display:grid;gap:6px}
+nav a{display:block;border-left:3px solid transparent;padding:12px 14px;text-decoration:none;color:#e0e9f7;border-radius:4px;font-weight:500}
+nav a:hover{background:#1c3557}nav a[aria-current]{background:#24466e;border-color:#8ebcff;color:#fff}
+nav ul{list-style:none;padding:0 0 0 8px;margin:6px 0 10px 12px;border-left:1px solid #415977}
+nav li a{font-size:14px;line-height:1.35;font-weight:400;padding:7px 8px;overflow-wrap:anywhere}
+nav .retour{color:#b0d0ff;font-weight:700}
+.nav-t{margin:14px 0 2px;padding:14px 14px 0;border-top:1px solid #415977;color:#b0d0ff;font-size:14px;font-weight:600}
+main{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:#fff;border-bottom:1px solid #d0daea}
+h2{font-size:18px;line-height:1.3;margin:0}
+header a{color:#244c80;text-underline-offset:3px;font-size:14px;white-space:nowrap}
+a:focus-visible,summary:focus-visible,.menu-toggle:focus-visible{outline:3px solid #729de0;outline-offset:1px}
+.page{overflow:auto;scroll-behavior:smooth;scroll-padding-top:16px;padding:28px 24px 96px;background:#f8fafd;outline:0}
+@media(prefers-reduced-motion:reduce){.page{scroll-behavior:auto}}
+.page>*{max-width:780px;margin-left:auto;margin-right:auto}
+.page p{margin:0 0 14px}
+.page ul,.page ol{margin:0 0 16px;padding-left:24px}
+.page li{margin-bottom:7px}
+.page .intro{font-family:Georgia,serif;font-size:20px;line-height:1.4;margin-bottom:10px}
+h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font:600 27px/1.2 Georgia,serif;margin:52px 0 20px;padding-bottom:10px;border-bottom:2px solid #1f3f6b}
+.pts{flex:none;color:#4b5f7c;font:500 14px/1.4 "Inter","Segoe UI",system-ui,-apple-system,sans-serif;white-space:nowrap}
+article{margin:0 0 44px;scroll-margin-top:16px}
+.enonce{background:#e2ecfb;border-radius:8px;padding:14px 18px;margin:0 0 18px}
+.enonce>:last-child{margin-bottom:0}
+.enonce .qt{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-weight:700;margin:0}
+.enonce .qt+p{margin-top:8px}
+.enonce+.enonce{margin-top:-6px}
+.corr{margin:0 0 30px}
+.st{font-weight:700;margin:22px 0 8px!important}
+.eq{background:#fff;border:1px solid #d0daea;border-radius:8px;padding:12px 16px;margin:0 0 16px;font:18px/1.7 "Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;overflow-x:auto;text-align:center}
+.eq.deux{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 44px}
+.eq.deux>span{white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.45;margin:0 3px}
+.fr>span{padding:0 6px}.fr>span+span{border-top:1.3px solid currentColor}
+.rac{white-space:nowrap}.rac>span{border-top:1.2px solid currentColor;padding:0 2px 0 1px}
+sub,sup{line-height:0;font-size:.72em}
+.sl{color:#1f4f8f;text-underline-offset:3px}
+.src{font-size:14.5px;color:#4b5f7c;border-top:1px solid #d0daea;padding-top:10px;margin-top:18px!important}
+.note{font-size:15px;color:#3d5070}
+.hs{display:inline-block;font-size:12.5px;line-height:1.3;font-weight:600;color:#6b3c06;background:#fdeed8;border-radius:5px;padding:2px 7px;margin-right:3px;white-space:nowrap}
+.att{background:#fdeed8;border-radius:8px;padding:12px 16px;margin:0 0 16px}.att p{margin:0}
+.tw{overflow-x:auto;margin:0 0 16px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding:0 0 8px;font-size:14.5px;color:#3d5070}
+th,td{border:1px solid #d0daea;padding:7px 11px;text-align:left}
+thead th,thead td{background:#1f3f6b;color:#fff;font-weight:600;border-color:#1f3f6b}
+tbody th{font-weight:500}
+.num td,.num thead th{text-align:right;white-space:nowrap}
+.num .res>*{background:#e2ecfb;font-weight:700}
+.don td:last-child{text-align:right;white-space:nowrap}.don th{white-space:nowrap}
+.pond{font-size:14px}.pond th,.pond td{padding:6px 8px;text-align:center!important}.pond tbody th{text-align:left!important}
+.norm{font-size:13px}.norm th,.norm td{padding:4px 7px}.norm .u{background:#fdeed8}
+details{border:1px solid #d0daea;border-radius:8px;background:#fff;margin:0 0 16px}
+summary{cursor:pointer;padding:11px 16px;font-weight:600;color:#1f4f8f}
+details .tw{margin:0;padding:4px 14px 14px}
+figure{margin:0 0 16px;background:#fff;border:1px solid #d0daea;border-radius:8px;padding:14px 16px}
+figcaption{font-size:14.5px;color:#3d5070}
+.leg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;margin-bottom:12px!important}
+.leg span i[class]{display:inline-block;vertical-align:middle;margin-right:7px}.leg i:not([class]){margin:0}
+.leg .lv,.leg .lr,.leg .lp{flex:none;width:20px;height:0;border-top:3px solid #2a78d6}.leg .lr{border-color:#eb6834}.leg .lp{height:13px;border:0;background:#f8d3c3;border-radius:3px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.gt{font-weight:600;font-size:15px;margin:0 0 4px!important}
+svg{display:block;width:100%;height:auto}
+.duo svg{max-width:400px}
+.duo text{font:13px "Inter","Segoe UI",system-ui,-apple-system,sans-serif;fill:#172a46}.duo .m{fill:#4b5f7c;font-size:12.5px}.duo .b{font-weight:600}
+.duo path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.axe{stroke:#8a9ab1;stroke-width:1.2}.tick{stroke:#8a9ab1;stroke-width:1.2}.val{stroke:#2a78d6;stroke-width:2.6}.rec{stroke:#eb6834;stroke-width:2.6}.perte{fill:#f8d3c3}
+.menu-toggle{display:none}
+@media (max-width:900px){.duo{grid-template-columns:1fr}}
+@media (max-width:700px){
+  body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+  aside{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;overflow:visible;z-index:40}
+  aside h1{font-size:17px;margin:0}
+  .menu-toggle{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #415977;border-radius:8px;background:#1c3557;color:#fff;font:600 14px system-ui,-apple-system,sans-serif;cursor:pointer}
+  aside nav{display:none;position:absolute;left:0;right:0;top:100%;max-height:72vh;max-height:72dvh;overflow:auto;background:#132743;padding:8px 10px 14px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  aside.open nav{display:grid}
+  nav a{font-size:15px;padding:11px 12px}
+  nav li a{font-size:14px;padding:9px 8px}
+  nav ul{margin-left:10px;padding-left:8px}
+  header{padding:8px 12px}h2{font-size:16px}
+  .page{padding:20px 14px 72px}
+  .page .intro{font-size:18px}
+  h3{font-size:23px;margin-top:40px}
+  .enonce{padding:12px 14px}
+  .eq{font-size:16px;padding:10px 8px}
+  .page ul,.page ol{padding-left:20px}
+  figure{padding:12px 10px}
+  th,td{padding:6px 8px}table{font-size:14px}
+  .norm{font-size:13px}.norm th:first-child{position:sticky;left:0;background:#fff}.norm thead th:first-child{background:#1f3f6b}
+}
+@media (max-width:480px){.num th,.num td{padding:6px 5px}.pond{font-size:12.5px}.pond th,.pond td{padding:5px 3px}.pond thead th{white-space:normal}}
+@media print{
+  body{display:block;height:auto;background:#fff}aside,header a{display:none}main{display:block}.page{overflow:visible;padding:0;background:#fff}
+  .enonce,figure,table,.eq{break-inside:avoid}
+}
+
+.site-switch{grid-column:1/-1;z-index:70;display:flex;align-items:center;gap:4px;height:42px;padding:0 10px;padding-top:env(safe-area-inset-top,0px);box-sizing:content-box;background:#14243b;border-bottom:1px solid #0b1626;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.site-switch a{color:#c9d6ea;text-decoration:none;padding:7px 12px;border-radius:7px;white-space:nowrap}
+.site-switch a:hover{background:#1f3556;color:#fff}
+.site-switch a[aria-current]{background:#3a64a3;color:#fff}
+.site-switch a:focus-visible{outline:2px solid #8fb0e6;outline-offset:1px}
+.site-switch .chrono{margin-left:auto;font:600 12px/1 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;color:#c9d6ea;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 9px;white-space:nowrap}
+@media (max-width:420px){.site-switch{gap:2px;padding:0 6px}.site-switch a{padding:7px 8px;font-size:13px}.site-switch .chrono{padding:4px 7px;font-size:11px}}
+@media print{.site-switch{display:none}}
+
+
+@media (max-width:560px){.site-switch a{white-space:normal;line-height:1.15;text-align:center;padding:4px 7px;flex-shrink:1}.site-switch .chrono,.site-switch button{flex-shrink:0}}
+@media (max-width:400px){.site-switch{gap:0;padding-left:4px;padding-right:4px}.site-switch a{padding:4px 5px;font-size:12px}.site-switch .chrono{padding:4px 6px;font-size:11px}}
+
+/* bandeau des matières : défilement horizontal si nécessaire */
+.site-switch .subj{display:flex;align-items:center;gap:4px;min-width:0;flex:0 1 auto;height:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.site-switch .subj::-webkit-scrollbar{display:none}
+.site-switch .subj a{flex-shrink:0}
+.site-switch .subj.r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+.site-switch .subj.l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+.site-switch .subj.l.r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
+@media (max-width:560px){.site-switch .subj a{max-width:98px}}
+/* menu Options du bandeau */
+.site-switch .opt{position:relative;flex-shrink:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.site-switch .opt>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;color:#c9d6ea;padding:7px 10px 7px 12px;border-radius:7px;line-height:1;font-weight:inherit;white-space:nowrap;user-select:none;-webkit-user-select:none}
+.site-switch .opt>summary::-webkit-details-marker{display:none}
+.site-switch .opt>summary::marker{content:""}
+.site-switch .opt>summary:hover,.site-switch .opt[open]>summary{background:#1f3556;color:#fff}
+.site-switch .opt.on>summary{background:#3a64a3;color:#fff}
+.site-switch .opt>summary:focus-visible{outline:2px solid #8fb0e6;outline-offset:1px}
+.site-switch .opt>summary svg{transition:transform .15s}
+.site-switch .opt[open]>summary svg{transform:rotate(180deg)}
+.site-switch .opt-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:80;min-width:250px;padding:6px;display:grid;gap:2px;background:#14243b;border:1px solid #2b4366;border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.38)}
+.site-switch .opt-menu a{display:block;max-width:none;padding:11px 12px;border-radius:7px;color:#c9d6ea;font-size:14px;line-height:1.2;text-align:left;white-space:nowrap}
+.site-switch .opt-menu a:hover{background:#1f3556;color:#fff}
+.site-switch .opt-menu a[aria-current]{background:#3a64a3;color:#fff}
+@media (max-width:560px){.site-switch .opt>summary{padding:6px 7px 6px 9px;font-size:13px}}
+@media (max-width:400px){.site-switch .opt>summary{padding:6px 5px 6px 7px;font-size:12px;gap:4px}}
+@media print{.site-switch .opt{display:none}}
+
+</style>
+</head>
+<body>
+<div class="site-switch" role="navigation" aria-label="Choisir le cours"><span class="subj"><a href="index.html" data-eco>Économétrie</a><a href="gestion-des-risques.html">Gestion des risques</a><a href="analyse-des-donnees.html">Analyse des données</a><a href="modelisation-financiere.html">Modélisation financière</a></span><details class="opt on"><summary>Options<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary><div class="opt-menu"><a href="risque-de-credit.html" aria-current="true">Risque de crédit</a><a href="actions-et-obligations.html">Actions et obligations</a><a href="fiscalite-des-produits-financiers.html">Fiscalité des produits financiers</a></div></details><span class="chrono" id="chrono" role="timer" aria-label="Temps passé sur le site">⏱ 0:00</span></div>
+<aside><h1>Risque de crédit</h1>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="cs-nav">Questions</button>
+<nav aria-label="Questions du sujet" id="cs-nav">
+<a class="retour" href="risque-de-credit.html">← Retour au cours</a>
+<p class="nav-t">Sujet 2024-2025</p>
+<div class="chapter"><a href="#questions">Questions</a><ul><li><a href="#question-1">1 – Dérivé toujours actif</a></li><li><a href="#question-2">2 – VaR de crise</a></li></ul></div>
+<div class="chapter"><a href="#exercice-1">Exercice 1</a><ul><li><a href="#exercice-1-1">1 – Les expositions</a></li><li><a href="#exercice-1-2">2 – La CVA</a></li><li><a href="#exercice-1-3">3 – Valeur du forward</a></li><li><a href="#exercice-1-4">4 – Valeur avec défaut</a></li></ul></div>
+<div class="chapter"><a href="#exercice-2">Exercice 2</a><ul><li><a href="#exercice-2-1">1 – Les deux approches</a></li><li><a href="#exercice-2-2">2 – Approche simple</a></li><li><a href="#exercice-2-3">3 – Approche compréhensive</a></li></ul></div>
+</nav></aside>
+<main><header><h2>Corrections sujets risque de crédit</h2><a href="sujets/risque-de-credit-2024-2025.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF) ↗</a></header>
+<div class="page" tabindex="0" role="region" aria-label="Sujet et corrections">
+<div class="debut"><p class="intro">Ancien sujet de Cyril Dell’Eva, Université de Rouen Normandie. Durée : 1 h 30.</p>
+<p>Chaque question est suivie de sa correction, rédigée à partir des slides du cours. Ce n’est pas un corrigé officiel du professeur. Les liens « slide » ouvrent la page du cours utilisée, et la mention <span class="hs">Hors slides</span> signale ce qui a été ajouté.</p></div>
+
+<section id="questions"><h3>Questions <span class="pts">7 points</span></h3>
+
+<article id="question-1">
+<div class="enonce"><p class="qt"><span>Question 1</span> <span class="pts">4 points</span></p><p>Supposons qu’il existe une seule transaction entre un intermédiaire et sa contrepartie (il n’y a pas de collatéral déposé). Si le dérivé est toujours un actif pour la banque (l’intermédiaire) :</p></div>
+<div class="enonce"><p class="qt"><span>a) Ceci est équivalent à quelle position sur option pour l’intermédiaire ?</span> <span class="pts">1 point</span></p></div>
+<div class="corr">
+<p><b>C’est une position longue sur une option.</b> La banque a acheté l’option, la contrepartie l’a vendue.</p>
+<p>La banque a un droit, pas une obligation : si l’option ne lui rapporte rien, elle ne l’exerce pas. L’option ne peut donc jamais avoir une valeur négative pour elle. C’est toujours un actif.</p>
+<p class="src">Dans le cours : <a class="sl" href="risque-de-credit.html#chapitre-5-page-4" target="_blank" rel="noopener">chapitre 5, slide 4</a> (cas n° 2) · <a class="sl" href="risque-de-credit.html#chapitre-5-page-17" target="_blank" rel="noopener">chapitre 5, slide 17</a></p>
+</div>
+<div class="enonce"><p class="qt"><span>b) Que se passe-t-il pour la banque si la contrepartie fait défaut ? Vous expliquerez votre réponse à l’aide de deux graphiques</span> <span class="pts">3 points</span></p></div>
+<div class="corr">
+<p><b>La banque risque d’enregistrer une perte. Son montant dépend de la valeur du dérivé au moment de la faillite.</b></p>
+<p>On note <i>V</i> la valeur du dérivé au moment du défaut et <i>R</i> le taux de recouvrement, c’est-à-dire la part que la banque récupère malgré le défaut.</p>
+<ul>
+<li>Sans collatéral, l’exposition de la banque est max(<i>V</i>, 0). Ici <i>V</i> n’est jamais négatif, donc l’exposition est égale à <i>V</i>.</li>
+<li>Si <i>V</i> &gt; 0, la contrepartie doit <i>V</i> à la banque et ne paie pas tout. La banque récupère <i>R</i> × <i>V</i> et perd (1 − <i>R</i>) × <i>V</i>.</li>
+<li>Si <i>V</i> = 0, la contrepartie ne doit rien : le défaut ne coûte rien à la banque.</li>
+</ul>
+<p>Une position longue sur option peut porter sur un call (option d’achat) ou sur un put (option de vente), d’où les deux graphiques.</p>
+<figure>
+<p class="leg"><span><i class="lv"></i>Sans défaut : la banque a <i>V</i></span><span><i class="lr"></i>Avec défaut : elle récupère <i>R</i> × <i>V</i></span><span><i class="lp"></i>Perte : (1 − <i>R</i>) × <i>V</i></span></p>
+<div class="duo"><div><p class="gt">Graphique 1 : la banque a acheté un call</p><svg viewBox="0 0 340 240" role="img" aria-label="Achat d’un call : la valeur est nulle sous K puis augmente avec le prix. En cas de défaut, la banque ne récupère que 40 % de cette valeur."><polygon class="perte" points="180,196 326,52 326,138.4"/><path class="axe" d="M34 28V196H332"/><path class="rec" d="M180 196L326 138.4"/><path class="val" d="M34 196H180L326 52"/><path class="tick" d="M180 192v8"/><text x="180" y="216" text-anchor="middle"><tspan font-style="italic">K</tspan></text><text class="m" x="332" y="234" text-anchor="end">Prix du sous-jacent →</text><text class="m" x="28" y="20">Valeur pour la banque</text><text class="b" x="295.34000000000003" y="121.36800000000001" text-anchor="middle">Perte</text><text x="107.0" y="170" text-anchor="middle"><tspan font-style="italic">V</tspan> = 0</text><text x="107.0" y="186" text-anchor="middle">aucune perte</text></svg></div><div><p class="gt">Graphique 2 : la banque a acheté un put</p><svg viewBox="0 0 340 240" role="img" aria-label="Achat d’un put : la valeur est forte quand le prix est bas et nulle au-dessus de K. En cas de défaut, la banque ne récupère que 40 % de cette valeur."><polygon class="perte" points="180,196 34,52 34,138.4"/><path class="axe" d="M34 28V196H332"/><path class="rec" d="M180 196L34 138.4"/><path class="val" d="M326 196H180L34 52"/><path class="tick" d="M180 192v8"/><text x="180" y="216" text-anchor="middle"><tspan font-style="italic">K</tspan></text><text class="m" x="332" y="234" text-anchor="end">Prix du sous-jacent →</text><text class="m" x="28" y="20">Valeur pour la banque</text><text class="b" x="64.66" y="121.36800000000001" text-anchor="middle">Perte</text><text x="253.0" y="170" text-anchor="middle"><tspan font-style="italic">V</tspan> = 0</text><text x="253.0" y="186" text-anchor="middle">aucune perte</text></svg></div></div>
+<figcaption><i>K</i> est le prix d’exercice. Avec un call, la perte augmente quand le prix du sous-jacent monte. Avec un put, elle augmente quand il baisse.</figcaption>
+</figure>
+<p class="note"><span class="hs">Hors slides</span> Les slides décrivent ce cas sans graphique, ceux-ci sont donc une proposition. Ils montrent la valeur de l’option à l’échéance, sans la prime déjà payée, avec <i>R</i> = 40 % pour le dessin.</p>
+<p class="src">Dans le cours : <a class="sl" href="risque-de-credit.html#chapitre-5-page-4" target="_blank" rel="noopener">chapitre 5, slide 4</a> (cas n° 2) · <a class="sl" href="risque-de-credit.html#chapitre-5-page-5" target="_blank" rel="noopener">chapitre 5, slide 5</a> (exposition) · <a class="sl" href="risque-de-credit.html#chapitre-5-page-6" target="_blank" rel="noopener">slide 6</a> et <a class="sl" href="risque-de-credit.html#chapitre-5-page-7" target="_blank" rel="noopener">slide 7</a> (recouvrement et perte)</p>
+</div>
+</article>
+
+<article id="question-2">
+<div class="enonce"><p class="qt"><span>Question 2. Qu’est-ce que la VaR extrême ou VaR de crise (vous expliquerez la méthode de calcul) ?</span> <span class="pts">3 points</span></p></div>
+<div class="corr">
+<p><b>La VaR extrême, ou VaR de crise, est une VaR calculée sur 250 jours (1 an) pris dans une période de crise.</b> On la note sVaR. Elle a été introduite par Bâle II.5, entré en vigueur le 31 décembre 2011.</p>
+<p class="st">Pourquoi l’avoir créée ?</p>
+<p>La plupart des banques calculent leur VaR à partir des gains et pertes passés. De 2003 à 2006, les marchés bougeaient peu : la VaR était faible et annonçait donc peu de risque. Elle est restée faible après la crise, car les données utilisées venaient encore de périodes calmes. La VaR extrême corrige ce défaut en utilisant une année de crise.</p>
+<p class="st">Méthode de calcul (simulation historique)</p>
+<ol>
+<li>On prend une année de données (250 jours) dans une période de crise. La VaR classique utilise, elle, les 1 à 4 dernières années.</li>
+<li>On relève les gains et les pertes sur ces 250 jours.</li>
+<li>On les classe dans l’ordre croissant, de la plus grosse perte au plus gros gain.</li>
+<li>On lit la valeur qui correspond au niveau de confiance de 99 %. Dans l’exemple du cours, avec 1 000 jours, c’est la 10ᵉ valeur : 1 000 × (1 − 0,99) = 10. Avec 250 jours, 250 × (1 − 0,99) = 2,5 : on se place entre la 2ᵉ et la 3ᵉ plus grosse perte.</li>
+<li>On obtient une VaR à 1 jour. Pour la VaR à 10 jours demandée par la réglementation, on multiplie par <span class="rac">√<span>10</span></span>.</li>
+</ol>
+<p class="st">À quoi sert-elle ?</p>
+<p>Avec Bâle II.5, la banque calcule les deux VaR et les additionne pour obtenir son exigence de capital :</p>
+<div class="eq" role="math" aria-label="max de VaR t moins 1 et m c fois VaR moyenne, plus max de sVaR t moins 1 et m s fois sVaR moyenne">max(VaR<sub>t−1</sub> ; <i>m</i><sub>c</sub> × VaR<sub>avg</sub>) + max(sVaR<sub>t−1</sub> ; <i>m</i><sub>s</sub> × sVaR<sub>avg</sub>)</div>
+<ul>
+<li>VaR<sub>t−1</sub> et sVaR<sub>t−1</sub> : les VaR à 10 jours et 99 % calculées la veille ;</li>
+<li>VaR<sub>avg</sub> et sVaR<sub>avg</sub> : leurs moyennes sur les 60 jours précédents ;</li>
+<li><i>m</i><sub>c</sub> et <i>m</i><sub>s</sub> : des paramètres fixés par les superviseurs, égaux à 3 au minimum.</li>
+</ul>
+<p>Avant Bâle II.5, seul le premier terme existait. Comme la sVaR est plus grande que la VaR, la nouvelle règle double au moins le capital nécessaire (en supposant <i>m</i><sub>c</sub> = <i>m</i><sub>s</sub>).</p>
+<p class="note"><span class="hs">Hors slides</span> Le calcul avec 250 jours (2,5) applique la règle de la slide 4, qui ne donne que l’exemple avec 1 000 jours.</p>
+<p class="src">Dans le cours : <a class="sl" href="risque-de-credit.html#chapitre-2-page-3" target="_blank" rel="noopener">chapitre 2, slide 3</a> (Bâle II.5) · <a class="sl" href="risque-de-credit.html#chapitre-2-page-4" target="_blank" rel="noopener">chapitre 2, slide 4</a> (simulation historique) · <a class="sl" href="risque-de-credit.html#chapitre-2-page-5" target="_blank" rel="noopener">chapitre 2, slide 5</a> (250 jours et formule) · <a class="sl" href="risque-de-credit.html#chapitre-1-page-19" target="_blank" rel="noopener">chapitre 1, slide 19</a> (passage à 10 jours)</p>
+</div>
+</article>
+</section>
+
+<section id="exercice-1"><h3>Exercice 1 <span class="pts">9 points</span></h3>
+<div class="enonce"><p>On suppose qu’une banque a un contrat forward de 8 millions d’onces d’or à 3 ans avec une compagnie minière pour une valeur de 1450 € l’once. Le prix courant forward du contrat est de 1580 € l’once. La probabilité que la compagnie fasse défaut la première année est de 2,5 % et la probabilité qu’elle fasse défaut la seconde année est de 3,25 %. Les défauts sont supposés se produire au milieu de l’année considérée.</p>
+<p>Le taux sans risque est de 4 % par an. L’institution financière anticipe un taux de recouvrement de 35 % en cas de défaut de l’entreprise.</p>
+<p>La volatilité du prix forward de l’or à la date d’expiration du contrat 3 ans est de 18 %.</p></div>
+<p class="st">Les données avec les notations du cours</p>
+<div class="tw"><table class="don"><tbody>
+<tr><th scope="row"><i>K</i></th><td>prix fixé dans le contrat</td><td>1 450 €</td></tr>
+<tr><th scope="row"><i>F</i><sub>0</sub></th><td>prix forward actuel</td><td>1 580 €</td></tr>
+<tr><th scope="row"><i>T</i></th><td>durée du contrat</td><td>3 ans</td></tr>
+<tr><th scope="row"><i>r</i></th><td>taux sans risque</td><td>4 %</td></tr>
+<tr><th scope="row">σ</th><td>volatilité du prix forward</td><td>18 %</td></tr>
+<tr><th scope="row"><i>R</i></th><td>taux de recouvrement</td><td>35 %</td></tr>
+<tr><th scope="row"><i>q</i><sub>1</sub> ; <i>q</i><sub>2</sub></th><td>probabilités de défaut, années 1 et 2</td><td>2,5 % ; 3,25 %</td></tr>
+<tr><th scope="row"><i>q</i><sub>3</sub></th><td>probabilité de défaut, année 3</td><td>non donnée</td></tr>
+</tbody></table></div>
+<p>C’est l’exercice du <a class="sl" href="risque-de-credit.html#chapitre-5-page-23" target="_blank" rel="noopener">chapitre 5, slide 23</a>, avec une année de plus et d’autres chiffres.</p>
+
+<article id="exercice-1-1">
+<div class="enonce"><p class="qt"><span>1. Calculer les expositions à la période 1, à la période 2, puis à la période 3</span> <span class="pts">4,5 points</span></p></div>
+<div class="corr">
+<p class="st">La formule</p>
+<p>La banque achètera l’or au prix <i>K</i>. À la date <i>t</i>, son contrat vaut (<i>F</i><sub>t</sub> − <i>K</i>) e<sup>−r(T−t)</sup>. Elle n’est exposée au défaut que si cette valeur est positive, c’est-à-dire si le prix forward <i>F</i><sub>t</sub> est au-dessus de <i>K</i>. Son exposition est donc e<sup>−r(T−t)</sup> max(<i>F</i><sub>t</sub> − <i>K</i>, 0) : c’est une option sur le prix forward. On la calcule avec la formule de Black and Scholes :</p>
+<div class="eq" role="math" aria-label="v i égale exponentielle de moins r T, facteur de F zéro N de d 1 i moins K N de d 2 i"><i>v</i><sub>i</sub> = e<sup>−rT</sup> [<i>F</i><sub>0</sub> N(<i>d</i><sub>1,i</sub>) − <i>K</i> N(<i>d</i><sub>2,i</sub>)]</div>
+<div class="eq deux"><span role="math" aria-label="d 1 i égale, ln de F zéro sur K plus sigma carré t i sur 2, le tout divisé par sigma racine de t i"><i>d</i><sub>1,i</sub> = <span class="fr"><span>ln(<i>F</i><sub>0</sub>/<i>K</i>) + σ² <i>t</i><sub>i</sub>/2</span><span>σ <span class="rac">√<span><i>t</i><sub>i</sub></span></span></span></span></span><span role="math" aria-label="d 2 i égale, ln de F zéro sur K moins sigma carré t i sur 2, le tout divisé par sigma racine de t i"><i>d</i><sub>2,i</sub> = <span class="fr"><span>ln(<i>F</i><sub>0</sub>/<i>K</i>) − σ² <i>t</i><sub>i</sub>/2</span><span>σ <span class="rac">√<span><i>t</i><sub>i</sub></span></span></span></span></span></div>
+<p>Les défauts ont lieu au milieu de chaque année : <i>t</i><sub>1</sub> = 0,5, <i>t</i><sub>2</sub> = 1,5 et <i>t</i><sub>3</sub> = 2,5.</p>
+<p class="st">Le calcul détaillé pour la période 1 (<i>t</i><sub>1</sub> = 0,5)</p>
+<ol>
+<li>Les morceaux de la formule : ln(1 580 / 1 450) = 0,0859 ; σ²<i>t</i><sub>1</sub>/2 = 0,18² × 0,5 / 2 = 0,0081 ; σ<span class="rac">√<span><i>t</i><sub>1</sub></span></span> = 0,18 × <span class="rac">√<span>0,5</span></span> = 0,1273.</li>
+<li><i>d</i><sub>1</sub> = (0,0859 + 0,0081) / 0,1273 = 0,74 et <i>d</i><sub>2</sub> = (0,0859 − 0,0081) / 0,1273 = 0,61.</li>
+<li>Dans la table du sujet : N(0,74) = 0,7704 et N(0,61) = 0,7291.</li>
+<li>Par once : 1 580 × 0,7704 − 1 450 × 0,7291 = 160,037 €.</li>
+<li>On actualise avec e<sup>−0,04 × 3</sup> = 0,88692 et on multiplie par 8 millions d’onces : <i>v</i><sub>1</sub> = 0,88692 × 160,037 × 8 = <b>1 135,52 M€</b>.</li>
+</ol>
+<p class="st">Les trois périodes</p>
+<div class="tw"><table class="num"><thead><tr><td></td><th scope="col">Période 1<br><i>t</i> = 0,5</th><th scope="col">Période 2<br><i>t</i> = 1,5</th><th scope="col">Période 3<br><i>t</i> = 2,5</th></tr></thead><tbody>
+<tr><th scope="row">σ²<i>t</i>/2</th><td>0,0081</td><td>0,0243</td><td>0,0405</td></tr>
+<tr><th scope="row">σ<span class="rac">√<span><i>t</i></span></span></th><td>0,1273</td><td>0,2205</td><td>0,2846</td></tr>
+<tr><th scope="row"><i>d</i><sub>1</sub></th><td>0,74</td><td>0,50</td><td>0,44</td></tr>
+<tr><th scope="row"><i>d</i><sub>2</sub></th><td>0,61</td><td>0,28</td><td>0,16</td></tr>
+<tr><th scope="row">N(<i>d</i><sub>1</sub>)</th><td>0,7704</td><td>0,6915</td><td>0,6700</td></tr>
+<tr><th scope="row">N(<i>d</i><sub>2</sub>)</th><td>0,7291</td><td>0,6103</td><td>0,5636</td></tr>
+<tr><th scope="row">Par once (€)</th><td>160,037</td><td>207,635</td><td>241,380</td></tr>
+<tr class="res"><th scope="row">Exposition <i>v</i><sub>i</sub> (M€)</th><td>1 135,52</td><td>1 473,25</td><td>1 712,68</td></tr>
+</tbody></table></div>
+<p>L’exposition augmente d’une période à l’autre : plus la date est lointaine, plus le prix de l’or a pu s’éloigner de <i>K</i>.</p>
+<details><summary>Table de la loi normale donnée avec le sujet</summary><div class="tw"><table class="num norm"><caption>N(x) : on lit la ligne (0,7) puis la colonne (0,04) pour x = 0,74. Les six valeurs utiles à l’exercice sont en gras.</caption><thead><tr><th scope="col">x</th><th scope="col">0,00</th><th scope="col">0,01</th><th scope="col">0,02</th><th scope="col">0,03</th><th scope="col">0,04</th><th scope="col">0,05</th><th scope="col">0,06</th><th scope="col">0,07</th><th scope="col">0,08</th><th scope="col">0,09</th></tr></thead><tbody><tr><th scope="row">0,0</th><td>0,5000</td><td>0,5040</td><td>0,5080</td><td>0,5120</td><td>0,5160</td><td>0,5199</td><td>0,5239</td><td>0,5279</td><td>0,5319</td><td>0,5359</td></tr><tr><th scope="row">0,1</th><td>0,5398</td><td>0,5438</td><td>0,5478</td><td>0,5517</td><td>0,5557</td><td>0,5596</td><td class="u"><b>0,5636</b></td><td>0,5675</td><td>0,5714</td><td>0,5753</td></tr><tr><th scope="row">0,2</th><td>0,5793</td><td>0,5832</td><td>0,5871</td><td>0,5910</td><td>0,5948</td><td>0,5987</td><td>0,6026</td><td>0,6064</td><td class="u"><b>0,6103</b></td><td>0,6141</td></tr><tr><th scope="row">0,3</th><td>0,6179</td><td>0,6217</td><td>0,6255</td><td>0,6293</td><td>0,6331</td><td>0,6368</td><td>0,6406</td><td>0,6443</td><td>0,6480</td><td>0,6517</td></tr><tr><th scope="row">0,4</th><td>0,6554</td><td>0,6591</td><td>0,6628</td><td>0,6664</td><td class="u"><b>0,6700</b></td><td>0,6736</td><td>0,6772</td><td>0,6808</td><td>0,6844</td><td>0,6879</td></tr><tr><th scope="row">0,5</th><td class="u"><b>0,6915</b></td><td>0,6950</td><td>0,6985</td><td>0,7019</td><td>0,7054</td><td>0,7088</td><td>0,7123</td><td>0,7157</td><td>0,7190</td><td>0,7224</td></tr><tr><th scope="row">0,6</th><td>0,7257</td><td class="u"><b>0,7291</b></td><td>0,7324</td><td>0,7357</td><td>0,7389</td><td>0,7422</td><td>0,7454</td><td>0,7486</td><td>0,7517</td><td>0,7549</td></tr><tr><th scope="row">0,7</th><td>0,7580</td><td>0,7611</td><td>0,7642</td><td>0,7673</td><td class="u"><b>0,7704</b></td><td>0,7734</td><td>0,7764</td><td>0,7794</td><td>0,7823</td><td>0,7852</td></tr><tr><th scope="row">0,8</th><td>0,7881</td><td>0,7910</td><td>0,7939</td><td>0,7967</td><td>0,7995</td><td>0,8023</td><td>0,8051</td><td>0,8078</td><td>0,8106</td><td>0,8133</td></tr><tr><th scope="row">0,9</th><td>0,8159</td><td>0,8186</td><td>0,8212</td><td>0,8238</td><td>0,8264</td><td>0,8289</td><td>0,8315</td><td>0,8340</td><td>0,8365</td><td>0,8389</td></tr><tr><th scope="row">1,0</th><td>0,8413</td><td>0,8438</td><td>0,8461</td><td>0,8485</td><td>0,8508</td><td>0,8531</td><td>0,8554</td><td>0,8577</td><td>0,8599</td><td>0,8621</td></tr><tr><th scope="row">1,1</th><td>0,8643</td><td>0,8665</td><td>0,8686</td><td>0,8708</td><td>0,8729</td><td>0,8749</td><td>0,8770</td><td>0,8790</td><td>0,8810</td><td>0,8830</td></tr><tr><th scope="row">1,2</th><td>0,8849</td><td>0,8869</td><td>0,8888</td><td>0,8907</td><td>0,8925</td><td>0,8944</td><td>0,8962</td><td>0,8980</td><td>0,8997</td><td>0,9015</td></tr><tr><th scope="row">1,3</th><td>0,9032</td><td>0,9049</td><td>0,9066</td><td>0,9082</td><td>0,9099</td><td>0,9115</td><td>0,9131</td><td>0,9147</td><td>0,9162</td><td>0,9177</td></tr><tr><th scope="row">1,4</th><td>0,9192</td><td>0,9207</td><td>0,9222</td><td>0,9236</td><td>0,9251</td><td>0,9265</td><td>0,9279</td><td>0,9292</td><td>0,9306</td><td>0,9319</td></tr><tr><th scope="row">1,5</th><td>0,9332</td><td>0,9345</td><td>0,9357</td><td>0,9370</td><td>0,9382</td><td>0,9394</td><td>0,9406</td><td>0,9418</td><td>0,9429</td><td>0,9441</td></tr><tr><th scope="row">1,6</th><td>0,9452</td><td>0,9463</td><td>0,9474</td><td>0,9484</td><td>0,9495</td><td>0,9505</td><td>0,9515</td><td>0,9525</td><td>0,9535</td><td>0,9545</td></tr><tr><th scope="row">1,7</th><td>0,9554</td><td>0,9564</td><td>0,9573</td><td>0,9582</td><td>0,9591</td><td>0,9599</td><td>0,9608</td><td>0,9616</td><td>0,9625</td><td>0,9633</td></tr><tr><th scope="row">1,8</th><td>0,9641</td><td>0,9649</td><td>0,9656</td><td>0,9664</td><td>0,9671</td><td>0,9678</td><td>0,9686</td><td>0,9693</td><td>0,9699</td><td>0,9706</td></tr><tr><th scope="row">1,9</th><td>0,9713</td><td>0,9719</td><td>0,9726</td><td>0,9732</td><td>0,9738</td><td>0,9744</td><td>0,9750</td><td>0,9756</td><td>0,9761</td><td>0,9767</td></tr></tbody></table></div></details>
+<p class="note">Avec un tableur, sans arrondir <i>d</i><sub>1</sub> et <i>d</i><sub>2</sub> à deux décimales, on trouve 1 126, 1 475 et 1 732 M€. L’écart vient seulement de la lecture dans la table.</p>
+<p class="src">Dans le cours : <a class="sl" href="risque-de-credit.html#chapitre-5-page-21" target="_blank" rel="noopener">chapitre 5, slide 21</a> (pourquoi une option) · <a class="sl" href="risque-de-credit.html#chapitre-5-page-22" target="_blank" rel="noopener">chapitre 5, slide 22</a> (formules) · <a class="sl" href="risque-de-credit.html#chapitre-5-page-24" target="_blank" rel="noopener">chapitre 5, slide 24</a> (table) · <a class="sl" href="risque-de-credit.html#chapitre-5-page-31" target="_blank" rel="noopener">correction de l’exercice du cours</a></p>
+</div>
+</article>
+
+<article id="exercice-1-2">
+<div class="enonce"><p class="qt"><span>2. Que représente la CVA ? Calculer la CVA. Interpréter</span> <span class="pts">2 points</span></p></div>
+<div class="corr">
+<p><b>La CVA (Credit Value Adjustment) est l’espérance de perte en cas de défaillance de la contrepartie.</b> La banque en calcule une pour chacune de ses contreparties.</p>
+<div class="eq" role="math" aria-label="CVA égale somme de 1 moins R, fois q i, fois v i">CVA = Σ (1 − <i>R</i>) <i>q</i><sub>i</sub> <i>v</i><sub>i</sub></div>
+<p>À chaque période, on multiplie donc la part perdue en cas de défaut (1 − 0,35 = 0,65), la probabilité de défaut <i>q</i><sub>i</sub> et l’exposition <i>v</i><sub>i</sub>.</p>
+<div class="att"><p><b>Attention, il manque une donnée.</b> Le sujet demande trois expositions mais ne donne pas la probabilité de défaut de la 3ᵉ année. Voici les deux façons de répondre. Écrivez sur la copie celle que vous choisissez.</p></div>
+<div class="tw"><table class="num"><thead><tr><td></td><th scope="col">Données du sujet<br>(années 1 et 2)</th><th scope="col">Avec l’hypothèse<br><i>q</i><sub>3</sub> = 4 %</th></tr></thead><tbody>
+<tr><th scope="row"><i>q</i><sub>1</sub><i>v</i><sub>1</sub> = 0,025 × 1 135,52</th><td>28,388</td><td>28,388</td></tr>
+<tr><th scope="row"><i>q</i><sub>2</sub><i>v</i><sub>2</sub> = 0,0325 × 1 473,25</th><td>47,881</td><td>47,881</td></tr>
+<tr><th scope="row"><i>q</i><sub>3</sub><i>v</i><sub>3</sub> = 0,04 × 1 712,68</th><td>–</td><td>68,507</td></tr>
+<tr><th scope="row">Somme</th><td>76,269</td><td>144,776</td></tr>
+<tr class="res"><th scope="row">CVA = 0,65 × somme (M€)</th><td>49,57</td><td>94,10</td></tr>
+</tbody></table></div>
+<p class="note"><span class="hs">Hors slides</span> <i>q</i><sub>3</sub> = 4 % est une hypothèse : elle prolonge la hausse de 0,75 point entre <i>q</i><sub>1</sub> et <i>q</i><sub>2</sub>. Pour une autre valeur, chaque point de <i>q</i><sub>3</sub> ajoute 11,13 M€ à la CVA des années 1 et 2.</p>
+<p class="st">Interprétation</p>
+<p>Sur les deux premières années, la banque s’attend à perdre 49,57 M€ en moyenne à cause du risque de défaut de la compagnie minière (94,10 M€ si on ajoute la 3ᵉ année avec 4 %). C’est une moyenne : si le défaut arrive vraiment, la perte est bien plus grande, par exemple 0,65 × 1 135,52 = 738 M€ en période 1. Quand la CVA augmente, le résultat de la banque diminue.</p>
+<p class="src">Dans le cours : <a class="sl" href="risque-de-credit.html#chapitre-5-page-6" target="_blank" rel="noopener">chapitre 5, slide 6</a> (définition) · <a class="sl" href="risque-de-credit.html#chapitre-5-page-7" target="_blank" rel="noopener">chapitre 5, slide 7</a> (formule) · <a class="sl" href="risque-de-credit.html#chapitre-5-page-14" target="_blank" rel="noopener">chapitre 5, slide 14</a> (effet sur le résultat)</p>
+</div>
+</article>
+
+<article id="exercice-1-3">
+<div class="enonce"><p class="qt"><span>3. Calculer la valeur du contrat forward (en l’absence de défaut)</span> <span class="pts">1,5 point</span></p></div>
+<div class="corr">
+<p>On reprend la valeur du contrat, (<i>F</i><sub>t</sub> − <i>K</i>) e<sup>−r(T−t)</sup>, à la date d’aujourd’hui (<i>t</i> = 0), pour 8 millions d’onces :</p>
+<div class="eq" role="math" aria-label="f N D égale F zéro moins K, fois exponentielle de moins r T, fois 8"><i>f</i><sub>ND</sub> = (<i>F</i><sub>0</sub> − <i>K</i>) e<sup>−rT</sup> × 8</div>
+<p><i>f</i><sub>ND</sub> = (1 580 − 1 450) × 0,88692 × 8 = 130 × 0,88692 × 8 = <b>922,40 M€</b>.</p>
+<p>La banque achètera à 1 450 € un or qui se négocie aujourd’hui à 1 580 € à terme. Elle gagne 130 € par once, ramenés à leur valeur d’aujourd’hui.</p>
+<p class="src">Dans le cours : <a class="sl" href="risque-de-credit.html#chapitre-5-page-21" target="_blank" rel="noopener">chapitre 5, slide 21</a> (valeur du contrat) · <a class="sl" href="risque-de-credit.html#chapitre-5-page-32" target="_blank" rel="noopener">correction de l’exercice du cours</a></p>
+</div>
+</article>
+
+<article id="exercice-1-4">
+<div class="enonce"><p class="qt"><span>4. Que devient cette valeur une fois prise en compte la possibilité de défaut ?</span> <span class="pts">1 point</span></p></div>
+<div class="corr">
+<p>On retire la CVA de la valeur sans défaut :</p>
+<div class="eq" role="math" aria-label="f étoile égale f N D moins CVA"><i>f</i>* = <i>f</i><sub>ND</sub> − CVA</div>
+<div class="tw"><table class="num"><thead><tr><td></td><th scope="col">Données du sujet<br>(années 1 et 2)</th><th scope="col">Avec l’hypothèse<br><i>q</i><sub>3</sub> = 4 %</th></tr></thead><tbody>
+<tr><th scope="row">Valeur sans défaut <i>f</i><sub>ND</sub></th><td>922,397</td><td>922,397</td></tr>
+<tr><th scope="row">CVA</th><td>49,575</td><td>94,104</td></tr>
+<tr class="res"><th scope="row">Valeur avec défaut <i>f</i>* (M€)</th><td>872,82</td><td>828,29</td></tr>
+<tr><th scope="row">Baisse de la valeur</th><td>5,4 %</td><td>10,2 %</td></tr>
+</tbody></table></div>
+<p>Le contrat vaut moins, car la compagnie minière risque de ne pas tenir son engagement.</p>
+<p class="note">La formule complète du cours est <i>f</i><sub>ND</sub> − CVA + DVA. La DVA correspond au défaut de la banque elle-même. Le sujet ne donne rien à ce propos, on ne la compte donc pas.</p>
+<p class="src">Dans le cours : <a class="sl" href="risque-de-credit.html#chapitre-5-page-18" target="_blank" rel="noopener">chapitre 5, slide 18</a> (valeur moins CVA) · <a class="sl" href="risque-de-credit.html#chapitre-5-page-16" target="_blank" rel="noopener">chapitre 5, slide 16</a> (formule complète avec la DVA) · <a class="sl" href="risque-de-credit.html#chapitre-5-page-32" target="_blank" rel="noopener">correction de l’exercice du cours</a></p>
+</div>
+</article>
+</section>
+
+<section id="exercice-2"><h3>Exercice 2 <span class="pts">4 points</span></h3>
+<div class="enonce"><div class="tw"><table class="num pond"><caption>Risque pondéré en pourcentage du principal</caption><thead><tr><td></td><th scope="col">AAA à AA-</th><th scope="col">A+ à A-</th><th scope="col">BBB+ à BBB-</th><th scope="col">BB+ à BB-</th><th scope="col">B+ à B-</th><th scope="col">&lt; B-</th><th scope="col">Non noté</th></tr></thead><tbody>
+<tr><th scope="row">Pays</th><td>0</td><td>20</td><td>50</td><td>100</td><td>100</td><td>150</td><td>100</td></tr>
+<tr><th scope="row">Banques</th><td>20</td><td>50</td><td>50</td><td>100</td><td>100</td><td>150</td><td>50</td></tr>
+<tr><th scope="row">Entreprises</th><td>20</td><td>50</td><td>100</td><td>100</td><td>150</td><td>150</td><td>100</td></tr></tbody></table></div>
+<p>On suppose qu’une exposition de 218 millions d’euros est garantie par un collatéral d’une valeur de 98 millions d’euros. Le collatéral est composé de bonds émis par une entreprise notée AAA. La contrepartie est une banque notée BBB.</p></div>
+<p>C’est l’exercice du <a class="sl" href="risque-de-credit.html#chapitre-1-page-23" target="_blank" rel="noopener">chapitre 1, slide 23</a>, avec d’autres chiffres. Le « poids pondéré » du sujet est le RWA du cours : le montant de l’exposition une fois pondéré par le risque.</p>
+
+<article id="exercice-2-1">
+<div class="enonce"><p class="qt"><span>1. Définir l’approche simple et l’approche compréhensive</span> <span class="pts">1 point</span></p></div>
+<div class="corr">
+<p>Ce sont les deux façons de tenir compte d’une sûreté (le collatéral) dans le calcul des RWA. Une sûreté est un actif remis par l’emprunteur, que la banque peut vendre en cas de défaut.</p>
+<ul>
+<li><b>Approche simple.</b> On coupe l’exposition en deux. La partie couverte par la sûreté prend le poids de risque de la sûreté, avec un minimum de 20 %. La partie non couverte garde le poids de la contrepartie.</li>
+<li><b>Approche compréhensive.</b> On applique des décotes (haircuts) : l’exposition est ajustée à la hausse et la sûreté à la baisse. La différence donne l’exposition nette, que l’on pondère par le risque de la contrepartie.</li>
+</ul>
+<p class="src">Dans le cours : <a class="sl" href="risque-de-credit.html#chapitre-1-page-22" target="_blank" rel="noopener">chapitre 1, slide 22</a></p>
+</div>
+</article>
+
+<article id="exercice-2-2">
+<div class="enonce"><p class="qt"><span>2. Calculer le poids pondéré à l’aide de l’approche simple</span> <span class="pts">1,5 point</span></p></div>
+<div class="corr">
+<p>On lit d’abord les deux poids dans le tableau :</p>
+<ul>
+<li>la sûreté : entreprise notée AAA, ligne « Entreprises », colonne « AAA à AA- », soit 20 %. Le minimum de 20 % est respecté ;</li>
+<li>la contrepartie : banque notée BBB, ligne « Banques », colonne « BBB+ à BBB- », soit 50 %.</li>
+</ul>
+<div class="tw"><table class="num"><thead><tr><td></td><th scope="col">Montant (M€)</th><th scope="col">Poids</th><th scope="col">Pondéré (M€)</th></tr></thead><tbody>
+<tr><th scope="row">Partie couverte</th><td>98</td><td>20 %</td><td>19,6</td></tr>
+<tr><th scope="row">Partie non couverte (218 − 98)</th><td>120</td><td>50 %</td><td>60,0</td></tr>
+<tr class="res"><th scope="row">RWA</th><td>218</td><td></td><td>79,6</td></tr>
+</tbody></table></div>
+<p>RWA = 98 × 20 % + 120 × 50 % = 19,6 + 60 = <b>79,6 M€</b>.</p>
+<p class="src">Dans le cours : <a class="sl" href="risque-de-credit.html#chapitre-1-page-22" target="_blank" rel="noopener">chapitre 1, slide 22</a> (règle) · <a class="sl" href="risque-de-credit.html#chapitre-1-page-21" target="_blank" rel="noopener">chapitre 1, slide 21</a> (tableau) · <a class="sl" href="risque-de-credit.html#chapitre-1-page-43" target="_blank" rel="noopener">correction de l’exercice du cours</a></p>
+</div>
+</article>
+
+<article id="exercice-2-3">
+<div class="enonce"><p class="qt"><span>3. Calculer le poids pondéré à l’aide de l’approche compréhensive. On suppose un ajustement à la hausse de +8 % et à la baisse de −9,2 %</span> <span class="pts">1,5 point</span></p></div>
+<div class="corr">
+<ol>
+<li>Exposition ajustée à la hausse : 218 × 1,08 = 235,44 M€.</li>
+<li>Collatéral ajusté à la baisse : 98 × (1 − 0,092) = 88,984 M€.</li>
+<li>Exposition nette : 235,44 − 88,984 = 146,456 M€.</li>
+<li>On pondère par le poids de la contrepartie (50 %) : RWA = 146,456 × 50 % = <b>73,23 M€</b>.</li>
+</ol>
+<p>L’approche compréhensive donne ici un RWA plus faible (73,23 contre 79,6 M€), donc moins de capital à immobiliser. Sans collatéral, le RWA serait de 218 × 50 % = 109 M€ : la garantie réduit le risque pondéré dans les deux cas.</p>
+<p class="src">Dans le cours : <a class="sl" href="risque-de-credit.html#chapitre-1-page-22" target="_blank" rel="noopener">chapitre 1, slide 22</a> (règle) · <a class="sl" href="risque-de-credit.html#chapitre-1-page-43" target="_blank" rel="noopener">correction de l’exercice du cours</a></p>
+</div>
+</article>
+</section>
+</div></main>
+<script>
+/* Menu : replié sur téléphone, et question en cours mise en évidence. */
+(function () {
+  const aside = document.querySelector('aside');
+  const nav = aside.querySelector('nav');
+  const btn = aside.querySelector('.menu-toggle');
+  const page = document.querySelector('.page');
+  function setOpen(o) { aside.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); btn.textContent = o ? 'Fermer' : 'Questions'; }
+  btn.addEventListener('click', () => setOpen(!aside.classList.contains('open')));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  const liens = Array.from(nav.querySelectorAll('a[href^="#"]'));
+  const cibles = liens.map(a => document.getElementById(a.hash.slice(1)));
+  function situer() {
+    const haut = page.getBoundingClientRect().top + 40;
+    let n = -1;
+    cibles.forEach((c, i) => { if (c.getBoundingClientRect().top <= haut) n = i; });
+    if (page.scrollTop + page.clientHeight >= page.scrollHeight - 4) n = cibles.length - 1;
+    liens.forEach((a, i) => { if (i === n) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  }
+  page.addEventListener('scroll', situer, {passive: true});
+  window.addEventListener('resize', situer);
+  situer();
+})();
+</script>
+<script>
+(function(){if(location.protocol==="file:"){var a=document.querySelector(".site-switch a[data-eco]");if(a)a.setAttribute("href","cours-econometrie.html");}})();
+</script>
+<script>
+(function(){
+  var K="chrono-debut", t0=Date.now();
+  try{var v=sessionStorage.getItem(K); if(v&&!isNaN(+v)) t0=+v; else sessionStorage.setItem(K,String(t0));}catch(e){}
+  var el=document.getElementById("chrono");
+  function p(n){return (n<10?"0":"")+n;}
+  function tick(){var s=Math.max(0,Math.floor((Date.now()-t0)/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;
+    el.textContent="⏱ "+(h?h+":"+p(m):m)+":"+p(r);}
+  tick(); setInterval(tick,1000);
+})();
+</script>
+<script>(function(){var s=document.querySelector('.site-switch .subj');if(!s)return;var a=s.querySelector('[aria-current]');function m(){s.classList.toggle('l',s.scrollLeft>2);s.classList.toggle('r',s.scrollLeft+s.clientWidth<s.scrollWidth-2)}if(a&&s.scrollWidth>s.clientWidth){s.scrollLeft+=a.getBoundingClientRect().left-s.getBoundingClientRect().left-(s.clientWidth-a.offsetWidth)/2}m();s.addEventListener('scroll',m,{passive:true});window.addEventListener('resize',m)})();</script>
+
+<script>/* menu Options du bandeau */(function(){var d=document.querySelector('.site-switch .opt');if(!d)return;document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});window.addEventListener('blur',function(){d.open=false})})();</script>
+</body></html>
