@@ -286,8 +286,10 @@ main a.t:hover,main a.t[aria-expanded=true]{color:var(--accent);text-decoration-
 .fig .hlring{fill:none;stroke:var(--s2);stroke-width:2.5}
 .code{margin:18px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
 .code figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);font:600 13px system-ui,-apple-system,sans-serif;color:var(--muted)}
-#vba-as td code,#vba-as li code{font:13.5px/1.5 Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
-@media(min-width:821px){#vba-as .medium table{table-layout:auto}#vba-as .medium td code,#vba-as .medium td:first-child{white-space:nowrap}}
+:is(#vba-as,#vba-mc,#mc-eu,#mc-us,#mc-as) :is(td,li,p) code{font:13.5px/1.5 Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+@media(min-width:821px){:is(#vba-as,#mc-eu,#mc-us,#mc-as) .medium table{table-layout:auto}:is(#vba-as,#mc-eu,#mc-us,#mc-as) .medium :is(td code,td:first-child){white-space:nowrap}}
+:is(#vba-mc,#mc-eu,#mc-us,#mc-as) :is(p,li) code{white-space:nowrap}
+.code .new{background:var(--accent-soft);display:inline-block;min-width:100%;border-radius:2px}
 .code .copy{cursor:pointer;border:0;background:var(--accent-soft);color:var(--accent);font:600 13px system-ui,-apple-system,sans-serif;padding:6px 12px;border-radius:6px;min-height:32px}
 .code .copy:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .code pre{margin:0;padding:14px 16px;overflow:auto;font:13px/1.6 Menlo,Consolas,"Courier New",monospace;color:var(--ink);tab-size:4}
@@ -333,7 +335,7 @@ main a.t:hover,main a.t[aria-expanded=true]{color:var(--accent);text-decoration-
 <noscript><style>.menu-btn,.site-switch button,.chrono,.gloss-tools{display:none!important}@media(max-width:820px){nav{position:static;display:block}nav>a,nav .sub{display:block}nav .brand{margin-bottom:16px}}</style></noscript>
 </head><body>
 <div class="site-switch" role="navigation" aria-label="Choisir le cours"><span class="subj"><a href="index.html" data-eco>Économétrie</a><a href="gestion-des-risques.html">Gestion des risques</a><a href="analyse-des-donnees.html">Analyse des données</a><a href="modelisation-financiere.html" aria-current="page">Modélisation financière</a></span><details class="opt"><summary>Options<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary><div class="opt-menu"><a href="risque-de-credit.html">Risque de crédit</a><a href="actions-et-obligations.html">Actions et obligations</a><a href="fiscalite-des-produits-financiers.html">Fiscalité des produits financiers</a></div></details><span class="chrono" id="chrono" role="timer" aria-label="Temps passé sur le site">⏱ 0:00</span><button id="theme" type="button" aria-label="Changer le thème"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path/></svg></button></div>
-<div class="layout"><nav aria-label="Sommaire"><h1 class="brand"><a href="#options">Modélisation financière</a></h1><button class="menu-btn" type="button" aria-expanded="false">Sommaire</button><a href="#options" data-main aria-controls="sub-options">I · Les options</a><div class="sub" id="sub-options"><a href="#opt-def">Définition et vocabulaire</a><a href="#opt-carac">Strike, prime, échéance</a><a href="#opt-eu-us">Européenne ou américaine</a><a href="#opt-payoff">Payoff et gain net</a></div><a href="#binomial" data-main aria-controls="sub-binomial">II · Le modèle binomial</a><div class="sub" id="sub-binomial"><a href="#bin-but">À quoi sert-il ?</a><a href="#bin-idee">Deux scénarios par période</a><a href="#bin-param">Les paramètres</a><a href="#bin-rn">La probabilité risque-neutre</a><a href="#bin-arbre">Étape 1 · L’arbre des prix</a><a href="#bin-payoff">Étape 2 · Les payoffs</a><a href="#bin-retro">Étape 3 · La rétropropagation</a></div><a href="#europeenne" data-main aria-controls="sub-europeenne">III · L’option européenne</a><div class="sub" id="sub-europeenne"><a href="#eu-methode">La méthode</a><a href="#eu-call">Exemple : le call</a><a href="#eu-put">Exemple : le put</a></div><a href="#americaine" data-main aria-controls="sub-americaine">IV · L’option américaine</a><div class="sub" id="sub-americaine"><a href="#us-principe">Un arbre de décision</a><a href="#us-call">Le call : jamais exercé en avance</a><a href="#us-put">Le put : l’exercice anticipé</a><a href="#us-recap">Récapitulatif</a></div><a href="#vba" data-main aria-controls="sub-vba">V · Programmation VBA</a><div class="sub" id="sub-vba"><a href="#vba-utiliser">Utiliser les macros</a><a href="#vba-eu">Code : option européenne</a><a href="#vba-us">Code : option américaine</a><a href="#vba-as">Code : option asiatique</a><a href="#vba-test">Vérifier ses calculs</a></div><a href="#plus-loin" data-main aria-controls="sub-plus-loin">VI · Pour aller plus loin</a><div class="sub" id="sub-plus-loin"><a href="#pl-delta">Le delta et la couverture</a><a href="#pl-parite">La parité call-put</a><a href="#pl-bs">Vers Black-Scholes</a></div><a href="#revision" data-main aria-controls="sub-revision">Révisions</a><div class="sub" id="sub-revision"><a href="#rev-formules">Formules essentielles</a><a href="#rev-erreurs">Les erreurs à éviter</a><a href="#rev-questions">Questions de révision</a></div><a href="#dico" data-main>Dictionnaire</a><div class="nav-extra">Options européennes et américaines · modèle binomial CRR · VBA</div></nav><main>
+<div class="layout"><nav aria-label="Sommaire"><h1 class="brand"><a href="#options">Modélisation financière</a></h1><button class="menu-btn" type="button" aria-expanded="false">Sommaire</button><a href="#options" data-main aria-controls="sub-options">I · Les options</a><div class="sub" id="sub-options"><a href="#opt-def">Définition et vocabulaire</a><a href="#opt-carac">Strike, prime, échéance</a><a href="#opt-eu-us">Européenne ou américaine</a><a href="#opt-payoff">Payoff et gain net</a></div><a href="#binomial" data-main aria-controls="sub-binomial">II · Le modèle binomial</a><div class="sub" id="sub-binomial"><a href="#bin-but">À quoi sert-il ?</a><a href="#bin-idee">Deux scénarios par période</a><a href="#bin-param">Les paramètres</a><a href="#bin-rn">La probabilité risque-neutre</a><a href="#bin-arbre">Étape 1 · L’arbre des prix</a><a href="#bin-payoff">Étape 2 · Les payoffs</a><a href="#bin-retro">Étape 3 · La rétropropagation</a></div><a href="#europeenne" data-main aria-controls="sub-europeenne">III · L’option européenne</a><div class="sub" id="sub-europeenne"><a href="#eu-methode">La méthode</a><a href="#eu-call">Exemple : le call</a><a href="#eu-put">Exemple : le put</a></div><a href="#americaine" data-main aria-controls="sub-americaine">IV · L’option américaine</a><div class="sub" id="sub-americaine"><a href="#us-principe">Un arbre de décision</a><a href="#us-call">Le call : jamais exercé en avance</a><a href="#us-put">Le put : l’exercice anticipé</a><a href="#us-recap">Récapitulatif</a></div><a href="#vba" data-main aria-controls="sub-vba">V · Programmation VBA</a><div class="sub" id="sub-vba"><a href="#vba-utiliser">Utiliser les macros</a><a href="#vba-eu">Code : option européenne</a><a href="#vba-us">Code : option américaine</a><a href="#vba-as">Code : option asiatique</a><a href="#vba-mc">Monte-Carlo : le principe</a><a href="#mc-eu">Monte-Carlo : européenne</a><a href="#mc-us">Monte-Carlo : américaine</a><a href="#mc-as">Monte-Carlo : asiatique</a><a href="#vba-test">Vérifier ses calculs</a></div><a href="#plus-loin" data-main aria-controls="sub-plus-loin">VI · Pour aller plus loin</a><div class="sub" id="sub-plus-loin"><a href="#pl-delta">Le delta et la couverture</a><a href="#pl-parite">La parité call-put</a><a href="#pl-bs">Vers Black-Scholes</a></div><a href="#revision" data-main aria-controls="sub-revision">Révisions</a><div class="sub" id="sub-revision"><a href="#rev-formules">Formules essentielles</a><a href="#rev-erreurs">Les erreurs à éviter</a><a href="#rev-questions">Questions de révision</a></div><a href="#dico" data-main>Dictionnaire</a><div class="nav-extra">Options européennes, américaines et asiatiques · modèle binomial CRR · VBA · Monte-Carlo</div></nav><main>
 <article class="part" id="options"><div class="chapter">Partie I</div><h2>Les options : rappels</h2>
 <p class="lead">Une <a class="t" href="#g-option" data-g="option" aria-haspopup="dialog">option</a> est un droit : celui d’acheter ou de vendre un actif à un prix fixé d’avance. Avant de calculer son prix, il faut savoir qui paie quoi et ce que l’option rapporte à l’échéance.</p>
 <div class="cards"><a class="card" href="#opt-payoff"><b>Le call<span aria-hidden="true">→</span></b>Le droit d’<strong>acheter</strong>. Il rapporte quand le prix du sous-jacent monte au-dessus du strike.</a><a class="card" href="#opt-payoff"><b>Le put<span aria-hidden="true">→</span></b>Le droit de <strong>vendre</strong>. Il rapporte quand le prix du sous-jacent descend sous le strike.</a></div>
@@ -547,7 +549,7 @@ main a.t:hover,main a.t[aria-expanded=true]{color:var(--accent);text-decoration-
 <article class="part" id="vba"><div class="chapter">Partie V</div><h2>Programmation VBA</h2>
 <p class="lead">À la main, on fait 2 ou 3 périodes. Pour un prix précis, il en faut des centaines : on programme le modèle en <a class="t" href="#g-vba" data-g="vba" aria-haspopup="dialog">VBA</a>, le langage d’Excel. Le code suit exactement les trois étapes du cours.</p>
 <section id="vba-utiliser"><h2>1. Utiliser les macros dans Excel</h2>
-<ol><li>Dans Excel, ouvrir l’éditeur VBA avec <strong>Alt + F11</strong> (sur Mac : Outils › Macros › Éditeur Visual Basic).</li><li>Dans l’onglet Développeur, insérer un <strong>bouton</strong> (contrôle ActiveX) sur la feuille. Excel lui donne un nom comme CommandButton4.</li><li>Renommer le bouton : clic droit › Propriétés, ligne <strong>(Name)</strong>. Écrire <strong>Europeenne</strong>, <strong>Americaine</strong> ou <strong>Asiatique</strong> selon l’option, sans accent.</li><li>Double-cliquer sur le bouton, effacer les deux lignes déjà écrites par Excel (Private Sub… et End Sub), puis coller le code de la <a class="t" href="#g-macro" data-g="macro" aria-haspopup="dialog">macro</a>. Le nom de la procédure (Europeenne_Click, Americaine_Click ou Asiatique_Click) doit correspondre à celui du bouton.</li><li>Quitter le mode Création, cliquer sur le bouton, puis taper les paramètres dans les fenêtres <a class="t" href="#g-inputbox" data-g="inputbox" aria-haspopup="dialog">InputBox</a>.</li></ol>
+<ol><li>Dans Excel, ouvrir l’éditeur VBA avec <strong>Alt + F11</strong> (sur Mac : Outils › Macros › Éditeur Visual Basic).</li><li>Dans l’onglet Développeur, insérer un <strong>bouton</strong> (contrôle ActiveX) sur la feuille. Excel lui donne un nom comme CommandButton4.</li><li>Renommer le bouton : clic droit › Propriétés, ligne <strong>(Name)</strong>. Écrire <strong>Europeenne</strong>, <strong>Americaine</strong> ou <strong>Asiatique</strong> selon l’option, sans accent. Pour les versions Monte-Carlo, ajouter MC à la fin, par exemple <strong>EuropeenneMC</strong>.</li><li>Double-cliquer sur le bouton, effacer les deux lignes déjà écrites par Excel (Private Sub… et End Sub), puis coller le code de la <a class="t" href="#g-macro" data-g="macro" aria-haspopup="dialog">macro</a>. Le nom de la procédure doit être celui du bouton suivi de _Click, par exemple Europeenne_Click.</li><li>Quitter le mode Création, cliquer sur le bouton, puis taper les paramètres dans les fenêtres <a class="t" href="#g-inputbox" data-g="inputbox" aria-haspopup="dialog">InputBox</a>.</li></ol>
 <p class="def"><strong>Taux et volatilité en décimal</strong> : 0,05 pour 5 %, et non 5. Dans un Excel en français, tapez une <strong>virgule</strong> (0,05) : CDbl lit les nombres selon la langue de l’ordinateur.</p>
 <div class="tw medium"><table>
 <thead><tr><th scope="col">Dans le cours</th><th scope="col">Dans le code</th></tr></thead><tbody>
@@ -860,7 +862,332 @@ p = (<span class="f">Exp</span>(r * deltat) - d) / (u - d)
 <div class="simple"><p><strong>Deux points à connaître.</strong> Le nombre de chemins double à chaque période : 1 024 pour N = 10, plus d’un million pour N = 20. C’est pourquoi le code refuse N &gt; 20. Ici, la moyenne porte sur les N prix qui suivent le départ. Si votre énoncé compte aussi le prix de départ, écrivez Somme = S au début et Moyenne = Somme / (N + 1).</p></div>
 </section>
 
-<section id="vba-test"><h2>5. Vérifier ses calculs</h2>
+<section id="vba-mc"><h2>5. La méthode de Monte-Carlo</h2>
+<p>L’arbre calcule le prix à partir de <strong>tous</strong> les chemins possibles. La méthode de <a class="t" href="#g-monte-carlo" data-g="monte-carlo" aria-haspopup="dialog">Monte-Carlo</a> en tire un grand nombre <strong>au hasard</strong>, puis fait la moyenne de ce que l’option rapporte.</p>
+<ol><li><strong>Tirer un chemin.</strong> À chaque période, le prix monte avec la probabilité p, sinon il baisse. En VBA, on écrit <code>If <a class="t" href="#g-rnd" data-g="rnd" aria-haspopup="dialog">Rnd</a> &lt; p Then</code> : Rnd donne un nombre au hasard entre 0 et 1.</li><li><strong>Calculer le payoff</strong> de ce chemin.</li><li><strong>Recommencer</strong> Nb fois, par exemple 10 000.</li><li><strong>Faire la moyenne</strong> des payoffs et l’<a class="t" href="#g-actualiser" data-g="actualiser" aria-haspopup="dialog">actualiser</a>.</li></ol>
+<p class="eq">Prix ≈ e<sup>−rT</sup> × moyenne des payoffs simulés</p>
+<p>Cette formule vaut pour l’européenne et l’asiatique. L’américaine demande une étape de plus, expliquée dans sa partie.</p>
+<h3>Le résultat change à chaque lancement</h3>
+<p>C’est normal, puisque les chemins sont tirés au hasard. Avec l’exemple de la page (S = 100, K = 100, T = 2, r = 0,05, sigma = 0,182322, N = 2) et 10 000 simulations, 95 % des lancements tombent dans ces intervalles :</p>
+<div class="tw num"><table>
+<thead><tr><th scope="col">Option</th><th scope="col">Arbre (exact)</th><th scope="col">Monte-Carlo</th></tr></thead><tbody>
+<tr><td data-label="Option">Call européen</td><td data-label="Arbre (exact)">14,07</td><td data-label="Monte-Carlo">13,70 à 14,44</td></tr>
+<tr><td data-label="Option">Put européen</td><td data-label="Arbre (exact)">4,55</td><td data-label="Monte-Carlo">4,35 à 4,75</td></tr>
+<tr><td data-label="Option">Call américain</td><td data-label="Arbre (exact)">14,07</td><td data-label="Monte-Carlo">13,70 à 14,44</td></tr>
+<tr><td data-label="Option">Put américain</td><td data-label="Arbre (exact)">6,43</td><td data-label="Monte-Carlo">6,27 à 6,59</td></tr>
+<tr><td data-label="Option">Call asiatique</td><td data-label="Arbre (exact)">12,41</td><td data-label="Monte-Carlo">12,16 à 12,66</td></tr>
+<tr><td data-label="Option">Put asiatique</td><td data-label="Arbre (exact)">5,33</td><td data-label="Monte-Carlo">5,18 à 5,49</td></tr>
+</tbody></table></div>
+<p class="def"><strong>Plus Nb est grand, plus le résultat est précis.</strong> Pour diviser l’erreur par 2, il faut 4 fois plus de simulations.</p>
+<h3>Et si votre cours utilise la loi normale ?</h3>
+<p>Beaucoup de cours tirent les prix avec une loi normale, et non avec les hausses et baisses de l’arbre. Dans les codes européen et asiatique, il suffit de remplacer les cinq lignes de <code>If Rnd &lt; p Then</code> à <code>End If</code> par celles-ci :</p>
+<figure class="code" id="code-normale"><figcaption><span>VBA · Tirage avec la loi normale</span><button type="button" class="copy" aria-label="Copier le code">Copier</button></figcaption><pre><code>Prix_sous_jacent = Prix_sous_jacent * _
+    <span class="f">Exp</span>((r - sigma ^ <span class="n">2</span> / <span class="n">2</span>) * deltat + _
+    sigma * <span class="f">Sqr</span>(deltat) * <span class="f">WorksheetFunction</span>.<span class="f">NormSInv</span>(<span class="f">Rnd</span>))</code></pre></figure>
+<p>Le prix européen se rapproche alors de celui de <a class="t" href="#g-black-scholes" data-g="black-scholes" aria-haspopup="dialog">Black-Scholes</a> : 15,25 € pour le call de l’exemple, au lieu des 14,07 € de l’arbre à 2 périodes. Le code américain, lui, ne marche pas avec ce tirage, car il a besoin des nœuds de l’arbre.</p>
+</section>
+
+<section id="mc-eu"><h2>6. Monte-Carlo : l’option européenne</h2>
+<p>Le bloc 3 tire les chemins au hasard, et le bloc 4 devient <strong>une seule ligne</strong> : il n’y a plus d’arbre à remonter.</p>
+<figure class="code" id="code-mc-eu"><figcaption><span>VBA · Monte-Carlo, option européenne</span><button type="button" class="copy" aria-label="Copier le code">Copier</button></figcaption><pre><code><span class="new"><span class="k">Private</span> <span class="k">Sub</span> EuropeenneMC_Click()</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 1. SAISIE DES PARAMETRES</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="k">Dim</span> S <span class="k">As</span> <span class="k">Double</span>, K <span class="k">As</span> <span class="k">Double</span>, T <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> r <span class="k">As</span> <span class="k">Double</span>, sigma <span class="k">As</span> <span class="k">Double</span>
+<span class="new"><span class="k">Dim</span> N <span class="k">As</span> <span class="k">Integer</span>, i <span class="k">As</span> <span class="k">Long</span>, j <span class="k">As</span> <span class="k">Integer</span></span>
+<span class="k">Dim</span> Type_option <span class="k">As</span> <span class="k">String</span>
+<span class="k">Dim</span> deltat <span class="k">As</span> <span class="k">Double</span>, u <span class="k">As</span> <span class="k">Double</span>, d <span class="k">As</span> <span class="k">Double</span>, p <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> Prix_sous_jacent <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> prix_options() <span class="k">As</span> <span class="k">Double</span>
+<span class="new"><span class="k">Dim</span> Nb <span class="k">As</span> <span class="k">Long</span>, Total <span class="k">As</span> <span class="k">Double</span>, Prix_option <span class="k">As</span> <span class="k">Double</span></span>
+
+S = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Prix du sous-jacent&quot;</span>))
+K = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Prix d&#x27;exercice (strike)&quot;</span>))
+T = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Echeance en annees&quot;</span>))
+r = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Taux sans risque (ex. 0,05 pour 5 %)&quot;</span>))
+sigma = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Volatilite (ex. 0,2 pour 20 %)&quot;</span>))
+N = <span class="f">CInt</span>(<span class="f">InputBox</span>(<span class="s">&quot;Nombre de periodes&quot;</span>))
+<span class="new">Nb = <span class="f">CLng</span>(<span class="f">InputBox</span>(<span class="s">&quot;Nombre de simulations (ex. 10000)&quot;</span>))</span>
+Type_option = <span class="f">UCase</span>(<span class="f">InputBox</span>(<span class="s">&quot;Type d&#x27;option : CALL ou PUT&quot;</span>))
+
+<span class="k">If</span> Type_option &lt;&gt; <span class="s">&quot;CALL&quot;</span> <span class="k">And</span> Type_option &lt;&gt; <span class="s">&quot;PUT&quot;</span> <span class="k">Then</span>
+    <span class="f">MsgBox</span> <span class="s">&quot;Type d&#x27;option incorrect&quot;</span>
+    <span class="k">Exit</span> <span class="k">Sub</span>
+<span class="k">End</span> <span class="k">If</span>
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 2. CALCUL DES PARAMETRES CRR</span>
+<span class="c">&#x27;-----------------------------------------</span>
+deltat = T / N
+u = <span class="f">Exp</span>(sigma * <span class="f">Sqr</span>(deltat))
+d = <span class="n">1</span> / u
+p = (<span class="f">Exp</span>(r * deltat) - d) / (u - d)
+
+<span class="k">If</span> p &lt;= <span class="n">0</span> <span class="k">Or</span> p &gt;= <span class="n">1</span> <span class="k">Then</span>
+    <span class="f">MsgBox</span> <span class="s">&quot;Parametres incoherents : p doit etre entre 0 et 1&quot;</span>
+    <span class="k">Exit</span> <span class="k">Sub</span>
+<span class="k">End</span> <span class="k">If</span>
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="new"><span class="c">&#x27; 3. SIMULATIONS ET PAYOFFS A MATURITE</span></span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="new"><span class="k">Randomize</span></span>
+<span class="new">Total = <span class="n">0</span></span>
+<span class="new"><span class="k">ReDim</span> prix_options(<span class="n">1</span> <span class="k">To</span> Nb)</span>
+<span class="new"><span class="k">For</span> i = <span class="n">1</span> <span class="k">To</span> Nb</span>
+<span class="new">    <span class="c">&#x27; Chemin i, tire au hasard : hausse avec la probabilite p</span></span>
+<span class="new">    Prix_sous_jacent = S</span>
+<span class="new">    <span class="k">For</span> j = <span class="n">1</span> <span class="k">To</span> N</span>
+<span class="new">        <span class="k">If</span> <span class="f">Rnd</span> &lt; p <span class="k">Then</span></span>
+<span class="new">            Prix_sous_jacent = Prix_sous_jacent * u</span>
+<span class="new">        <span class="k">Else</span></span>
+<span class="new">            Prix_sous_jacent = Prix_sous_jacent * d</span>
+<span class="new">        <span class="k">End</span> <span class="k">If</span></span>
+<span class="new">    <span class="k">Next</span> j</span>
+
+    <span class="k">If</span> Type_option = <span class="s">&quot;CALL&quot;</span> <span class="k">Then</span>
+        prix_options(i) = <span class="f">WorksheetFunction</span>.<span class="f">Max</span>(Prix_sous_jacent - K, <span class="n">0</span>)
+    <span class="k">Else</span>
+        prix_options(i) = <span class="f">WorksheetFunction</span>.<span class="f">Max</span>(K - Prix_sous_jacent, <span class="n">0</span>)
+    <span class="k">End</span> <span class="k">If</span>
+<span class="new">    Total = Total + prix_options(i)</span>
+<span class="k">Next</span> i
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="new"><span class="c">&#x27; 4. MOYENNE ACTUALISEE DES PAYOFFS</span></span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="new">Prix_option = <span class="f">Exp</span>(-r * T) * Total / Nb</span>
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 5. AFFICHAGE DU RESULTAT</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="new"><span class="f">MsgBox</span> <span class="s">&quot;Le prix de l&#x27;option europeenne (Monte-Carlo) est : &quot;</span> &amp; _</span>
+<span class="new">    <span class="f">Format</span>(Prix_option, <span class="s">&quot;0.0000&quot;</span>)</span>
+<span class="k">End</span> <span class="k">Sub</span></code></pre></figure>
+<p class="muted">Surligné : ce qui change par rapport au code avec l’arbre.</p>
+<h3>Ce qui change par rapport à l’arbre</h3>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Bloc</th><th scope="col">Arbre</th><th scope="col">Monte-Carlo</th></tr></thead><tbody>
+<tr><td data-label="Bloc">1. Saisie</td><td data-label="Arbre"><code>i As Integer</code></td><td data-label="Monte-Carlo"><code>i As Long</code>, et on demande aussi Nb, le nombre de simulations.</td></tr>
+<tr><td data-label="Bloc">3. Nombre de cases</td><td data-label="Arbre"><code>N + 1</code></td><td data-label="Monte-Carlo"><code>Nb</code></td></tr>
+<tr><td data-label="Bloc">3. Prix final</td><td data-label="Arbre">Une formule avec les puissances de u et d</td><td data-label="Monte-Carlo">Une boucle qui tire une hausse ou une baisse à chaque période</td></tr>
+<tr><td data-label="Bloc">4. Prix</td><td data-label="Arbre">Rétropropagation</td><td data-label="Monte-Carlo"><code>Exp(-r * T) * Total / Nb</code></td></tr>
+</tbody></table></div>
+<p>La ligne <code>Randomize</code> change les tirages d’un lancement à l’autre. Sans elle, Excel reprend la même suite de nombres à chaque ouverture.</p>
+</section>
+
+<section id="mc-us"><h2>7. Monte-Carlo : l’option américaine</h2>
+<p>Ici, la moyenne des payoffs finaux ne suffit pas : à chaque date, il faut savoir s’il vaut mieux <strong>exercer ou attendre</strong>. On garde donc la <a class="t" href="#g-retropropagation" data-g="retropropagation" aria-haspopup="dialog">rétropropagation</a> du code américain.</p>
+<p>Une seule idée change. Dans l’arbre, la <a class="t" href="#g-continuation" data-g="continuation" aria-haspopup="dialog">valeur de continuation</a> se calcule avec p et 1 − p. Ici, c’est la <strong>moyenne des chemins simulés qui passent par le même nœud</strong>. Les étapes b, c et d restent les mêmes.</p>
+<figure class="code" id="code-mc-us"><figcaption><span>VBA · Monte-Carlo, option américaine</span><button type="button" class="copy" aria-label="Copier le code">Copier</button></figcaption><pre><code><span class="new"><span class="k">Private</span> <span class="k">Sub</span> AmericaineMC_Click()</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 1. SAISIE DES PARAMETRES</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="k">Dim</span> S <span class="k">As</span> <span class="k">Double</span>, K <span class="k">As</span> <span class="k">Double</span>, T <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> r <span class="k">As</span> <span class="k">Double</span>, sigma <span class="k">As</span> <span class="k">Double</span>
+<span class="new"><span class="k">Dim</span> N <span class="k">As</span> <span class="k">Integer</span>, i <span class="k">As</span> <span class="k">Long</span>, j <span class="k">As</span> <span class="k">Integer</span></span>
+<span class="k">Dim</span> Type_option <span class="k">As</span> <span class="k">String</span>
+<span class="k">Dim</span> deltat <span class="k">As</span> <span class="k">Double</span>, u <span class="k">As</span> <span class="k">Double</span>, d <span class="k">As</span> <span class="k">Double</span>, p <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> Prix_sous_jacent <span class="k">As</span> <span class="k">Double</span>, Exercice <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> prix_options() <span class="k">As</span> <span class="k">Double</span>
+<span class="new"><span class="k">Dim</span> Nb <span class="k">As</span> <span class="k">Long</span>, Noeud <span class="k">As</span> <span class="k">Integer</span></span>
+<span class="new"><span class="k">Dim</span> Baisses() <span class="k">As</span> <span class="k">Integer</span>, Total() <span class="k">As</span> <span class="k">Double</span>, Nombre() <span class="k">As</span> <span class="k">Long</span></span>
+
+S = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Prix du sous-jacent&quot;</span>))
+K = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Prix d&#x27;exercice (strike)&quot;</span>))
+T = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Echeance en annees&quot;</span>))
+r = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Taux sans risque (ex. 0,05 pour 5 %)&quot;</span>))
+sigma = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Volatilite (ex. 0,2 pour 20 %)&quot;</span>))
+N = <span class="f">CInt</span>(<span class="f">InputBox</span>(<span class="s">&quot;Nombre de periodes&quot;</span>))
+<span class="new">Nb = <span class="f">CLng</span>(<span class="f">InputBox</span>(<span class="s">&quot;Nombre de simulations (ex. 10000)&quot;</span>))</span>
+Type_option = <span class="f">UCase</span>(<span class="f">InputBox</span>(<span class="s">&quot;Type d&#x27;option : CALL ou PUT&quot;</span>))
+
+<span class="k">If</span> Type_option &lt;&gt; <span class="s">&quot;CALL&quot;</span> <span class="k">And</span> Type_option &lt;&gt; <span class="s">&quot;PUT&quot;</span> <span class="k">Then</span>
+    <span class="f">MsgBox</span> <span class="s">&quot;Type d&#x27;option incorrect&quot;</span>
+    <span class="k">Exit</span> <span class="k">Sub</span>
+<span class="k">End</span> <span class="k">If</span>
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 2. CALCUL DES PARAMETRES CRR</span>
+<span class="c">&#x27;-----------------------------------------</span>
+deltat = T / N
+u = <span class="f">Exp</span>(sigma * <span class="f">Sqr</span>(deltat))
+d = <span class="n">1</span> / u
+p = (<span class="f">Exp</span>(r * deltat) - d) / (u - d)
+
+<span class="k">If</span> p &lt;= <span class="n">0</span> <span class="k">Or</span> p &gt;= <span class="n">1</span> <span class="k">Then</span>
+    <span class="f">MsgBox</span> <span class="s">&quot;Parametres incoherents : p doit etre entre 0 et 1&quot;</span>
+    <span class="k">Exit</span> <span class="k">Sub</span>
+<span class="k">End</span> <span class="k">If</span>
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="new"><span class="c">&#x27; 3. SIMULATIONS ET PAYOFFS A MATURITE</span></span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="new"><span class="k">Randomize</span></span>
+<span class="new"><span class="k">ReDim</span> Baisses(<span class="n">1</span> <span class="k">To</span> Nb, <span class="n">0</span> <span class="k">To</span> N)</span>
+<span class="new"><span class="k">ReDim</span> prix_options(<span class="n">1</span> <span class="k">To</span> Nb)</span>
+<span class="new"><span class="k">For</span> i = <span class="n">1</span> <span class="k">To</span> Nb</span>
+<span class="new">    <span class="c">&#x27; Chemin i, tire au hasard : on note son nombre de baisses a chaque date</span></span>
+<span class="new">    Prix_sous_jacent = S</span>
+<span class="new">    <span class="k">For</span> j = <span class="n">1</span> <span class="k">To</span> N</span>
+<span class="new">        <span class="k">If</span> <span class="f">Rnd</span> &lt; p <span class="k">Then</span></span>
+<span class="new">            Prix_sous_jacent = Prix_sous_jacent * u</span>
+<span class="new">            Baisses(i, j) = Baisses(i, j - <span class="n">1</span>)</span>
+<span class="new">        <span class="k">Else</span></span>
+<span class="new">            Prix_sous_jacent = Prix_sous_jacent * d</span>
+<span class="new">            Baisses(i, j) = Baisses(i, j - <span class="n">1</span>) + <span class="n">1</span></span>
+<span class="new">        <span class="k">End</span> <span class="k">If</span></span>
+<span class="new">    <span class="k">Next</span> j</span>
+
+    <span class="k">If</span> Type_option = <span class="s">&quot;CALL&quot;</span> <span class="k">Then</span>
+        prix_options(i) = <span class="f">WorksheetFunction</span>.<span class="f">Max</span>(Prix_sous_jacent - K, <span class="n">0</span>)
+    <span class="k">Else</span>
+        prix_options(i) = <span class="f">WorksheetFunction</span>.<span class="f">Max</span>(K - Prix_sous_jacent, <span class="n">0</span>)
+    <span class="k">End</span> <span class="k">If</span>
+<span class="k">Next</span> i
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 4. RETROPROPAGATION AVEC EXERCICE ANTICIPE</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="new"><span class="k">For</span> j = N - <span class="n">1</span> <span class="k">To</span> <span class="n">0</span> <span class="k">Step</span> -<span class="n">1</span></span>
+<span class="new">    <span class="c">&#x27; On regroupe les chemins qui passent par le meme noeud</span></span>
+<span class="new">    <span class="k">ReDim</span> Total(<span class="n">0</span> <span class="k">To</span> N)</span>
+<span class="new">    <span class="k">ReDim</span> Nombre(<span class="n">0</span> <span class="k">To</span> N)</span>
+<span class="new">    <span class="k">For</span> i = <span class="n">1</span> <span class="k">To</span> Nb</span>
+<span class="new">        Noeud = Baisses(i, j)</span>
+<span class="new">        Total(Noeud) = Total(Noeud) + prix_options(i)</span>
+<span class="new">        Nombre(Noeud) = Nombre(Noeud) + <span class="n">1</span></span>
+<span class="new">    <span class="k">Next</span> i</span>
+
+<span class="new">    <span class="k">For</span> i = <span class="n">1</span> <span class="k">To</span> Nb</span>
+<span class="new">        Noeud = Baisses(i, j)</span>
+
+<span class="new">        <span class="c">&#x27; a) Valeur de continuation : moyenne actualisee du noeud</span></span>
+<span class="new">        prix_options(i) = <span class="f">Exp</span>(-r * deltat) * Total(Noeud) / Nombre(Noeud)</span>
+
+<span class="new">        <span class="c">&#x27; b) Prix du sous-jacent a ce noeud : (j - Noeud) hausses, Noeud baisses</span></span>
+<span class="new">        Prix_sous_jacent = S * u ^ (j - Noeud) * d ^ Noeud</span>
+
+        <span class="c">&#x27; c) Payoff d&#x27;un exercice immediat</span>
+        <span class="k">If</span> Type_option = <span class="s">&quot;CALL&quot;</span> <span class="k">Then</span>
+            Exercice = <span class="f">WorksheetFunction</span>.<span class="f">Max</span>(Prix_sous_jacent - K, <span class="n">0</span>)
+        <span class="k">Else</span>
+            Exercice = <span class="f">WorksheetFunction</span>.<span class="f">Max</span>(K - Prix_sous_jacent, <span class="n">0</span>)
+        <span class="k">End</span> <span class="k">If</span>
+
+        <span class="c">&#x27; d) On garde la meilleure decision</span>
+        prix_options(i) = <span class="f">WorksheetFunction</span>.<span class="f">Max</span>(prix_options(i), Exercice)
+    <span class="k">Next</span> i
+<span class="k">Next</span> j
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 5. AFFICHAGE DU RESULTAT</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="new"><span class="f">MsgBox</span> <span class="s">&quot;Le prix de l&#x27;option americaine (Monte-Carlo) est : &quot;</span> &amp; _</span>
+    <span class="f">Format</span>(prix_options(<span class="n">1</span>), <span class="s">&quot;0.0000&quot;</span>)
+<span class="k">End</span> <span class="k">Sub</span></code></pre></figure>
+<p class="muted">Surligné : ce qui change par rapport au code avec l’arbre.</p>
+<h3>Comment le code retrouve les nœuds</h3>
+<ol><li><code>Baisses(i, j)</code> contient le nombre de baisses du chemin i à la date j. Deux chemins qui ont autant de baisses à la même date sont au <strong>même nœud</strong>.</li><li><code>Total(Noeud)</code> additionne les valeurs des chemins de ce nœud, et <code>Nombre(Noeud)</code> les compte.</li><li>La valeur de continuation est donc e<sup>−rΔt</sup> × Total / Nombre.</li><li>À la date 0, tous les chemins sont au même nœud : <code>prix_options(1)</code> contient le prix.</li></ol>
+<div class="simple"><p><strong>À savoir.</strong> Pour une américaine, l’arbre reste plus simple, plus rapide et exact. Ce code sert surtout à comprendre l’idée : avec Monte-Carlo, il faut <strong>estimer la valeur de continuation</strong> avant de décider.</p></div>
+</section>
+
+<section id="mc-as"><h2>8. Monte-Carlo : l’option asiatique</h2>
+<p>C’est le cas où Monte-Carlo est le plus utile. Le code est plus simple qu’avec l’arbre : plus de variable Chemin, et <strong>plus de limite à 20 périodes</strong>.</p>
+<figure class="code" id="code-mc-as"><figcaption><span>VBA · Monte-Carlo, option asiatique</span><button type="button" class="copy" aria-label="Copier le code">Copier</button></figcaption><pre><code><span class="new"><span class="k">Private</span> <span class="k">Sub</span> AsiatiqueMC_Click()</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 1. SAISIE DES PARAMETRES</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="k">Dim</span> S <span class="k">As</span> <span class="k">Double</span>, K <span class="k">As</span> <span class="k">Double</span>, T <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> r <span class="k">As</span> <span class="k">Double</span>, sigma <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> N <span class="k">As</span> <span class="k">Integer</span>, i <span class="k">As</span> <span class="k">Long</span>, j <span class="k">As</span> <span class="k">Integer</span>
+<span class="k">Dim</span> Type_option <span class="k">As</span> <span class="k">String</span>
+<span class="k">Dim</span> deltat <span class="k">As</span> <span class="k">Double</span>, u <span class="k">As</span> <span class="k">Double</span>, d <span class="k">As</span> <span class="k">Double</span>, p <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> Prix_sous_jacent <span class="k">As</span> <span class="k">Double</span>
+<span class="new"><span class="k">Dim</span> Somme <span class="k">As</span> <span class="k">Double</span>, Moyenne <span class="k">As</span> <span class="k">Double</span></span>
+<span class="k">Dim</span> prix_options() <span class="k">As</span> <span class="k">Double</span>
+<span class="new"><span class="k">Dim</span> Nb <span class="k">As</span> <span class="k">Long</span>, Total <span class="k">As</span> <span class="k">Double</span>, Prix_option <span class="k">As</span> <span class="k">Double</span></span>
+
+S = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Prix du sous-jacent&quot;</span>))
+K = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Prix d&#x27;exercice (strike)&quot;</span>))
+T = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Echeance en annees&quot;</span>))
+r = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Taux sans risque (ex. 0,05 pour 5 %)&quot;</span>))
+sigma = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Volatilite (ex. 0,2 pour 20 %)&quot;</span>))
+<span class="new">N = <span class="f">CInt</span>(<span class="f">InputBox</span>(<span class="s">&quot;Nombre de periodes&quot;</span>))</span>
+<span class="new">Nb = <span class="f">CLng</span>(<span class="f">InputBox</span>(<span class="s">&quot;Nombre de simulations (ex. 10000)&quot;</span>))</span>
+Type_option = <span class="f">UCase</span>(<span class="f">InputBox</span>(<span class="s">&quot;Type d&#x27;option : CALL ou PUT&quot;</span>))
+
+<span class="k">If</span> Type_option &lt;&gt; <span class="s">&quot;CALL&quot;</span> <span class="k">And</span> Type_option &lt;&gt; <span class="s">&quot;PUT&quot;</span> <span class="k">Then</span>
+    <span class="f">MsgBox</span> <span class="s">&quot;Type d&#x27;option incorrect&quot;</span>
+    <span class="k">Exit</span> <span class="k">Sub</span>
+<span class="k">End</span> <span class="k">If</span>
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 2. CALCUL DES PARAMETRES CRR</span>
+<span class="c">&#x27;-----------------------------------------</span>
+deltat = T / N
+u = <span class="f">Exp</span>(sigma * <span class="f">Sqr</span>(deltat))
+d = <span class="n">1</span> / u
+p = (<span class="f">Exp</span>(r * deltat) - d) / (u - d)
+
+<span class="k">If</span> p &lt;= <span class="n">0</span> <span class="k">Or</span> p &gt;= <span class="n">1</span> <span class="k">Then</span>
+    <span class="f">MsgBox</span> <span class="s">&quot;Parametres incoherents : p doit etre entre 0 et 1&quot;</span>
+    <span class="k">Exit</span> <span class="k">Sub</span>
+<span class="k">End</span> <span class="k">If</span>
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="new"><span class="c">&#x27; 3. SIMULATIONS, MOYENNES ET PAYOFFS</span></span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="new"><span class="k">Randomize</span></span>
+<span class="new">Total = <span class="n">0</span></span>
+<span class="new"><span class="k">ReDim</span> prix_options(<span class="n">1</span> <span class="k">To</span> Nb)</span>
+<span class="new"><span class="k">For</span> i = <span class="n">1</span> <span class="k">To</span> Nb</span>
+<span class="new">    <span class="c">&#x27; a) Chemin i, tire au hasard : hausse avec la probabilite p</span></span>
+    Prix_sous_jacent = S
+    Somme = <span class="n">0</span>
+    <span class="k">For</span> j = <span class="n">1</span> <span class="k">To</span> N
+<span class="new">        <span class="k">If</span> <span class="f">Rnd</span> &lt; p <span class="k">Then</span></span>
+            Prix_sous_jacent = Prix_sous_jacent * u
+        <span class="k">Else</span>
+            Prix_sous_jacent = Prix_sous_jacent * d
+        <span class="k">End</span> <span class="k">If</span>
+        Somme = Somme + Prix_sous_jacent
+    <span class="k">Next</span> j
+    Moyenne = Somme / N
+
+    <span class="c">&#x27; b) Payoff : la moyenne remplace le prix final</span>
+    <span class="k">If</span> Type_option = <span class="s">&quot;CALL&quot;</span> <span class="k">Then</span>
+        prix_options(i) = <span class="f">WorksheetFunction</span>.<span class="f">Max</span>(Moyenne - K, <span class="n">0</span>)
+    <span class="k">Else</span>
+        prix_options(i) = <span class="f">WorksheetFunction</span>.<span class="f">Max</span>(K - Moyenne, <span class="n">0</span>)
+    <span class="k">End</span> <span class="k">If</span>
+<span class="new">    Total = Total + prix_options(i)</span>
+<span class="k">Next</span> i
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="new"><span class="c">&#x27; 4. MOYENNE ACTUALISEE DES PAYOFFS</span></span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="new">Prix_option = <span class="f">Exp</span>(-r * T) * Total / Nb</span>
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 5. AFFICHAGE DU RESULTAT</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="new"><span class="f">MsgBox</span> <span class="s">&quot;Le prix de l&#x27;option asiatique (Monte-Carlo) est : &quot;</span> &amp; _</span>
+<span class="new">    <span class="f">Format</span>(Prix_option, <span class="s">&quot;0.0000&quot;</span>)</span>
+<span class="k">End</span> <span class="k">Sub</span></code></pre></figure>
+<p class="muted">Surligné : ce qui change par rapport au code avec l’arbre.</p>
+<h3>Ce qui change par rapport à l’arbre</h3>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Bloc</th><th scope="col">Arbre</th><th scope="col">Monte-Carlo</th></tr></thead><tbody>
+<tr><td data-label="Bloc">3. Nombre de chemins</td><td data-label="Arbre"><code>2 ^ N</code></td><td data-label="Monte-Carlo"><code>Nb</code></td></tr>
+<tr><td data-label="Bloc">3. Hausse ou baisse</td><td data-label="Arbre"><code>If Chemin Mod 2 = 0 Then</code></td><td data-label="Monte-Carlo"><code>If Rnd &lt; p Then</code></td></tr>
+<tr><td data-label="Bloc">4. Prix</td><td data-label="Arbre">Rétropropagation</td><td data-label="Monte-Carlo"><code>Exp(-r * T) * Total / Nb</code></td></tr>
+</tbody></table></div>
+<p class="def"><strong>À retenir.</strong> Les codes Monte-Carlo de l’européenne et de l’asiatique sont presque les mêmes. L’asiatique ajoute seulement <code>Somme</code> et <code>Moyenne</code>, et le payoff utilise <code>Moyenne</code> au lieu de <code>Prix_sous_jacent</code>.</p>
+</section>
+
+<section id="vba-test"><h2>9. Vérifier ses calculs</h2>
 <p>Pour contrôler un exercice ou le résultat d’une macro, ce calculateur fait la même chose que le code VBA, pour l’option européenne et l’option américaine. Jusqu’à 5 périodes, il dessine aussi l’arbre.</p>
 <div class="lab calc" id="calc" hidden>
 <h3>Calculateur binomial</h3><p class="muted">Le même calcul que les macros VBA. Avec les valeurs ci-dessous, vous devez retrouver 14,0652 (call), 4,5489 (put européen) et 6,4307 (put américain).</p>
@@ -1012,6 +1339,7 @@ p = (<span class="f">Exp</span>(r * deltat) - d) / (u - d)
 <div class="letter" aria-hidden="true">M</div>
 <div class="entry" id="g-macro"><dt>Macro</dt><dd id="gd-macro">Programme VBA que l’on lance dans Excel, par exemple en cliquant sur un bouton. Ici, une procédure Sub … End Sub.</dd></div>
 <div class="entry" id="g-binomial"><dt>Modèle binomial</dt><dd id="gd-binomial">Modèle de calcul du prix d’une option. À chaque période, le prix du sous-jacent ne peut que monter (×u) ou baisser (×d) ; on obtient un arbre de tous les prix possibles, que l’on remonte pour trouver le prix de l’option aujourd’hui.</dd></div>
+<div class="entry" id="g-monte-carlo"><dt>Monte-Carlo</dt><dd id="gd-monte-carlo">Méthode qui estime un prix en simulant un grand nombre de scénarios au hasard, puis en faisant la moyenne des résultats. Plus il y a de simulations, plus le résultat est précis.</dd></div>
 <div class="entry" id="g-msgbox"><dt>MsgBox</dt><dd id="gd-msgbox">Fonction VBA qui affiche un message dans une fenêtre, ici le prix de l’option.</dd></div>
 <div class="letter" aria-hidden="true">N</div>
 <div class="entry" id="g-noeud"><dt>Nœud</dt><dd id="gd-noeud">Un point de l’arbre : un prix possible du sous-jacent à une date donnée. Chaque nœud a deux successeurs, la hausse et la baisse.</dd></div>
@@ -1030,6 +1358,7 @@ p = (<span class="f">Exp</span>(r * deltat) - d) / (u - d)
 <div class="entry" id="g-put"><dt>Put</dt><dd id="gd-put">Option de vente : le droit de vendre le sous-jacent au prix d’exercice K. Elle rapporte quand le prix du sous-jacent descend sous K.</dd></div>
 <div class="letter" aria-hidden="true">R</div>
 <div class="entry" id="g-retropropagation"><dt>Rétropropagation</dt><dd id="gd-retropropagation">Backward induction : on part des payoffs à l’échéance et on remonte l’arbre de droite à gauche, nœud par nœud, jusqu’au prix d’aujourd’hui.</dd></div>
+<div class="entry" id="g-rnd"><dt>Rnd</dt><dd id="gd-rnd">Fonction VBA qui donne un nombre au hasard entre 0 et 1. La probabilité que Rnd soit plus petit que p est justement p. On écrit Randomize avant, pour que les tirages changent à chaque lancement.</dd></div>
 <div class="letter" aria-hidden="true">S</div>
 <div class="entry" id="g-short"><dt>Short</dt><dd id="gd-short">Position du vendeur. Short call : on a vendu un call. Le vendeur encaisse la prime et doit respecter le contrat si l’acheteur exerce.</dd></div>
 <div class="entry" id="g-sous-jacent"><dt>Sous-jacent</dt><dd id="gd-sous-jacent">L’actif sur lequel porte l’option : une action, de l’or, un indice… Son prix est noté S (S₀ aujourd’hui, Sₜ à la date t).</dd></div>
