@@ -286,6 +286,8 @@ main a.t:hover,main a.t[aria-expanded=true]{color:var(--accent);text-decoration-
 .fig .hlring{fill:none;stroke:var(--s2);stroke-width:2.5}
 .code{margin:18px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
 .code figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);font:600 13px system-ui,-apple-system,sans-serif;color:var(--muted)}
+#vba-as td code,#vba-as li code{font:13.5px/1.5 Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+@media(min-width:821px){#vba-as .medium table{table-layout:auto}#vba-as .medium td code,#vba-as .medium td:first-child{white-space:nowrap}}
 .code .copy{cursor:pointer;border:0;background:var(--accent-soft);color:var(--accent);font:600 13px system-ui,-apple-system,sans-serif;padding:6px 12px;border-radius:6px;min-height:32px}
 .code .copy:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .code pre{margin:0;padding:14px 16px;overflow:auto;font:13px/1.6 Menlo,Consolas,"Courier New",monospace;color:var(--ink);tab-size:4}
@@ -331,7 +333,7 @@ main a.t:hover,main a.t[aria-expanded=true]{color:var(--accent);text-decoration-
 <noscript><style>.menu-btn,.site-switch button,.chrono,.gloss-tools{display:none!important}@media(max-width:820px){nav{position:static;display:block}nav>a,nav .sub{display:block}nav .brand{margin-bottom:16px}}</style></noscript>
 </head><body>
 <div class="site-switch" role="navigation" aria-label="Choisir le cours"><span class="subj"><a href="index.html" data-eco>Économétrie</a><a href="gestion-des-risques.html">Gestion des risques</a><a href="analyse-des-donnees.html">Analyse des données</a><a href="modelisation-financiere.html" aria-current="page">Modélisation financière</a></span><details class="opt"><summary>Options<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary><div class="opt-menu"><a href="risque-de-credit.html">Risque de crédit</a><a href="actions-et-obligations.html">Actions et obligations</a><a href="fiscalite-des-produits-financiers.html">Fiscalité des produits financiers</a></div></details><span class="chrono" id="chrono" role="timer" aria-label="Temps passé sur le site">⏱ 0:00</span><button id="theme" type="button" aria-label="Changer le thème"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path/></svg></button></div>
-<div class="layout"><nav aria-label="Sommaire"><h1 class="brand"><a href="#options">Modélisation financière</a></h1><button class="menu-btn" type="button" aria-expanded="false">Sommaire</button><a href="#options" data-main aria-controls="sub-options">I · Les options</a><div class="sub" id="sub-options"><a href="#opt-def">Définition et vocabulaire</a><a href="#opt-carac">Strike, prime, échéance</a><a href="#opt-eu-us">Européenne ou américaine</a><a href="#opt-payoff">Payoff et gain net</a></div><a href="#binomial" data-main aria-controls="sub-binomial">II · Le modèle binomial</a><div class="sub" id="sub-binomial"><a href="#bin-but">À quoi sert-il ?</a><a href="#bin-idee">Deux scénarios par période</a><a href="#bin-param">Les paramètres</a><a href="#bin-rn">La probabilité risque-neutre</a><a href="#bin-arbre">Étape 1 · L’arbre des prix</a><a href="#bin-payoff">Étape 2 · Les payoffs</a><a href="#bin-retro">Étape 3 · La rétropropagation</a></div><a href="#europeenne" data-main aria-controls="sub-europeenne">III · L’option européenne</a><div class="sub" id="sub-europeenne"><a href="#eu-methode">La méthode</a><a href="#eu-call">Exemple : le call</a><a href="#eu-put">Exemple : le put</a></div><a href="#americaine" data-main aria-controls="sub-americaine">IV · L’option américaine</a><div class="sub" id="sub-americaine"><a href="#us-principe">Un arbre de décision</a><a href="#us-call">Le call : jamais exercé en avance</a><a href="#us-put">Le put : l’exercice anticipé</a><a href="#us-recap">Récapitulatif</a></div><a href="#vba" data-main aria-controls="sub-vba">V · Programmation VBA</a><div class="sub" id="sub-vba"><a href="#vba-utiliser">Utiliser les macros</a><a href="#vba-eu">Code : option européenne</a><a href="#vba-us">Code : option américaine</a><a href="#vba-test">Vérifier ses calculs</a></div><a href="#plus-loin" data-main aria-controls="sub-plus-loin">VI · Pour aller plus loin</a><div class="sub" id="sub-plus-loin"><a href="#pl-delta">Le delta et la couverture</a><a href="#pl-parite">La parité call-put</a><a href="#pl-bs">Vers Black-Scholes</a></div><a href="#revision" data-main aria-controls="sub-revision">Révisions</a><div class="sub" id="sub-revision"><a href="#rev-formules">Formules essentielles</a><a href="#rev-erreurs">Les erreurs à éviter</a><a href="#rev-questions">Questions de révision</a></div><a href="#dico" data-main>Dictionnaire</a><div class="nav-extra">Options européennes et américaines · modèle binomial CRR · VBA</div></nav><main>
+<div class="layout"><nav aria-label="Sommaire"><h1 class="brand"><a href="#options">Modélisation financière</a></h1><button class="menu-btn" type="button" aria-expanded="false">Sommaire</button><a href="#options" data-main aria-controls="sub-options">I · Les options</a><div class="sub" id="sub-options"><a href="#opt-def">Définition et vocabulaire</a><a href="#opt-carac">Strike, prime, échéance</a><a href="#opt-eu-us">Européenne ou américaine</a><a href="#opt-payoff">Payoff et gain net</a></div><a href="#binomial" data-main aria-controls="sub-binomial">II · Le modèle binomial</a><div class="sub" id="sub-binomial"><a href="#bin-but">À quoi sert-il ?</a><a href="#bin-idee">Deux scénarios par période</a><a href="#bin-param">Les paramètres</a><a href="#bin-rn">La probabilité risque-neutre</a><a href="#bin-arbre">Étape 1 · L’arbre des prix</a><a href="#bin-payoff">Étape 2 · Les payoffs</a><a href="#bin-retro">Étape 3 · La rétropropagation</a></div><a href="#europeenne" data-main aria-controls="sub-europeenne">III · L’option européenne</a><div class="sub" id="sub-europeenne"><a href="#eu-methode">La méthode</a><a href="#eu-call">Exemple : le call</a><a href="#eu-put">Exemple : le put</a></div><a href="#americaine" data-main aria-controls="sub-americaine">IV · L’option américaine</a><div class="sub" id="sub-americaine"><a href="#us-principe">Un arbre de décision</a><a href="#us-call">Le call : jamais exercé en avance</a><a href="#us-put">Le put : l’exercice anticipé</a><a href="#us-recap">Récapitulatif</a></div><a href="#vba" data-main aria-controls="sub-vba">V · Programmation VBA</a><div class="sub" id="sub-vba"><a href="#vba-utiliser">Utiliser les macros</a><a href="#vba-eu">Code : option européenne</a><a href="#vba-us">Code : option américaine</a><a href="#vba-as">Code : option asiatique</a><a href="#vba-test">Vérifier ses calculs</a></div><a href="#plus-loin" data-main aria-controls="sub-plus-loin">VI · Pour aller plus loin</a><div class="sub" id="sub-plus-loin"><a href="#pl-delta">Le delta et la couverture</a><a href="#pl-parite">La parité call-put</a><a href="#pl-bs">Vers Black-Scholes</a></div><a href="#revision" data-main aria-controls="sub-revision">Révisions</a><div class="sub" id="sub-revision"><a href="#rev-formules">Formules essentielles</a><a href="#rev-erreurs">Les erreurs à éviter</a><a href="#rev-questions">Questions de révision</a></div><a href="#dico" data-main>Dictionnaire</a><div class="nav-extra">Options européennes et américaines · modèle binomial CRR · VBA</div></nav><main>
 <article class="part" id="options"><div class="chapter">Partie I</div><h2>Les options : rappels</h2>
 <p class="lead">Une <a class="t" href="#g-option" data-g="option" aria-haspopup="dialog">option</a> est un droit : celui d’acheter ou de vendre un actif à un prix fixé d’avance. Avant de calculer son prix, il faut savoir qui paie quoi et ce que l’option rapporte à l’échéance.</p>
 <div class="cards"><a class="card" href="#opt-payoff"><b>Le call<span aria-hidden="true">→</span></b>Le droit d’<strong>acheter</strong>. Il rapporte quand le prix du sous-jacent monte au-dessus du strike.</a><a class="card" href="#opt-payoff"><b>Le put<span aria-hidden="true">→</span></b>Le droit de <strong>vendre</strong>. Il rapporte quand le prix du sous-jacent descend sous le strike.</a></div>
@@ -545,7 +547,7 @@ main a.t:hover,main a.t[aria-expanded=true]{color:var(--accent);text-decoration-
 <article class="part" id="vba"><div class="chapter">Partie V</div><h2>Programmation VBA</h2>
 <p class="lead">À la main, on fait 2 ou 3 périodes. Pour un prix précis, il en faut des centaines : on programme le modèle en <a class="t" href="#g-vba" data-g="vba" aria-haspopup="dialog">VBA</a>, le langage d’Excel. Le code suit exactement les trois étapes du cours.</p>
 <section id="vba-utiliser"><h2>1. Utiliser les macros dans Excel</h2>
-<ol><li>Dans Excel, ouvrir l’éditeur VBA avec <strong>Alt + F11</strong> (sur Mac : Outils › Macros › Éditeur Visual Basic).</li><li>Dans l’onglet Développeur, insérer un <strong>bouton</strong> (contrôle ActiveX) sur la feuille. Excel lui donne un nom comme CommandButton4.</li><li>Renommer le bouton : clic droit › Propriétés, ligne <strong>(Name)</strong>. Écrire <strong>Europeenne</strong> pour l’option européenne ou <strong>Americaine</strong> pour l’option américaine, sans accent.</li><li>Double-cliquer sur le bouton, effacer les deux lignes déjà écrites par Excel (Private Sub… et End Sub), puis coller le code de la <a class="t" href="#g-macro" data-g="macro" aria-haspopup="dialog">macro</a>. Le nom de la procédure (Europeenne_Click ou Americaine_Click) doit correspondre à celui du bouton.</li><li>Quitter le mode Création, cliquer sur le bouton, puis taper les paramètres dans les fenêtres <a class="t" href="#g-inputbox" data-g="inputbox" aria-haspopup="dialog">InputBox</a>.</li></ol>
+<ol><li>Dans Excel, ouvrir l’éditeur VBA avec <strong>Alt + F11</strong> (sur Mac : Outils › Macros › Éditeur Visual Basic).</li><li>Dans l’onglet Développeur, insérer un <strong>bouton</strong> (contrôle ActiveX) sur la feuille. Excel lui donne un nom comme CommandButton4.</li><li>Renommer le bouton : clic droit › Propriétés, ligne <strong>(Name)</strong>. Écrire <strong>Europeenne</strong>, <strong>Americaine</strong> ou <strong>Asiatique</strong> selon l’option, sans accent.</li><li>Double-cliquer sur le bouton, effacer les deux lignes déjà écrites par Excel (Private Sub… et End Sub), puis coller le code de la <a class="t" href="#g-macro" data-g="macro" aria-haspopup="dialog">macro</a>. Le nom de la procédure (Europeenne_Click, Americaine_Click ou Asiatique_Click) doit correspondre à celui du bouton.</li><li>Quitter le mode Création, cliquer sur le bouton, puis taper les paramètres dans les fenêtres <a class="t" href="#g-inputbox" data-g="inputbox" aria-haspopup="dialog">InputBox</a>.</li></ol>
 <p class="def"><strong>Taux et volatilité en décimal</strong> : 0,05 pour 5 %, et non 5. Dans un Excel en français, tapez une <strong>virgule</strong> (0,05) : CDbl lit les nombres selon la langue de l’ordinateur.</p>
 <div class="tw medium"><table>
 <thead><tr><th scope="col">Dans le cours</th><th scope="col">Dans le code</th></tr></thead><tbody>
@@ -741,7 +743,124 @@ p = (<span class="f">Exp</span>(r * deltat) - d) / (u - d)
 <p class="muted">Put américain de la page : on retrouve l’exercice anticipé au nœud 83,33 €.</p>
 </section>
 
-<section id="vba-test"><h2>4. Vérifier ses calculs</h2>
+<section id="vba-as"><h2>4. Le code de l’option asiatique</h2>
+<p>Une <a class="t" href="#g-asiatique" data-g="asiatique" aria-haspopup="dialog">option asiatique</a> s’exerce à l’échéance, comme une européenne. La différence est dans le <a class="t" href="#g-payoff" data-g="payoff" aria-haspopup="dialog">payoff</a> : on utilise la <strong>moyenne des prix</strong> du sous-jacent pendant la vie de l’option, et non le prix final.</p>
+<p class="eq">Payoff du call = max(Moyenne − K ; 0)<br>Payoff du put = max(K − Moyenne ; 0)</p>
+<p>On garde les cinq blocs de l’option européenne. Seuls les <strong>blocs 3 et 4</strong> changent vraiment.</p>
+<figure class="code" id="code-as"><figcaption><span>VBA · Option asiatique</span><button type="button" class="copy" aria-label="Copier le code">Copier</button></figcaption><pre><code><span class="k">Private</span> <span class="k">Sub</span> Asiatique_Click()
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 1. SAISIE DES PARAMETRES (presque identique)</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="k">Dim</span> S <span class="k">As</span> <span class="k">Double</span>, K <span class="k">As</span> <span class="k">Double</span>, T <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> r <span class="k">As</span> <span class="k">Double</span>, sigma <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> N <span class="k">As</span> <span class="k">Integer</span>, i <span class="k">As</span> <span class="k">Long</span>, j <span class="k">As</span> <span class="k">Integer</span>
+<span class="k">Dim</span> Type_option <span class="k">As</span> <span class="k">String</span>
+<span class="k">Dim</span> deltat <span class="k">As</span> <span class="k">Double</span>, u <span class="k">As</span> <span class="k">Double</span>, d <span class="k">As</span> <span class="k">Double</span>, p <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> Prix_sous_jacent <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> Chemin <span class="k">As</span> <span class="k">Long</span>, Somme <span class="k">As</span> <span class="k">Double</span>, Moyenne <span class="k">As</span> <span class="k">Double</span>
+<span class="k">Dim</span> prix_options() <span class="k">As</span> <span class="k">Double</span>
+
+S = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Prix du sous-jacent&quot;</span>))
+K = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Prix d&#x27;exercice (strike)&quot;</span>))
+T = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Echeance en annees&quot;</span>))
+r = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Taux sans risque (ex. 0,05 pour 5 %)&quot;</span>))
+sigma = <span class="f">CDbl</span>(<span class="f">InputBox</span>(<span class="s">&quot;Volatilite (ex. 0,2 pour 20 %)&quot;</span>))
+N = <span class="f">CInt</span>(<span class="f">InputBox</span>(<span class="s">&quot;Nombre de periodes (20 maximum)&quot;</span>))
+Type_option = <span class="f">UCase</span>(<span class="f">InputBox</span>(<span class="s">&quot;Type d&#x27;option : CALL ou PUT&quot;</span>))
+
+<span class="k">If</span> Type_option &lt;&gt; <span class="s">&quot;CALL&quot;</span> <span class="k">And</span> Type_option &lt;&gt; <span class="s">&quot;PUT&quot;</span> <span class="k">Then</span>
+    <span class="f">MsgBox</span> <span class="s">&quot;Type d&#x27;option incorrect&quot;</span>
+    <span class="k">Exit</span> <span class="k">Sub</span>
+<span class="k">End</span> <span class="k">If</span>
+
+<span class="k">If</span> N &gt; <span class="n">20</span> <span class="k">Then</span>
+    <span class="f">MsgBox</span> <span class="s">&quot;Trop de chemins : 20 periodes maximum&quot;</span>
+    <span class="k">Exit</span> <span class="k">Sub</span>
+<span class="k">End</span> <span class="k">If</span>
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 2. CALCUL DES PARAMETRES CRR (identique)</span>
+<span class="c">&#x27;-----------------------------------------</span>
+deltat = T / N
+u = <span class="f">Exp</span>(sigma * <span class="f">Sqr</span>(deltat))
+d = <span class="n">1</span> / u
+p = (<span class="f">Exp</span>(r * deltat) - d) / (u - d)
+
+<span class="k">If</span> p &lt;= <span class="n">0</span> <span class="k">Or</span> p &gt;= <span class="n">1</span> <span class="k">Then</span>
+    <span class="f">MsgBox</span> <span class="s">&quot;Parametres incoherents : p doit etre entre 0 et 1&quot;</span>
+    <span class="k">Exit</span> <span class="k">Sub</span>
+<span class="k">End</span> <span class="k">If</span>
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 3. MOYENNES ET PAYOFFS A MATURITE</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="k">ReDim</span> prix_options(<span class="n">1</span> <span class="k">To</span> <span class="n">2</span> ^ N)
+<span class="k">For</span> i = <span class="n">1</span> <span class="k">To</span> <span class="n">2</span> ^ N
+    <span class="c">&#x27; a) On suit le chemin i : pair = hausse, impair = baisse</span>
+    Prix_sous_jacent = S
+    Somme = <span class="n">0</span>
+    Chemin = i - <span class="n">1</span>
+    <span class="k">For</span> j = <span class="n">1</span> <span class="k">To</span> N
+        <span class="k">If</span> Chemin <span class="k">Mod</span> <span class="n">2</span> = <span class="n">0</span> <span class="k">Then</span>
+            Prix_sous_jacent = Prix_sous_jacent * u
+        <span class="k">Else</span>
+            Prix_sous_jacent = Prix_sous_jacent * d
+        <span class="k">End</span> <span class="k">If</span>
+        Somme = Somme + Prix_sous_jacent
+        Chemin = Chemin \ <span class="n">2</span>
+    <span class="k">Next</span> j
+    Moyenne = Somme / N
+
+    <span class="c">&#x27; b) Payoff : la moyenne remplace le prix final</span>
+    <span class="k">If</span> Type_option = <span class="s">&quot;CALL&quot;</span> <span class="k">Then</span>
+        prix_options(i) = <span class="f">WorksheetFunction</span>.<span class="f">Max</span>(Moyenne - K, <span class="n">0</span>)
+    <span class="k">Else</span>
+        prix_options(i) = <span class="f">WorksheetFunction</span>.<span class="f">Max</span>(K - Moyenne, <span class="n">0</span>)
+    <span class="k">End</span> <span class="k">If</span>
+<span class="k">Next</span> i
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 4. RETROPROPAGATION</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="k">For</span> j = N <span class="k">To</span> <span class="n">1</span> <span class="k">Step</span> -<span class="n">1</span>
+    <span class="k">For</span> i = <span class="n">1</span> <span class="k">To</span> <span class="n">2</span> ^ (j - <span class="n">1</span>)
+        prix_options(i) = <span class="f">Exp</span>(-r * deltat) * _
+            (p * prix_options(i) + (<span class="n">1</span> - p) * prix_options(i + <span class="n">2</span> ^ (j - <span class="n">1</span>)))
+    <span class="k">Next</span> i
+<span class="k">Next</span> j
+
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="c">&#x27; 5. AFFICHAGE DU RESULTAT</span>
+<span class="c">&#x27;-----------------------------------------</span>
+<span class="f">MsgBox</span> <span class="s">&quot;Le prix de l&#x27;option asiatique est : &quot;</span> &amp; _
+    <span class="f">Format</span>(prix_options(<span class="n">1</span>), <span class="s">&quot;0.0000&quot;</span>)
+<span class="k">End</span> <span class="k">Sub</span></code></pre></figure>
+<h3>Pourquoi suivre chaque chemin ?</h3>
+<p>Dans l’arbre, « hausse puis baisse » et « baisse puis hausse » arrivent au même prix final, 100 €. Mais la moyenne n’est pas la même : 110 € dans un cas, 91,67 € dans l’autre. On ne peut donc plus regrouper ces chemins dans un seul nœud. Il faut une case par chemin, soit <strong>2<sup>N</sup> cases</strong> au lieu de N + 1.</p>
+<p>Avec l’exemple de la page (N = 2, call) :</p>
+<div class="tw num scroll"><table>
+<thead><tr><th scope="col">i</th><th scope="col">Chemin</th><th scope="col">Prix</th><th scope="col">Moyenne</th><th scope="col">Payoff</th></tr></thead><tbody>
+<tr><td data-label="i">1</td><td data-label="Chemin">hausse, hausse</td><td data-label="Prix">120 ; 144</td><td data-label="Moyenne">132</td><td data-label="Payoff">32</td></tr>
+<tr><td data-label="i">2</td><td data-label="Chemin">baisse, hausse</td><td data-label="Prix">83,33 ; 100</td><td data-label="Moyenne">91,67</td><td data-label="Payoff">0</td></tr>
+<tr><td data-label="i">3</td><td data-label="Chemin">hausse, baisse</td><td data-label="Prix">120 ; 100</td><td data-label="Moyenne">110</td><td data-label="Payoff">10</td></tr>
+<tr><td data-label="i">4</td><td data-label="Chemin">baisse, baisse</td><td data-label="Prix">83,33 ; 69,44</td><td data-label="Moyenne">76,39</td><td data-label="Payoff">0</td></tr>
+</tbody></table></div>
+<h3>Ce qui change par rapport à l’européenne</h3>
+<div class="tw medium"><table>
+<thead><tr><th scope="col">Bloc</th><th scope="col">Européenne</th><th scope="col">Asiatique</th></tr></thead><tbody>
+<tr><td data-label="Bloc">1. Saisie</td><td data-label="Européenne"><code>i As Integer</code></td><td data-label="Asiatique"><code>i As Long</code>, car i dépasse vite la limite d’un Integer (32 767). En plus : les variables Chemin, Somme et Moyenne, et un test qui refuse N &gt; 20.</td></tr>
+<tr><td data-label="Bloc">3. Nombre de cases</td><td data-label="Européenne"><code>N + 1</code></td><td data-label="Asiatique"><code>2 ^ N</code></td></tr>
+<tr><td data-label="Bloc">3. Payoff</td><td data-label="Européenne"><code>Prix_sous_jacent - K</code></td><td data-label="Asiatique"><code>Moyenne - K</code></td></tr>
+<tr><td data-label="Bloc">4. Boucle sur i</td><td data-label="Européenne"><code>For i = 1 To j</code></td><td data-label="Asiatique"><code>For i = 1 To 2 ^ (j - 1)</code></td></tr>
+<tr><td data-label="Bloc">4. Case de la baisse</td><td data-label="Européenne"><code>prix_options(i + 1)</code></td><td data-label="Asiatique"><code>prix_options(i + 2 ^ (j - 1))</code></td></tr>
+</tbody></table></div>
+<h3>La seule partie nouvelle : suivre un chemin</h3>
+<ol><li>On part du prix S, avec Somme = 0 et Chemin = i − 1.</li><li>À chaque période, si Chemin est <strong>pair</strong>, le prix monte (× u). S’il est <strong>impair</strong>, il baisse (× d).</li><li>On ajoute le nouveau prix à Somme, puis on divise Chemin par 2 sans garder le reste (<code>\</code>). Chaque valeur de i donne ainsi un chemin différent.</li><li>À la fin, Moyenne = Somme / N.</li></ol>
+<p class="def"><strong>Pour vérifier.</strong> Avec S = 100, K = 100, T = 2, r = 0,05, sigma = 0,182322 et N = 2, la macro doit afficher <strong>12,4107</strong> pour le call et <strong>5,3330</strong> pour le put.</p>
+<div class="simple"><p><strong>Deux points à connaître.</strong> Le nombre de chemins double à chaque période : 1 024 pour N = 10, plus d’un million pour N = 20. C’est pourquoi le code refuse N &gt; 20. Ici, la moyenne porte sur les N prix qui suivent le départ. Si votre énoncé compte aussi le prix de départ, écrivez Somme = S au début et Moyenne = Somme / (N + 1).</p></div>
+</section>
+
+<section id="vba-test"><h2>5. Vérifier ses calculs</h2>
 <p>Pour contrôler un exercice ou le résultat d’une macro, ce calculateur fait la même chose que le code VBA, pour l’option européenne et l’option américaine. Jusqu’à 5 périodes, il dessine aussi l’arbre.</p>
 <div class="lab calc" id="calc" hidden>
 <h3>Calculateur binomial</h3><p class="muted">Le même calcul que les macros VBA. Avec les valeurs ci-dessous, vous devez retrouver 14,0652 (call), 4,5489 (put européen) et 6,4307 (put américain).</p>
@@ -899,6 +1018,7 @@ p = (<span class="f">Exp</span>(r * deltat) - d) / (u - d)
 <div class="letter" aria-hidden="true">O</div>
 <div class="entry" id="g-option"><dt>Option</dt><dd id="gd-option">Contrat qui donne à son acheteur le droit, mais pas l’obligation, d’acheter (call) ou de vendre (put) un actif à un prix fixé à l’avance, à une date donnée ou jusqu’à cette date.</dd></div>
 <div class="entry" id="g-americaine"><dt>Option américaine</dt><dd id="gd-americaine">Option qui peut être exercée à n’importe quel moment jusqu’à l’échéance. Elle vaut au moins autant que l’option européenne équivalente.</dd></div>
+<div class="entry" id="g-asiatique"><dt>Option asiatique</dt><dd id="gd-asiatique">Option dont le payoff dépend de la moyenne des prix du sous-jacent pendant la vie de l’option, et non du seul prix final.</dd></div>
 <div class="entry" id="g-europeenne"><dt>Option européenne</dt><dd id="gd-europeenne">Option qui ne peut être exercée qu’à l’échéance, et pas avant.</dd></div>
 <div class="letter" aria-hidden="true">P</div>
 <div class="entry" id="g-parite"><dt>Parité call-put</dt><dd id="gd-parite">Relation entre les prix d’un call et d’un put européens de même strike et même échéance : C − P = S₀ − K × e^(−rT).</dd></div>
